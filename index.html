@@ -283,6 +283,7 @@ kbd {
   background: transparent; text-align: left; cursor: pointer; color: var(--text);
 }
 .menue-eintrag:hover, .menue-eintrag.gewaehlt { background: var(--flaeche-3); }
+.menue-eintrag:hover .leiser, .menue-eintrag.gewaehlt .leiser { color: var(--text-2); }
 .menue-eintrag.gefahr { color: var(--gefahr); }
 .menue-eintrag .rechts { margin-left: auto; color: var(--text-3); font-size: var(--gr-s); }
 .menue-eintrag svg { color: var(--text-2); }
@@ -937,6 +938,14 @@ body:has(#app.mobil) { height: auto; overflow: visible; }
 .mob-blatt-zeile { display: flex; justify-content: space-between; gap: var(--a-3); padding: var(--a-2) 0; border-bottom: 1px solid var(--linie); }
 .mob-blatt-zeile span:first-child { color: var(--text-2); }
 .mob-blatt .mob-gross { width: 100%; margin-top: var(--a-4); justify-content: center; }
+.mob-gruppe .mob-chip { height: 28px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.mob-angaben > .mob-gruppe { align-items: center; }
+.mob-knopfreihe { display: flex; gap: var(--a-eng); }
+.mob-geraet { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mob-offen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-eng); margin: var(--a-2) 0; }
+.mob-offen-chip { height: 30px; border-color: var(--warn); color: var(--warn-text); background: var(--warn-weich); }
+.mob-offen.gut { color: var(--gut-text); gap: var(--a-1); }
+.mob-offen-zahl { padding: 1px var(--a-eng); border-radius: 999px; background: var(--warn-weich); color: var(--warn-text); }
 
 </style>
 </head>
@@ -947,7 +956,7 @@ body:has(#app.mobil) { height: auto; overflow: visible; }
 // ---- mitgelieferte Word-Vorlagen (0)
 (globalThis.MSR = globalThis.MSR || {}).mitgelieferteVorlagen = {};
 // ---- Versionshinweise
-(globalThis.MSR = globalThis.MSR || {}).versionenText = "# Versionen\n- **Hauptnummer** (z. B. 1.0.0 → 2.0.0): Die IT muss mehr tun als Dateien tauschen, etwa eine Einstellung in Apache oder systemd ändern. Die Schritte stehen unten bei der Version.\n- **Nebennummer** (z. B. 0.9.0 → 0.10.0): neue Funktionen. Dateien tauschen genügt.\n- **Korrekturnummer** (z. B. 0.9.0 → 0.9.1): nur Fehlerbehebungen. Dateien tauschen genügt.\n- Im Programm: Einstellungen → Über. Dort stehen die Version der Programmdatei und die des Servers.\n- Auf dem Server: Beim Start schreibt der Dienst „MSR-Verwaltung 0.9.0 lauscht auf …“ ins Protokoll (`journalctl -u msr-verwaltung`). Passt die Programmdatei nicht dazu, folgt eine Zeile „Achtung: …“.\n- Per Abfrage: `curl -s -H 'X-MSR-Anfrage: 1' -H 'X-MSR-Benutzer: test' http://127.0.0.1:3000/api/info` liefert `\"programmversion\":\"0.9.0\"`.\n## 0.19.0 – 2026-12-04\n- Handy: Antippen einer Stelle in der Liste öffnet ein Detail-Blatt von unten (Angaben, Kabel, Zubehör, Stand); „Ganz öffnen“ oder Wischen nach oben zeigt die volle Stelle, Zurück oder Wischen nach unten schließt.\n- Handy: Ansichten „Aufnahme“, „Verkabelung“ und „IBN“ bestimmen, was jede Karte der Liste zeigt; in der Verkabelung steht je Kabel eine Zeile, fehlende Kabelnummern sind markiert.\n- Handy: Liste wahlweise nach Anlagenteil, Bereich, Schaltschrank oder Status gruppiert, mit Fortschrittsbalken je Gruppe.\n## 0.18.0 – 2026-12-04\n- Handy-Ansicht: Umschalter „Aufnahme | Inbetriebnahme“. Bei der Aufnahme stehen Kabel, Zubehör und alle Angaben oben, die Inbetriebnahme eingeklappt am Ende. Die Wahl bleibt gespeichert.\n- Handy: „+ Kabel“ schlägt die nächste freie Kabelnummer der Stelle vor.\n- Handy: Die Zubehör-Karte ist immer sichtbar; ohne Zubehörkatalog erklärt sie, wo man ihn anlegt.\n## 0.17.0 – 2026-12-04\n- Handy-Ansicht: Kabel bearbeiten und hinzufügen (Kabelnummer, Typ, Länge, Ziel), Zubehör mit Mengen eintragen. Hinweis „So geht der Austausch“ erklärt den Weg über einen OneDrive-Ordner.\n- Neues Aussehen: warme, ruhige Farben (Knochenweiß, im dunklen Thema warmes Anthrazit), Petrol bleibt die einzige Akzentfarbe. Einheitliche Schriftgrößen, Abstände und Ecken für PC und Handy; die Darstellung ist etwas kompakter.\n- Bessere Lesbarkeit: Nebentexte, Zähler und Statusmarken mit ausreichendem Kontrast; im dunklen Thema war am Handy „zu senden“ kaum lesbar. Eingabefelder sind für Bildschirmleser beschriftet.\n## 0.16.0 – 2026-12-03\n- Auswertungen → „Änderungen“: was sich seit heute, 7 oder 30 Tagen, einem Datum oder dem letzten Excel-Export geändert hat. Je MSR-Stelle die Felder mit Vorher und Jetzt, wer und wann, dazu neue und gelöschte Stellen, neue Anhänge und Prüfprotokolle. Filter nach Person, Ausgabe als Excel.\n- Handy-Ansicht: „Alle erledigt“ für die Inbetriebnahme-Häkchen, Schnellwahl häufiger Bemerkungen, Anlagenteile zuklappbar, Status in der Liste, große Schrift, Stand der PC-Daten im Menü.\n- Dateien für Handy und Sicherung tragen die Programmversion; beim Einspielen aus einer neueren Version erscheint ein Hinweis.\n## 0.15.0 – 2026-12-03\n- Handy-Ansicht „MSR unterwegs“ (Prototyp, zum Ausprobieren mit `?mobil` hinter der Adresse): Suche auch nach Kabelnummer und Einbauort, Filter (IBN offen, IBN fertig, ohne Foto, Mängel), Inbetriebnahme-Häkchen, Bemerkung, Status, Fotos mit der Kamera, Prüfprotokolle, alle Angaben, neue MSR-Stelle; funktioniert ohne Netz.\n- Import & Export → „Datei fürs Handy“: alle Daten, aber nur die Fotos der MSR-Stellen des Projekts, damit die Datei per Mail oder Teams passt.\n- Vom Handy zurück kommt eine Änderungsdatei, die du mit „Sicherung einspielen“ übernimmst. Haben Handy und PC dasselbe Feld geändert, zeigt eine Liste beide Werte, und du entscheidest je Feld.\n## 0.14.0 – 2026-12-03\n- Neuer Status „entfällt“ für MSR-Stellen, die dokumentiert bleiben, aber nicht beschafft werden. Sie zählen weder in der Bestellliste noch in der Kostenschätzung und erscheinen grau.\n## 0.13.7 – 2026-12-03\n- „Neu in Version“ fasst Korrekturversionen zusammen (z. B. „Version 0.13“ statt sechs Einzelversionen) und zeigt Hinweise nur für die IT nicht mehr an.\n## 0.13.6 – 2026-12-03\n- Seitenkopf: Der Titel wird nicht mehr gekürzt („Auswertung“ statt „Auswertungen“); passen Umschalter und Knöpfe nicht daneben, stehen sie in einer zweiten Zeile. Auf dem Tablet bricht auch die Leiste der Auswertungen um, statt rechts abgeschnitten zu werden.\n- Zubehör: Die Tabelle scrollt in schmalen Fenstern seitlich, statt die Eingabefelder zusammenzuquetschen.\n## 0.13.5 – 2026-12-03\n- Tablet und schmale Fenster: Unter 900 Pixel Breite klappt die Seitenleiste auf Symbole zusammen, die Detailansicht wird breiter.\n- Die Reiter der Detailansicht (Daten, Kabel, Zubehör, Bilder & Anhänge, Prüfung, Historie) brechen in eine zweite Zeile um, statt rechts abgeschnitten zu werden.\n- Hilfe: Angebote und Rechnungen stehen im Reiter „Bilder & Anhänge“.\n## 0.13.4 – 2026-12-03\n## 0.13.3 – 2026-12-03\n- E/A-Liste (Freelance): MSR-Stellen mit Platzhalter-Nummer (z. B. „XV7710-xxx“) bekommen keinen Variablenvorschlag mehr; sie zählen wie Stellen ohne Tagging. Geprüft mit sechs echten Listen; übrige Kollisionen stammen von doppelten Taggings in den Listen (eine Liste mit 17 doppelten Signalen, eine mit einer doppelten Stelle).\n## 0.13.2 – 2026-12-03\n- Gerätekatalog aus Excel-Listen: Platzhalter wie „???“ werden nicht mehr als Hersteller oder Typ vorgeschlagen, und ein Gerätetyp, der in einer Liste ohne Hersteller steht, wird mit demselben Typ mit Hersteller zusammengeführt statt doppelt angelegt. Geprüft mit sechs echten Listen.\n## 0.13.1 – 2026-12-03\n- Server: Ein Ordner darf unter „anhaenge“ nicht wie eine Datei heißen (z. B. „Foto.pdf“), und eine Datei an der Stelle eines Ordners wird sauber abgewiesen statt mit einem Serverfehler. Sicherheitsprüfung der neuen Unterordner ohne weiteren Befund.\n## 0.13.0 – 2026-12-03\n- Nach einem Update zeigt das Programm einmal „Neu in Version …“ mit allen Neuerungen seit der zuletzt benutzten Version. Jederzeit wieder unter Einstellungen → Über → „Was ist neu“.\n## 0.12.0 – 2026-12-03\n- Vorlagen bringen Zubehör mit: Im Vorlagen-Editor lässt sich je Zeile ein Zubehör-Set wählen (Spalte „Zubehör-Set“). Beim Anwenden bekommt die MSR-Stelle erst das Zubehör ihres Gerätetyps, dann die Teile des Sets.\n- Korrektur: Eine MSR-Liste wurde beim Zubehör-Einlesen als Zubehörliste erkannt (Spalte „Nr.“ galt als Artikelnummer). Jetzt nicht mehr.\n- Korrektur: Bekommt eine Stelle mit Set aus einer Vorlage erst später ihren Gerätetyp, kommt dessen Zubehör jetzt dazu.\n## 0.11.0 – 2026-12-02\n- Zubehör aus Excel einlesen (Stammdaten → Zubehör → Excel → „Aus Excel einlesen …“): erkennt Blatt und Überschriften (Bezeichnung, Artikelnummer, Hersteller, Einheit, Lieferant, Preis), Vorschau mit Haken; neue Teile werden angelegt, vorhandene nur ergänzt, nie überschrieben. „lfm“/„Meter“ wird Meterware.\n- Zubehörkatalog als Excel ausgeben (dieselben Spalten, wieder einlesbar).\n## 0.10.0 – 2026-12-02\n- Zubehör: Zubehörkatalog (Stück oder Meter, z. B. Druckluftschlauch) und Sets; Zubehörliste am Gerätetyp, die beim Zuweisen an die MSR-Stelle geht und dort anpassbar ist; „Auf alle übertragen“ für Gerätetyp und Set.\n- Auswertungen → Bestellliste: Summen je Lieferant und Artikel, Zuschlag auf Meterware je Projekt, Excel-Blatt „Bestellliste“; Zubehör-Richtpreise in der Kostenschätzung.\n- Katalog-Datei nimmt Zubehör und Sets mit; als ZIP auch die Anhänge (Datenblätter) des Zubehörs.\n- Gerätekatalog: Spalten per Klick sortierbar, wahlweise nach Geräteart gruppiert, Büroklammer zeigt vorhandene Datenblätter.\n- Anhänge (Datenblätter, Anleitungen) auch am Zubehör.\n- Bilder: an der MSR-Stelle (Reiter „Bilder & Anhänge“) und am Zubehör eine Bildergalerie; Bilder hinzufügen per Klick, Ziehen oder Strg+V, Großansicht mit Blättern. Vorschaubild in der Zubehörliste.\n- Spalte „Bilder“ in der MSR-Tabelle (Anzahl, Klick zeigt die Bilder) und Auswertungen → „Fotos“: Fotodokumentation je Anlagenteil und MSR-Stelle, Stellen ohne Bild, alle Bilder als ZIP (Ordner Anlagenteil\\Tagging).\n- Gespeicherte Benutzer: Wer sich in diesem Browser einmal angemeldet hat, steht auf der Startseite, in den Einstellungen und unten links zur Auswahl; Entfernen mit Warnung (die Historie bleibt).\n- Projektstruktur der Ablage: Fotos, Belege, Scans und P&ID eines Projekts liegen unter `anhaenge/Projekte/<Projekt>/<Anlagenteil>/<Tagging>/`, `…/Belege/Angebote|Rechnungen/`, `…/P&ID/`. Je Projekt wählbar (Einstellungen → Ablage der Anhänge): mit Anlagenteil, ohne Anlagenteil oder alles in einem Ordner; „Vorhandene Anhänge einsortieren“ kopiert bisherige Dateien in die Struktur.\n- Große Projekte: Suche, Filter und Sortieren der MSR-Tabelle deutlich schneller (bei 1500 Stellen etwa fünfmal).\n- Anhänge von Gerätetypen und Zubehör liegen im Datenordner in Unterordnern: `anhaenge/<Hersteller>/<Typ>/` bzw. `anhaenge/<Hersteller>/<Artikelnummer>/`. Ältere Anhänge bleiben, wo sie sind.\n## 0.9.0 – 2026-12-02\n- Betrieb auf dem Intranet-Server: Anmeldung über Apache und LDAP, Name aus der Windows-Anmeldung, ein gemeinsamer Datenbestand.\n- MSR-Liste mit Import und Abgleich der Excel-Listen, Gerätekatalog, Kabel, Belege, E/A-Liste, Prüfprotokolle mit mitgelieferten Word-Vorlagen, Inbetriebnahme.\n- Feste Felder Messbereich min, max und Einheit; der Import zerlegt Angaben wie „0 … 16 bar“.\n- Prüfpunkte eines Prüfprotokolls optional im Programm abhaken (OK, nOK, NA); nOK-Punkte stehen in der Mängelliste, abgehakte Punkte erscheinen als Kreuz in der Word-Datei.\n- Fehlerbehebungen aus dem Review von Gerätekatalog und E/A-Liste, darunter: Anhänge aus fremden Katalog-Dateien werden nur als PDF, Bild, Text oder Office-Datei geöffnet, alles andere nur heruntergeladen.\n- Versionsnummer im Programm (Einstellungen → Über), in der Startmeldung des Servers und in `/api/info`.\n";
+(globalThis.MSR = globalThis.MSR || {}).versionenText = "# Versionen\n- **Hauptnummer** (z. B. 1.0.0 → 2.0.0): Die IT muss mehr tun als Dateien tauschen, etwa eine Einstellung in Apache oder systemd ändern. Die Schritte stehen unten bei der Version.\n- **Nebennummer** (z. B. 0.9.0 → 0.10.0): neue Funktionen. Dateien tauschen genügt.\n- **Korrekturnummer** (z. B. 0.9.0 → 0.9.1): nur Fehlerbehebungen. Dateien tauschen genügt.\n- Im Programm: Einstellungen → Über. Dort stehen die Version der Programmdatei und die des Servers.\n- Auf dem Server: Beim Start schreibt der Dienst „MSR-Verwaltung 0.9.0 lauscht auf …“ ins Protokoll (`journalctl -u msr-verwaltung`). Passt die Programmdatei nicht dazu, folgt eine Zeile „Achtung: …“.\n- Per Abfrage: `curl -s -H 'X-MSR-Anfrage: 1' -H 'X-MSR-Benutzer: test' http://127.0.0.1:3000/api/info` liefert `\"programmversion\":\"0.9.0\"`.\n## 0.20.0 – 2026-12-04\n- Handy, Aufnahme: „Noch offen“ zeigt je Stelle, was fehlt (Gerätetyp, Einbauort, Schaltschrank, Kabel, Kabelnummer, Foto); antippen führt direkt zur Eingabe. Filter „Aufnahme offen“, in der Listenansicht „Aufnahme“ eine Marke „n offen“ je Stelle und der Aufnahme-Fortschritt je Gruppe.\n- Handy: Gerätetyp aus dem Katalog wählen; leere Felder, Kabel und Zubehör kommen wie am PC vom Gerätetyp.\n- Handy: „Nummern vergeben“ in der Kabel-Karte nummeriert die Kabel der Stelle ohne Nummer (Tagging + W + laufende Nummer).\n- Handy: „Gruppe bearbeiten“ ändert alle Felder einer Gruppe in einem Formular; im Detail-Blatt zur vorigen und nächsten Stelle blättern.\n- PC: Im Menü „Spalten“ fertige Ansichten „Aufnahme“, „Verkabelung“ und „Inbetriebnahme“; eigene Spaltenauswahlen lassen sich speichern und löschen.\n- Bessere Lesbarkeit der Nebentexte in Suchlisten.\n## 0.19.0 – 2026-12-04\n- Handy: Antippen einer Stelle in der Liste öffnet ein Detail-Blatt von unten (Angaben, Kabel, Zubehör, Stand); „Ganz öffnen“ oder Wischen nach oben zeigt die volle Stelle, Zurück oder Wischen nach unten schließt.\n- Handy: Ansichten „Aufnahme“, „Verkabelung“ und „IBN“ bestimmen, was jede Karte der Liste zeigt; in der Verkabelung steht je Kabel eine Zeile, fehlende Kabelnummern sind markiert.\n- Handy: Liste wahlweise nach Anlagenteil, Bereich, Schaltschrank oder Status gruppiert, mit Fortschrittsbalken je Gruppe.\n## 0.18.0 – 2026-12-04\n- Handy-Ansicht: Umschalter „Aufnahme | Inbetriebnahme“. Bei der Aufnahme stehen Kabel, Zubehör und alle Angaben oben, die Inbetriebnahme eingeklappt am Ende. Die Wahl bleibt gespeichert.\n- Handy: „+ Kabel“ schlägt die nächste freie Kabelnummer der Stelle vor.\n- Handy: Die Zubehör-Karte ist immer sichtbar; ohne Zubehörkatalog erklärt sie, wo man ihn anlegt.\n## 0.17.0 – 2026-12-04\n- Handy-Ansicht: Kabel bearbeiten und hinzufügen (Kabelnummer, Typ, Länge, Ziel), Zubehör mit Mengen eintragen. Hinweis „So geht der Austausch“ erklärt den Weg über einen OneDrive-Ordner.\n- Neues Aussehen: warme, ruhige Farben (Knochenweiß, im dunklen Thema warmes Anthrazit), Petrol bleibt die einzige Akzentfarbe. Einheitliche Schriftgrößen, Abstände und Ecken für PC und Handy; die Darstellung ist etwas kompakter.\n- Bessere Lesbarkeit: Nebentexte, Zähler und Statusmarken mit ausreichendem Kontrast; im dunklen Thema war am Handy „zu senden“ kaum lesbar. Eingabefelder sind für Bildschirmleser beschriftet.\n## 0.16.0 – 2026-12-03\n- Auswertungen → „Änderungen“: was sich seit heute, 7 oder 30 Tagen, einem Datum oder dem letzten Excel-Export geändert hat. Je MSR-Stelle die Felder mit Vorher und Jetzt, wer und wann, dazu neue und gelöschte Stellen, neue Anhänge und Prüfprotokolle. Filter nach Person, Ausgabe als Excel.\n- Handy-Ansicht: „Alle erledigt“ für die Inbetriebnahme-Häkchen, Schnellwahl häufiger Bemerkungen, Anlagenteile zuklappbar, Status in der Liste, große Schrift, Stand der PC-Daten im Menü.\n- Dateien für Handy und Sicherung tragen die Programmversion; beim Einspielen aus einer neueren Version erscheint ein Hinweis.\n## 0.15.0 – 2026-12-03\n- Handy-Ansicht „MSR unterwegs“ (Prototyp, zum Ausprobieren mit `?mobil` hinter der Adresse): Suche auch nach Kabelnummer und Einbauort, Filter (IBN offen, IBN fertig, ohne Foto, Mängel), Inbetriebnahme-Häkchen, Bemerkung, Status, Fotos mit der Kamera, Prüfprotokolle, alle Angaben, neue MSR-Stelle; funktioniert ohne Netz.\n- Import & Export → „Datei fürs Handy“: alle Daten, aber nur die Fotos der MSR-Stellen des Projekts, damit die Datei per Mail oder Teams passt.\n- Vom Handy zurück kommt eine Änderungsdatei, die du mit „Sicherung einspielen“ übernimmst. Haben Handy und PC dasselbe Feld geändert, zeigt eine Liste beide Werte, und du entscheidest je Feld.\n## 0.14.0 – 2026-12-03\n- Neuer Status „entfällt“ für MSR-Stellen, die dokumentiert bleiben, aber nicht beschafft werden. Sie zählen weder in der Bestellliste noch in der Kostenschätzung und erscheinen grau.\n## 0.13.7 – 2026-12-03\n- „Neu in Version“ fasst Korrekturversionen zusammen (z. B. „Version 0.13“ statt sechs Einzelversionen) und zeigt Hinweise nur für die IT nicht mehr an.\n## 0.13.6 – 2026-12-03\n- Seitenkopf: Der Titel wird nicht mehr gekürzt („Auswertung“ statt „Auswertungen“); passen Umschalter und Knöpfe nicht daneben, stehen sie in einer zweiten Zeile. Auf dem Tablet bricht auch die Leiste der Auswertungen um, statt rechts abgeschnitten zu werden.\n- Zubehör: Die Tabelle scrollt in schmalen Fenstern seitlich, statt die Eingabefelder zusammenzuquetschen.\n## 0.13.5 – 2026-12-03\n- Tablet und schmale Fenster: Unter 900 Pixel Breite klappt die Seitenleiste auf Symbole zusammen, die Detailansicht wird breiter.\n- Die Reiter der Detailansicht (Daten, Kabel, Zubehör, Bilder & Anhänge, Prüfung, Historie) brechen in eine zweite Zeile um, statt rechts abgeschnitten zu werden.\n- Hilfe: Angebote und Rechnungen stehen im Reiter „Bilder & Anhänge“.\n## 0.13.4 – 2026-12-03\n## 0.13.3 – 2026-12-03\n- E/A-Liste (Freelance): MSR-Stellen mit Platzhalter-Nummer (z. B. „XV7710-xxx“) bekommen keinen Variablenvorschlag mehr; sie zählen wie Stellen ohne Tagging. Geprüft mit sechs echten Listen; übrige Kollisionen stammen von doppelten Taggings in den Listen (eine Liste mit 17 doppelten Signalen, eine mit einer doppelten Stelle).\n## 0.13.2 – 2026-12-03\n- Gerätekatalog aus Excel-Listen: Platzhalter wie „???“ werden nicht mehr als Hersteller oder Typ vorgeschlagen, und ein Gerätetyp, der in einer Liste ohne Hersteller steht, wird mit demselben Typ mit Hersteller zusammengeführt statt doppelt angelegt. Geprüft mit sechs echten Listen.\n## 0.13.1 – 2026-12-03\n- Server: Ein Ordner darf unter „anhaenge“ nicht wie eine Datei heißen (z. B. „Foto.pdf“), und eine Datei an der Stelle eines Ordners wird sauber abgewiesen statt mit einem Serverfehler. Sicherheitsprüfung der neuen Unterordner ohne weiteren Befund.\n## 0.13.0 – 2026-12-03\n- Nach einem Update zeigt das Programm einmal „Neu in Version …“ mit allen Neuerungen seit der zuletzt benutzten Version. Jederzeit wieder unter Einstellungen → Über → „Was ist neu“.\n## 0.12.0 – 2026-12-03\n- Vorlagen bringen Zubehör mit: Im Vorlagen-Editor lässt sich je Zeile ein Zubehör-Set wählen (Spalte „Zubehör-Set“). Beim Anwenden bekommt die MSR-Stelle erst das Zubehör ihres Gerätetyps, dann die Teile des Sets.\n- Korrektur: Eine MSR-Liste wurde beim Zubehör-Einlesen als Zubehörliste erkannt (Spalte „Nr.“ galt als Artikelnummer). Jetzt nicht mehr.\n- Korrektur: Bekommt eine Stelle mit Set aus einer Vorlage erst später ihren Gerätetyp, kommt dessen Zubehör jetzt dazu.\n## 0.11.0 – 2026-12-02\n- Zubehör aus Excel einlesen (Stammdaten → Zubehör → Excel → „Aus Excel einlesen …“): erkennt Blatt und Überschriften (Bezeichnung, Artikelnummer, Hersteller, Einheit, Lieferant, Preis), Vorschau mit Haken; neue Teile werden angelegt, vorhandene nur ergänzt, nie überschrieben. „lfm“/„Meter“ wird Meterware.\n- Zubehörkatalog als Excel ausgeben (dieselben Spalten, wieder einlesbar).\n## 0.10.0 – 2026-12-02\n- Zubehör: Zubehörkatalog (Stück oder Meter, z. B. Druckluftschlauch) und Sets; Zubehörliste am Gerätetyp, die beim Zuweisen an die MSR-Stelle geht und dort anpassbar ist; „Auf alle übertragen“ für Gerätetyp und Set.\n- Auswertungen → Bestellliste: Summen je Lieferant und Artikel, Zuschlag auf Meterware je Projekt, Excel-Blatt „Bestellliste“; Zubehör-Richtpreise in der Kostenschätzung.\n- Katalog-Datei nimmt Zubehör und Sets mit; als ZIP auch die Anhänge (Datenblätter) des Zubehörs.\n- Gerätekatalog: Spalten per Klick sortierbar, wahlweise nach Geräteart gruppiert, Büroklammer zeigt vorhandene Datenblätter.\n- Anhänge (Datenblätter, Anleitungen) auch am Zubehör.\n- Bilder: an der MSR-Stelle (Reiter „Bilder & Anhänge“) und am Zubehör eine Bildergalerie; Bilder hinzufügen per Klick, Ziehen oder Strg+V, Großansicht mit Blättern. Vorschaubild in der Zubehörliste.\n- Spalte „Bilder“ in der MSR-Tabelle (Anzahl, Klick zeigt die Bilder) und Auswertungen → „Fotos“: Fotodokumentation je Anlagenteil und MSR-Stelle, Stellen ohne Bild, alle Bilder als ZIP (Ordner Anlagenteil\\Tagging).\n- Gespeicherte Benutzer: Wer sich in diesem Browser einmal angemeldet hat, steht auf der Startseite, in den Einstellungen und unten links zur Auswahl; Entfernen mit Warnung (die Historie bleibt).\n- Projektstruktur der Ablage: Fotos, Belege, Scans und P&ID eines Projekts liegen unter `anhaenge/Projekte/<Projekt>/<Anlagenteil>/<Tagging>/`, `…/Belege/Angebote|Rechnungen/`, `…/P&ID/`. Je Projekt wählbar (Einstellungen → Ablage der Anhänge): mit Anlagenteil, ohne Anlagenteil oder alles in einem Ordner; „Vorhandene Anhänge einsortieren“ kopiert bisherige Dateien in die Struktur.\n- Große Projekte: Suche, Filter und Sortieren der MSR-Tabelle deutlich schneller (bei 1500 Stellen etwa fünfmal).\n- Anhänge von Gerätetypen und Zubehör liegen im Datenordner in Unterordnern: `anhaenge/<Hersteller>/<Typ>/` bzw. `anhaenge/<Hersteller>/<Artikelnummer>/`. Ältere Anhänge bleiben, wo sie sind.\n## 0.9.0 – 2026-12-02\n- Betrieb auf dem Intranet-Server: Anmeldung über Apache und LDAP, Name aus der Windows-Anmeldung, ein gemeinsamer Datenbestand.\n- MSR-Liste mit Import und Abgleich der Excel-Listen, Gerätekatalog, Kabel, Belege, E/A-Liste, Prüfprotokolle mit mitgelieferten Word-Vorlagen, Inbetriebnahme.\n- Feste Felder Messbereich min, max und Einheit; der Import zerlegt Angaben wie „0 … 16 bar“.\n- Prüfpunkte eines Prüfprotokolls optional im Programm abhaken (OK, nOK, NA); nOK-Punkte stehen in der Mängelliste, abgehakte Punkte erscheinen als Kreuz in der Word-Datei.\n- Fehlerbehebungen aus dem Review von Gerätekatalog und E/A-Liste, darunter: Anhänge aus fremden Katalog-Dateien werden nur als PDF, Bild, Text oder Office-Datei geöffnet, alles andere nur heruntergeladen.\n- Versionsnummer im Programm (Einstellungen → Über), in der Startmeldung des Servers und in `/api/info`.\n";
 // ---- Handy-Fassung
 (globalThis.MSR = globalThis.MSR || {}).mobil = true;
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -1048,8 +1057,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
   function entprellt(fn, ms) {
     let t = null;
-    const f = function () {
-      const args = arguments;
+    const f = function (...args) {
       clearTimeout(t);
       t = setTimeout(() => fn.apply(null, args), ms);
     };
@@ -2154,7 +2162,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   function verbinde(pfad, name) { return pfad ? pfad + '/' + name : name; }
 
   function pruefeName(name) {
-    if (!name || name === '.' || name === '..' || /[\/\\]/.test(name)) throw fehler('TypeError', 'Ungültiger Name: ' + name);
+    if (!name || name === '.' || name === '..' || /[/\\]/.test(name)) throw fehler('TypeError', 'Ungültiger Name: ' + name);
   }
 
   async function zuBytes(daten) {
@@ -2347,7 +2355,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   function verbinde(pfad, name) { return pfad ? pfad + '/' + name : name; }
 
   function pruefeName(name) {
-    if (!name || name === '.' || name === '..' || /[\/\\]/.test(name)) throw fehler('TypeError', 'Ungültiger Name: ' + name);
+    if (!name || name === '.' || name === '..' || /[/\\]/.test(name)) throw fehler('TypeError', 'Ungültiger Name: ' + name);
   }
 
   async function zuBytes(daten) {
@@ -2789,7 +2797,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
   function pbSchluessel(v) {
     const k = glatt(v === null || v === undefined ? '' : String(v)).toLowerCase().replace(/\s+/g, '').replace(/^0+(?=\d)/, '');
-    return /^[x?_.\-]+$/.test(k) ? '' : k;
+    return /^[x?_.-]+$/.test(k) ? '' : k;
   }
 
   Daten.prototype._busteilnehmer = function (satz) {
@@ -3033,7 +3041,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const key = schluessel.toLowerCase();
       if (!schluessel || gesehen.has(key)) continue;
       gesehen.add(key);
-      aus.push({ typenschluessel: schluessel, leistung: typeof v.leistung === 'number' && isFinite(v.leistung) ? v.leistung : null, kommentar: glatt(v.kommentar) });
+      aus.push({ typenschluessel: schluessel, leistung: typeof v.leistung === 'number' && Number.isFinite(v.leistung) ? v.leistung : null, kommentar: glatt(v.kommentar) });
     }
     return aus;
   }
@@ -3939,7 +3947,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     '</styleSheet>';
 
   function blattName(name, vergeben) {
-    let n = String(name || 'Tabelle').replace(/[\[\]:*?/\\]/g, ' ').replace(/^'+|'+$/g, '').trim().slice(0, 31) || 'Tabelle';
+    const n = String(name || 'Tabelle').replace(/[[\]:*?/\\]/g, ' ').replace(/^'+|'+$/g, '').trim().slice(0, 31) || 'Tabelle';
     let kandidat = n;
     let i = 2;
     while (vergeben.has(kandidat.toLowerCase())) { kandidat = n.slice(0, 28) + ' ' + i; i++; }
@@ -4465,7 +4473,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         else hinweis(nr, 'verworfen', '„' + text(roh) + '“ unter „' + M.SIGNAL_TITEL[k] + '“ ist keine Zahl und wurde ausgelassen.');
       }
 
-      let hersteller = text(lese(zeile, 'hersteller'));
+      const hersteller = text(lese(zeile, 'hersteller'));
       let typ = text(lese(zeile, 'typ'));
       const pfeil = /\s*-{1,2}>\s*/.exec(typ) || /\s*\/\s*neuer\s+typ\s*/i.exec(typ);
       if (pfeil) {
@@ -6228,8 +6236,22 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     return nummer;
   }
 
-  function vergebeKabelnummern(daten, projektId) {
+  function aufnahmeOffen(daten, s) {
+    if (!s || s.w.status === M.ENTFAELLT || M.IBN.every(k => s.w[k] === true)) return [];
+    const offen = [];
+    if (!s.w.geraetetypId && daten.geraetetypen().length) offen.push('geraetetyp');
+    if (!glatt(s.w.einbauort)) offen.push('einbauort');
+    if (!glatt(s.w.schaltschrank)) offen.push('schaltschrank');
+    const kabel = daten.kabelVonMsr(s.id);
+    if (!kabel.length) offen.push('kabel');
+    else if (!M.taggingOffen(s.w) && kabel.some(k => !glatt(k.w.kabelnummer) && Object.keys(k.w).filter(x => x.startsWith('z_') && k.w[x]).length <= 1)) offen.push('kabelnummer');
+    if (!daten.bilderVonMsr(s.id).length) offen.push('foto');
+    return offen;
+  }
+
+  function vergebeKabelnummern(daten, projektId, msrId) {
     const fehlt = kabelnummernFehlen(daten, projektId);
+    if (msrId) { const eigene = new Set(daten.kabelVonMsr(msrId).map(k => k.id)); for (const art of ['einzeln', 'sammel', 'ohneTagging']) fehlt[art] = fehlt[art].filter(k => eigene.has(k.id)); }
     const ergebnis = { anzahl: 0, erste: '', letzte: '', sammelOffen: fehlt.sammel.length, ohneTagging: fehlt.ohneTagging.length };
     if (!fehlt.einzeln.length) return ergebnis;
     const offen = new Set(fehlt.einzeln.map(k => k.id));
@@ -6448,7 +6470,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     };
   }
 
-  MSR.auswertung = { signale, kabelliste, kabelzugliste, kabelnummernFehlen, vergebeKabelnummern, naechsteKabelnummer, motoren, status, auffaelligkeiten, belegLuecken, belegKosten, kostenSchaetzung, fotodoku, fotodokuDateien, kennzahlen, signalSumme };
+  MSR.auswertung = { signale, kabelliste, kabelzugliste, kabelnummernFehlen, vergebeKabelnummern, naechsteKabelnummer, aufnahmeOffen, motoren, status, auffaelligkeiten, belegLuecken, belegKosten, kostenSchaetzung, fotodoku, fotodokuDateien, kennzahlen, signalSumme };
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/ea-liste.js
@@ -8226,7 +8248,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   }
 
   function leere(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
-  function setze(el) { leere(el); for (let i = 1; i < arguments.length; i++) haenge(el, arguments[i]); return el; }
+  function setze(el, ...kinder) { leere(el); for (const k of kinder) haenge(el, k); return el; }
 
   const PFADE = {
     plus: 'M12 5v14M5 12h14',
@@ -11717,9 +11739,36 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       });
     }
 
+    const ANSICHTEN = [
+      ['Aufnahme', ['funktion', 'lieferant', 'hersteller', 'typ', 'typenschluessel', 'einbauort', 'schaltschrank', 'status', 'bilder']],
+      ['Verkabelung', ['funktion', 'schaltschrank', 'einbauort', 'rio', 'pbStrang', 'pbAdresse', 'signalart', 'di', 'do', 'ai', 'ao', 'namur', 'kabel']],
+      ['Inbetriebnahme', ['funktion', 'status', 'ibnInstalliert', 'ibnKabel', 'ibnRep', 'ibnSchrank', 'ibnVorOrt', 'ibnIoCheck', 'pruefung', 'ibnKommentar']]
+    ];
+    function mitFesten(keys) { const s = new Set(keys); return M.FELDER.filter(f => f.fest || s.has(f.key)).map(f => f.key); }
+    function gleicheAuswahl(keys) { const a = mitFesten(keys), b = spalten.map(s => s.feld.key); return a.length === b.length && a.every(k => b.includes(k)); }
+    async function ansichtSpeichern() {
+      const w = await T.frage({ titel: 'Ansicht speichern', unter: 'Die gerade gezeigten Spalten unter einem Namen merken.', ok: 'Speichern',
+        felder: [{ key: 'name', titel: 'Name', pflicht: true, platzhalter: 'z. B. Bestellung' }] });
+      if (!w) return;
+      const name = w.name.trim();
+      const l = (app.einst.spaltenSaetze || []).filter(x => x.name !== name);
+      app.merke('spaltenSaetze', l.concat([{ name, an: spalten.map(s => s.feld.key) }]));
+    }
+    async function ansichtLoeschen() {
+      const l = app.einst.spaltenSaetze || [];
+      const w = await T.frage({ titel: 'Eigene Ansicht löschen', ok: 'Löschen',
+        felder: [{ key: 'name', titel: 'Ansicht', typ: 'wahl', wert: l[0] && l[0].name, optionen: l.map(x => ({ wert: x.name, text: x.name })) }] });
+      if (w) app.merke('spaltenSaetze', l.filter(x => x.name !== w.name));
+    }
+
     function spaltenMenue(anker) {
       const an = new Set(spalten.map(s => s.feld.key));
-      const eintraege = [];
+      const eigene = app.einst.spaltenSaetze || [];
+      const eintraege = [{ titel: 'Ansichten' }];
+      for (const [name, keys] of ANSICHTEN.concat(eigene.map(x => [x.name, x.an])))
+        eintraege.push({ text: name, an: gleicheAuswahl(keys), fn: () => setzeSichtbar(mitFesten(keys)) });
+      eintraege.push({ text: 'Aktuelle Spalten als Ansicht speichern …', icon: 'plus', fn: ansichtSpeichern });
+      if (eigene.length) eintraege.push({ text: 'Eigene Ansicht löschen …', icon: 'muell', fn: ansichtLoeschen });
       let gruppe = '';
       for (const f of M.FELDER) {
         if (f.fest) continue;
@@ -14903,7 +14952,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   }
 
   function dauerText(ms) {
-    if (typeof ms !== 'number' || !isFinite(ms)) return '–';
+    if (typeof ms !== 'number' || !Number.isFinite(ms)) return '–';
     return ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' s';
   }
 
@@ -15402,7 +15451,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     document.body.style.overflow = 'visible'; document.body.style.height = 'auto'; document.documentElement.style.overflow = 'auto';   // falls :has() fehlt
     wurzel.style.display = '';
     const st = { stelle: null, suche: '', filter: 'alle', reihe: [], modus: leseModus() };
-    const FILTER = [['alle', 'Alle'], ['offen', 'IBN offen'], ['fertig', 'IBN fertig'], ['ohneFoto', 'Ohne Foto'], ['maengel', 'Mängel']];
+    const FILTER = [['alle', 'Alle'], ['aufnahme', 'Aufnahme offen'], ['offen', 'IBN offen'], ['fertig', 'IBN fertig'], ['ohneFoto', 'Ohne Foto'], ['maengel', 'Mängel']];
     const fertig = s => M.IBN.every(k => s.w[k] === true);
     const kopf = h('header.mob-kopf');
     const inhalt = h('main.mob-inhalt');
@@ -15493,11 +15542,13 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       blatt.remove(); blatt = null;
       if (!still && history.state && history.state.msrBlatt) history.back();
     }
-    function zeigeBlatt(id) {
+    function zeigeBlatt(id, blaettern) {
       const s = d.satz('msr', id);
       if (!s) return;
       schliesseBlatt(true);
-      try { history.pushState({ msrBlatt: id }, ''); } catch { /* egal */ }
+      try { if (blaettern) history.replaceState({ msrBlatt: id }, ''); else history.pushState({ msrBlatt: id }, ''); } catch { /* egal */ }
+      const pos = st.reihe.indexOf(id);
+      const nachbar = (r, txt, ic) => { const n = pos < 0 ? null : st.reihe[pos + r]; return h('button.mob-weiter', { disabled: !n, 'aria-label': txt, onclick: () => n && zeigeBlatt(n, true) }, ic === 'links' ? icon('links') : null, n ? d.tagging(d.satz('msr', n)) || txt : '', ic === 'rechts' ? icon('rechts') : null); };
       const gt = s.w.geraetetypId ? d.satz('geraetetyp', s.w.geraetetypId) : null;
       const zeile = (a, b) => b ? h('div.mob-blatt-zeile', h('span', a), h('span', b)) : null;
       const signale = M.SIGNALE.filter(k => d.wert(s, k) > 0).map(k => M.SIGNAL_TITEL[k] + ' ' + d.wert(s, k)).join(' · ');
@@ -15516,7 +15567,8 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         kabel.length ? kabel.map(k => zeile(k.w.kabelnummer || 'Kabelnr. fehlt', [d.kabeltypName(k), typeof k.w.laenge === 'number' ? String(k.w.laenge).replace('.', ',') + ' m' : null].filter(Boolean).join(' · ') || '–')) : h('div.leise.klein', 'Noch kein Kabel.'),
         zub.length ? [h('h3', 'Zubehör · ' + zub.length), zub.map(x => { const a = d.satz('zubehoer', x.zubehoerId); return zeile(a ? glatt(a.w.bezeichnung) || MSR.zubehoer.name(a) : 'Zubehör', MSR.util.zahlText(x.menge) + ' ' + MSR.zubehoer.einheit(a)); })] : null,
         h('h3', 'Stand'), zeile('Inbetriebnahme', haken + ' / ' + M.IBN.length), zeile('Fotos', String(bilder)),
-        h('button.mob-gross', { onclick: ganz }, 'Ganz öffnen'));
+        h('button.mob-gross', { onclick: ganz }, 'Ganz öffnen'),
+        pos < 0 ? null : h('nav.mob-blaettern', nachbar(-1, 'Vorige Stelle', 'links'), h('span.leise.klein', (pos + 1) + ' / ' + st.reihe.length), nachbar(1, 'Nächste Stelle', 'rechts')));
       const schleier = h('div.mob-schleier', { onclick: () => schliesseBlatt() }, flaeche);
       flaeche.addEventListener('click', e => e.stopPropagation());
       let y0 = null;
@@ -15585,14 +15637,16 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         const teile = [];
         st.reihe = [];
         const mitMaengeln = st.filter === 'maengel' ? new Set(MSR.pruefung.maengel(d, p).map(x => x.s.id)) : null;
-        const passt = s => mitMaengeln ? mitMaengeln.has(s.id) : st.filter === 'offen' ? !fertig(s) && s.w.status !== M.ENTFAELLT
+        const passt = s => mitMaengeln ? mitMaengeln.has(s.id) : st.filter === 'aufnahme' ? MSR.auswertung.aufnahmeOffen(d, s).length > 0 : st.filter === 'offen' ? !fertig(s) && s.w.status !== M.ENTFAELLT
           : st.filter === 'fertig' ? fertig(s)
           : st.filter === 'ohneFoto' ? !d.bilderVonMsr(s.id).length && s.w.status !== M.ENTFAELLT : true;
         for (const g of gruppen) {
           const text = s => [d.tagging(s), s.w.funktion, s.w.einbauort, s.w.schaltschrank].concat(worte.length ? d.kabelVonMsr(s.id).map(k => k.w.kabelnummer) : []).filter(Boolean).join(' ').toLowerCase();
           const stellen = g.stellen.filter(s => { if (!passt(s)) return false; if (!worte.length) return true; const t = text(s); return worte.every(w => t.includes(w)); });
           if (!stellen.length) continue;
-          const fertige = g.stellen.filter(fertig).length;
+          const aufn = st.modus === 'aufnahme';
+          const offenZahl = aufn ? new Map(g.stellen.map(s => [s.id, MSR.auswertung.aufnahmeOffen(d, s).length])) : null;
+          const fertige = aufn ? g.stellen.filter(s => !offenZahl.get(s.id)).length : g.stellen.filter(fertig).length;
           const gKey = g.key;
           const zu = !worte.length && (app.einst.mobZu || []).includes(gKey);
           teile.push(h('button.mob-gruppe' + (zu ? '.zu' : ''), { onclick: () => {
@@ -15600,19 +15654,22 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
             app.merke('mobZu', zu ? l : l.concat([gKey]));
             zeichneTreffer();
           } }, h('span', icon(zu ? 'rechts' : 'runter', 13), ' ', g.titel),
-            h('span.mob-fortschritt', g.stellen.length + ' · ' + fertige + ' fertig')));
-          const angefangen = g.stellen.filter(s => !fertig(s) && M.IBN.some(k => s.w[k] === true)).length;
+            h('span.mob-fortschritt', g.stellen.length + ' · ' + fertige + (aufn ? ' vollständig' : ' fertig'))));
+          const angefangen = aufn ? g.stellen.filter(s => { const n = offenZahl.get(s.id); return n > 0 && n <= 2; }).length
+            : g.stellen.filter(s => !fertig(s) && M.IBN.some(k => s.w[k] === true)).length;
           const pz = n => (100 * n / g.stellen.length).toFixed(1) + '%';
           teile.push(h('div.mob-balken', { 'aria-hidden': 'true' }, h('i.gut', { style: 'width:' + pz(fertige) }), h('i.warn', { style: 'width:' + pz(angefangen) })));
           if (zu) continue;
           if (stellen.length > 300) teile.push(h('div.mob-leer.leise.klein', 'Gezeigt werden 300 von ' + stellen.length + ' – Suche oder Filter nutzen.'));
           for (const s of stellen.slice(0, 300)) {
             st.reihe.push(s.id);
-            const haken = M.IBN.filter(k => s.w[k] === true).length;
+            const haken = aufn ? 0 : M.IBN.filter(k => s.w[k] === true).length;
+            const nOffen = aufn ? offenZahl.get(s.id) : 0;
             const bilder = d.bilderVonMsr(s.id).length;
             teile.push(h('button.mob-zeile' + (s.w.status === M.ENTFAELLT ? '.entfaellt' : ''), { onclick: () => zeigeBlatt(s.id) },
               h('div.mob-zeile-text', h('div.mob-tag', d.tagging(s) || 'Tagging offen'), zeilenInhalt(s)),
               h('div.mob-zeile-info', s.w.status && s.w.status !== 'geplant' ? h('span.mob-status', s.w.status) : null, haken ? h('span.mob-haken' + (haken === M.IBN.length ? '.voll' : ''), haken + '/' + M.IBN.length) : null,
+                nOffen ? h('span.mob-offen-zahl', nOffen + ' offen') : null,
                 bilder ? h('span.mob-bilder', icon('bild', 13), String(bilder)) : null)));
           }
         }
@@ -15668,19 +15725,53 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     function setzeModus(m) { st.modus = m; try { localStorage.setItem('msr-mobil-modus', m); } catch { /* privat */ } zeichne(); }
 
     function alleAngaben(s, auf) {
-      const gruppen = new Map();
+      const gruppen = new Map(), felder = new Map();
       for (const f of M.FELDER) {
         if (AUSGENOMMEN.has(f.key) || !BEARBEITBAR.has(f.typ)) continue;
         const wert = MSR.werte.anzeige(d, s, f.key);
-        if (!gruppen.has(f.gruppe)) gruppen.set(f.gruppe, []);
+        if (!gruppen.has(f.gruppe)) { gruppen.set(f.gruppe, []); felder.set(f.gruppe, []); }
+        felder.get(f.gruppe).push(f);
         gruppen.get(f.gruppe).push(h('button.mob-angabe', { onclick: () => bearbeite(s, f) },
           h('span.leise', f.lang || f.titel), h('span.mob-angabe-wert' + (wert ? '' : '.leer'), wert || '–')));
       }
       const offen = st.angabenOffen ?? auf;
       const det = h('details.mob-karte', { open: offen, ontoggle: () => { st.angabenOffen = det.open; } },
         h('summary', h('h2', 'Alle Angaben')),
-        Array.from(gruppen, ([g, l]) => h('div.mob-angaben', h('div.mob-gruppe', g || 'Weitere'), l)));
+        Array.from(gruppen, ([g, l]) => h('div.mob-angaben',
+          h('div.mob-gruppe', h('span', g || 'Weitere'), felder.get(g).length > 1 ? h('button.mob-chip', { onclick: () => bearbeiteGruppe(s, g || 'Weitere', felder.get(g)) }, 'Gruppe bearbeiten') : null), l)));
       return det;
+    }
+
+    function geraetWaehlen(s, anker) {
+      const verw = d.verwendungen();
+      T.sucheAuswahl(anker, {
+        platzhalter: 'Hersteller oder Typ …', breite: Math.min(window.innerWidth - 16, 420),
+        eintraege: d.geraetetypenNachHaeufigkeit().filter(g => !g.w.geloescht).map(g => ({ id: g.id, titel: d.geraetetypName(g) || '(ohne Namen)', unter: [g.w.art].concat(M.SIGNALE.filter(k => g.w[k]).map(k => M.SIGNAL_TITEL[k] + ' ' + g.w[k])).filter(Boolean).join(' · '), rechts: verw.get(g.id) ? verw.get(g.id) + '×' : '' })),
+        leer: 'Nichts gefunden. Neue Gerätetypen am PC im Gerätekatalog anlegen.',
+        beiWahl: id => {
+          d.weiseGeraetetypZu(s.id, id);
+          T.toast('Gerätetyp „' + d.geraetetypName(d.satz('geraetetyp', id)) + '“ zugewiesen. Leere Felder haben seine Standardwerte.');
+          zeichne();
+        }
+      });
+    }
+
+    async function bearbeiteGruppe(s, titel, liste) {
+      const alt = Object.fromEntries(liste.map(f => [f.key, MSR.werte.roh(d, s, f.key)]));
+      const felder = liste.map(f => f.typ === 'ja'
+        ? { key: f.key, titel: f.lang || f.titel, typ: 'wahl', wert: alt[f.key], optionen: [{ wert: '', text: '–' }, { wert: 'ja', text: 'ja' }, { wert: 'nein', text: 'nein' }] }
+        : { key: f.key, titel: f.lang || f.titel, wert: alt[f.key] });
+      const w = await T.frage({ titel, unter: d.tagging(s), felder, ok: 'Speichern',
+        pruefe: v => {
+          for (const f of liste) {
+            if ((v[f.key] ?? '') === (alt[f.key] ?? '')) continue;
+            const fehler = MSR.werte.setze(d, d.satz('msr', s.id), f.key, v[f.key]);
+            if (fehler) return { key: f.key, text: fehler };
+            alt[f.key] = v[f.key];
+          }
+          return null;
+        } });
+      if (w) zeichne();
     }
 
     async function bearbeite(s, f) {
@@ -15805,8 +15896,16 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         h('button.mob-weiter', { disabled: pos === st.reihe.length - 1, onclick: () => geh(st.reihe[pos + 1]) }, pos < st.reihe.length - 1 ? d.tagging(d.satz('msr', st.reihe[pos + 1])) || 'Nächste' : '', icon('rechts')));
       const signale = M.SIGNALE.filter(k => d.wert(s, k) > 0).map(k => M.SIGNAL_TITEL[k] + ' ' + d.wert(s, k)).join(' · ');
       const kabel = d.kabelVonMsr(s.id);
+      const ohneNummer = !M.taggingOffen(s.w) && kabel.some(k => !glatt(k.w.kabelnummer) && Object.keys(k.w).filter(x => x.startsWith('z_') && k.w[x]).length <= 1);
+      const nummernVergeben = () => {
+        const erg = MSR.auswertung.vergebeKabelnummern(d, s.w.projektId, s.id);
+        T.toast(erg.anzahl === 1 ? '1 Kabelnummer vergeben: ' + erg.erste : erg.anzahl + ' Kabelnummern vergeben' + (erg.sammelOffen ? '. Sammelkabel bitte selbst nummerieren.' : '.'));
+        zeichne();
+      };
       const kabelKarte = h('section.mob-karte',
-        h('div.mob-kartenkopf', h('h2', 'Kabel'), h('button.mob-chip', { onclick: () => kabelBearbeiten(s, null) }, icon('plus', 14), ' Kabel')),
+        h('div.mob-kartenkopf', h('h2', 'Kabel'), h('div.mob-knopfreihe',
+          ohneNummer ? h('button.mob-chip', { onclick: nummernVergeben }, 'Nummern vergeben') : null,
+          h('button.mob-chip', { onclick: () => kabelBearbeiten(s, null) }, icon('plus', 14), ' Kabel'))),
         kabel.length ? kabel.map(k => h('button.mob-angabe.mob-kabel', { onclick: () => kabelBearbeiten(s, k) },
           h('span.mob-tag', k.w.kabelnummer || 'Kabelnr. fehlt'),
           h('span.leise.klein', [d.kabeltypName(k), k.w.name, typeof k.w.laenge === 'number' ? String(k.w.laenge).replace('.', ',') + ' m' : null, k.w.ziel ? 'nach ' + k.w.ziel : null, k.w.bemerkung].filter(Boolean).join(' · ') || '–')))
@@ -15818,10 +15917,20 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const ibnKarte = auf
         ? h('details.mob-karte', h('summary', h('h2', 'Inbetriebnahme ' + erledigt + '/' + M.IBN.length)), ibnKnopf, ibnInhalt)
         : h('section.mob-karte', h('div.mob-kartenkopf', h('h2', 'Inbetriebnahme'), ibnKnopf), ibnInhalt);
+      const fotoAufnehmen = async () => { const f = await T.waehleDateien({ arten: 'image/jpeg,image/png', kamera: true }); if (f.length) await MSR.anhaenge.bilderHinzufuegen(app, 'msr', s.id, f); };
       const fotoKarte = h('section.mob-karte', h('div.mob-kartenkopf', h('h2', 'Fotos'),
-        h('button.mob-kamera', { onclick: async () => { const f = await T.waehleDateien({ arten: 'image/jpeg,image/png', kamera: true }); if (f.length) await MSR.anhaenge.bilderHinzufuegen(app, 'msr', s.id, f); } }, icon('bild', 18), 'Foto aufnehmen')),
+        h('button.mob-kamera', { onclick: fotoAufnehmen }, icon('bild', 18), 'Foto aufnehmen')),
         MSR.anhaenge.galerie(app, 'msr', s.id));
       const pruefKarte = MSR.pruefDetail && MSR.pruefung.arten(d).length ? h('section.mob-karte.mob-pruefung', MSR.pruefDetail(app, s.id)) : null;
+      const OFFEN = {
+        geraetetyp: ['Gerätetyp', e => geraetWaehlen(s, e.currentTarget)], einbauort: ['Einbauort', () => bearbeite(s, M.FELD.einbauort)],
+        schaltschrank: ['Schaltschrank', () => bearbeite(s, M.FELD.schaltschrank)], kabel: ['Kabel', () => kabelBearbeiten(s, null)],
+        kabelnummer: ['Kabelnummer', () => nummernVergeben()], foto: ['Foto', () => fotoAufnehmen()]
+      };
+      const fehlt = auf ? MSR.auswertung.aufnahmeOffen(d, s) : [];
+      const offenZeile = !auf ? null : fehlt.length
+        ? h('div.mob-offen', h('span.leise.klein', 'Noch offen:'), fehlt.map(k => h('button.mob-chip.mob-offen-chip', { onclick: OFFEN[k][1] }, icon('plus', 13), ' ' + OFFEN[k][0])))
+        : h('div.mob-offen.gut.klein', icon('haken', 14), ' Aufnahme vollständig');
       const umschalter = h('div.mob-chips.mob-modus', { role: 'group', 'aria-label': 'Arbeitsweise' },
         h('button.mob-chip' + (auf ? '.an' : ''), { 'aria-pressed': String(auf), onclick: () => setzeModus('aufnahme') }, 'Aufnahme'),
         h('button.mob-chip' + (auf ? '' : '.an'), { 'aria-pressed': String(!auf), onclick: () => setzeModus('ibn') }, 'Inbetriebnahme'));
@@ -15831,7 +15940,10 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
           h('div.leise.klein', [gt ? d.geraetetypName(gt) : null, s.w.einbauort, s.w.schaltschrank].filter(Boolean).join(' · ')),
           h('div.leiser.klein', 'Zuletzt geändert: ' + [s.von, wann(s.geaendert)].filter(Boolean).join(', ')),
           signale ? h('div.mob-signale', signale) : null,
-          h('label.mob-feld', h('span', 'Status'), status)),
+          offenZeile,
+          h('label.mob-feld', h('span', 'Status'), status),
+          d.geraetetypen().length ? h('div.mob-feld', h('span', 'Gerätetyp'), h('button.mob-chip.mob-geraet', { onclick: e => geraetWaehlen(s, e.currentTarget) },
+            gt ? d.geraetetypName(gt) : 'Aus Katalog wählen …')) : null),
         ...(auf
           ? [kabelKarte, zubehoerKarte(s), alleAngaben(s, true), fotoKarte, pruefKarte, ibnKarte]
           : [ibnKarte, fotoKarte, kabelKarte, zubehoerKarte(s), pruefKarte, alleAngaben(s, false)]),
@@ -15929,7 +16041,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
 </script>
 <script>
-MSR.version = '0.19.0 · 2026-12-04';
+MSR.version = '0.20.0 · 2026-12-04';
 window.addEventListener('error', function (e) { if (MSR.teile && e.message) MSR.teile.toast('Unerwarteter Fehler: ' + e.message, { fehler: true }); });
 if (location.hostname === 'localhost' && /[?&]szene=/.test(location.search)) {
   // Nur für die Entwicklung am Testserver: lädt eine vorbereitete Szene für Bildschirmfotos.
