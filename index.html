@@ -15,15 +15,16 @@
 /* stil/grund.css */
 /* ------------------------------------------------------------------ Farben und Maße */
 :root {
-  --bg: #f4f5f7;
-  --flaeche: #ffffff;
-  --flaeche-2: #f1f3f6;
-  --flaeche-3: #e8ebf0;
-  --linie: #e3e6eb;
-  --linie-stark: #ccd2da;
-  --text: #17202b;
-  --text-2: #566373;
-  --text-3: #8a95a3;
+  --bg: #f5f3ee;
+  --flaeche: #fffefb;
+  --flaeche-2: #f0ede6;
+  --flaeche-3: #e7e3da;
+  --linie: #e4e0d6;
+  --linie-stark: #cdc7ba;
+  --text: #1f1d1a;
+  --text-2: #5c574e;
+  --text-3: #706b60;
+  --marker: #fff0a6;
   --akzent: #0b6e7c;
   --akzent-stark: #095863;
   --akzent-weich: #e0f2f4;
@@ -33,11 +34,13 @@
   --gefahr-weich: #fdecea;
   --warn: #b26a00;
   --warn-weich: #fff3dd;
+  --warn-text: #7a4b00;
   --gut: #1f8a4c;
+  --gut-text: #1c7c44;
   --gut-weich: #e3f5ea;
 
   /* Signalarten: überall dieselbe Farbe */
-  --di: #2a78d6;
+  --di: #2c7bd9;
   --do: #eb6834;
   --ai: #1baf7a;
   --ao: #eda100;
@@ -57,11 +60,16 @@
   --s-betrieb: #1f8a4c;
   --s-entfaellt: #b3b9c2;
 
-  --schatten-1: 0 1px 2px rgba(16, 24, 40, .06);
-  --schatten-2: 0 4px 16px rgba(16, 24, 40, .10), 0 1px 3px rgba(16, 24, 40, .06);
-  --schatten-3: 0 18px 48px rgba(16, 24, 40, .20), 0 2px 8px rgba(16, 24, 40, .08);
+  --schatten-1: 0 1px 2px rgba(31, 29, 26, .06);
+  --schatten-2: 0 4px 16px rgba(31, 29, 26, .10), 0 1px 3px rgba(31, 29, 26, .06);
+  --schatten-3: 0 18px 48px rgba(31, 29, 26, .20), 0 2px 8px rgba(31, 29, 26, .08);
   --radius: 8px;
   --radius-k: 5px;
+  --radius-g: 12px;
+  /* Skalen aus Entwicklung/docs/DESIGN.md (Phase 1.2): neue Regeln nur noch mit diesen Werten; Altbestand wird
+     Bildschirm für Bildschirm umgestellt. Die Handy-Ansicht setzt die Schriftstufen in mobil.css größer. */
+  --gr-xs: 11px; --gr-s: 12px; --gr-m: 13px; --gr-l: 15px; --gr-xl: 17px; --gr-xxl: 22px;
+  --a-halb: 2px; --a-1: 4px; --a-eng: 6px; --a-2: 8px; --a-3: 12px; --a-4: 16px; --a-5: 24px; --a-6: 32px;
   --schrift: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --schrift-gross: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
@@ -70,15 +78,16 @@
 }
 
 :root[data-thema="dunkel"] {
-  --bg: #0e1217;
-  --flaeche: #151a21;
-  --flaeche-2: #1b222b;
-  --flaeche-3: #232c37;
-  --linie: #262f3a;
-  --linie-stark: #36424f;
-  --text: #e7ebf0;
-  --text-2: #a1adba;
-  --text-3: #6e7a88;
+  --bg: #151412;
+  --flaeche: #1c1b18;
+  --flaeche-2: #23221e;
+  --flaeche-3: #2c2a26;
+  --linie: #2e2c27;
+  --linie-stark: #423f38;
+  --text: #ece8e1;
+  --text-2: #a9a398;
+  --text-3: #8e887d;
+  --marker: #4a3f0f;
   --akzent: #4cc3d2;
   --akzent-stark: #73d3df;
   --akzent-weich: #10343b;
@@ -88,7 +97,9 @@
   --gefahr-weich: #3a1c1a;
   --warn: #e9a23b;
   --warn-weich: #362809;
+  --warn-text: #f2c46d;
   --gut: #4cc47f;
+  --gut-text: #4cc47f;
   --gut-weich: #12301f;
   --di: #3987e5;
   --do: #d95926;
@@ -133,19 +144,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .zahl { font-variant-numeric: tabular-nums; }
 .leise { color: var(--text-2); }
 .leiser { color: var(--text-3); }
-.klein { font-size: 12px; }
+.klein { font-size: var(--gr-s); }
 .fett { font-weight: 600; }
 .kuerzen { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .versteckt { display: none !important; }
-.reihe { display: flex; align-items: center; gap: 8px; }
-.reihe.weit { gap: 16px; }
-.reihe.eng { gap: 4px; }
-.spalte { display: flex; flex-direction: column; gap: 8px; }
+.reihe { display: flex; align-items: center; gap: var(--a-2); }
+.reihe.weit { gap: var(--a-4); }
+.reihe.eng { gap: var(--a-1); }
+.spalte { display: flex; flex-direction: column; gap: var(--a-2); }
 .dehnen { flex: 1 1 auto; min-width: 0; }
 .umbruch { flex-wrap: wrap; }
 
 *::-webkit-scrollbar { width: 12px; height: 12px; }
-*::-webkit-scrollbar-thumb { background: var(--linie-stark); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb { background: var(--linie-stark); border-radius: var(--radius); border: 3px solid transparent; background-clip: content-box; }
 *::-webkit-scrollbar-thumb:hover { background: var(--text-3); border: 3px solid transparent; background-clip: content-box; }
 *::-webkit-scrollbar-corner { background: transparent; }
 
@@ -155,8 +166,8 @@ svg.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: no
 
 /* ------------------------------------------------------------------ Schaltflächen */
 .knopf {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 32px; padding: 0 12px; border-radius: var(--radius-k);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--a-eng);
+  height: 32px; padding: 0 var(--a-3); border-radius: var(--radius-k);
   border: 1px solid var(--linie-stark); background: var(--flaeche); color: var(--text);
   font-weight: 500; cursor: pointer; white-space: nowrap; user-select: none;
   transition: background var(--tempo), border-color var(--tempo), color var(--tempo), box-shadow var(--tempo);
@@ -169,8 +180,8 @@ svg.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: no
 .knopf.still:hover { background: var(--flaeche-3); color: var(--text); }
 .knopf.gefahr { color: var(--gefahr); }
 .knopf.gefahr.haupt { background: var(--gefahr); border-color: var(--gefahr); color: #fff; }
-.knopf.klein { height: 26px; padding: 0 8px; font-size: 12.5px; }
-.knopf.gross { height: 40px; padding: 0 18px; font-size: 15px; }
+.knopf.klein { height: 26px; padding: 0 var(--a-2); font-size: var(--gr-s); }
+.knopf.gross { height: 40px; padding: 0 18px; font-size: var(--gr-l); }
 .knopf.nur-icon { width: 32px; padding: 0; }
 .knopf.klein.nur-icon { width: 26px; }
 .knopf[disabled] { opacity: .45; pointer-events: none; }
@@ -178,11 +189,11 @@ svg.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: no
 
 /* ------------------------------------------------------------------ Eingaben */
 .eingabe, .auswahl {
-  height: 32px; width: 100%; padding: 0 10px; border-radius: var(--radius-k);
+  height: 32px; width: 100%; padding: 0 var(--a-2); border-radius: var(--radius-k);
   border: 1px solid var(--linie-stark); background: var(--flaeche); color: var(--text);
   transition: border-color var(--tempo), box-shadow var(--tempo);
 }
-textarea.eingabe { height: auto; min-height: 64px; padding: 7px 10px; resize: vertical; line-height: 1.4; }
+textarea.eingabe { height: auto; min-height: 64px; padding: 7px var(--a-2); resize: vertical; line-height: 1.4; }
 .eingabe:hover, .auswahl:hover { border-color: var(--text-3); }
 .eingabe:focus, .auswahl:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akzent) 22%, transparent); }
 .eingabe::placeholder { color: var(--text-3); }
@@ -190,31 +201,31 @@ textarea.eingabe { height: auto; min-height: 64px; padding: 7px 10px; resize: ve
 .eingabe.doppelt { border-color: var(--gefahr); color: var(--gefahr); background: var(--gefahr-weich); }
 .eingabe.fehlt { border-color: var(--warn); background: var(--warn-weich); }
 .eingabe.fehlt::placeholder { color: var(--warn); }
-.feld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.feld > label, .feld > .beschriftung { font-size: 12px; font-weight: 500; color: var(--text-2); }
-.feld .hilfe { font-size: 12px; color: var(--text-3); }
+.feld { display: flex; flex-direction: column; gap: var(--a-1); min-width: 0; }
+.feld > label, .feld > .beschriftung { font-size: var(--gr-s); font-weight: 500; color: var(--text-2); }
+.feld .hilfe { font-size: var(--gr-s); color: var(--text-3); }
 .suchfeld { position: relative; }
 .suchfeld > svg { position: absolute; left: 9px; top: 8px; color: var(--text-3); pointer-events: none; }
 .suchfeld > .eingabe { padding-left: 30px; }
 .suchfeld > kbd { position: absolute; right: 8px; top: 7px; }
 kbd {
-  font: 11px/1 var(--schrift); padding: 3px 5px; border-radius: 4px; color: var(--text-3);
+  font: 11px/1 var(--schrift); padding: 3px var(--a-1); border-radius: var(--radius-k); color: var(--text-3);
   border: 1px solid var(--linie-stark); background: var(--flaeche-2);
 }
-.haken { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.haken { display: inline-flex; align-items: center; gap: var(--a-2); cursor: pointer; user-select: none; }
 .haken input { width: 15px; height: 15px; accent-color: var(--akzent); margin: 0; cursor: pointer; }
 
 /* ------------------------------------------------------------------ Pillen und Marken */
 .pille {
-  display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border-radius: 10px;
-  font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--flaeche-3); color: var(--text-2);
+  display: inline-flex; align-items: center; gap: var(--a-1); height: 20px; padding: 0 var(--a-2); border-radius: 999px;
+  font-size: var(--gr-s); font-weight: 500; white-space: nowrap; background: var(--flaeche-3); color: var(--text-2);
 }
 .pille::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--farbe, var(--text-3)); }
 .pille.ohne-punkt::before { display: none; }
 .pille.akzent { background: var(--akzent-weich); color: var(--akzent-text); }
-.pille.warn { background: var(--warn-weich); color: var(--warn); }
+.pille.warn { background: var(--warn-weich); color: var(--warn-text); }
 .pille.gefahr { background: var(--gefahr-weich); color: var(--gefahr); }
-.pille.gut { background: var(--gut-weich); color: var(--gut); }
+.pille.gut { background: var(--gut-weich); color: var(--gut-text); }
 .status-geplant { --farbe: var(--s-geplant); }
 .status-bestellt { --farbe: var(--s-bestellt); }
 .status-geliefert { --farbe: var(--s-geliefert); }
@@ -223,13 +234,15 @@ kbd {
 .status-entfällt { --farbe: var(--s-entfaellt); }
 
 .signal {
-  display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px 0 6px; border-radius: 4px;
-  font-size: 11.5px; font-weight: 600; letter-spacing: .02em; line-height: 20px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: var(--a-1); height: 20px; padding: 0 7px 0 var(--a-eng); border-radius: var(--radius-k);
+  font-size: var(--gr-xs); font-weight: 600; letter-spacing: .02em; line-height: 20px; white-space: nowrap;
   color: var(--text-2); background: color-mix(in srgb, var(--farbe) 13%, transparent);
 }
 .signal::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--farbe); flex: none; }
 .signal b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
-.signal.null { opacity: .38; }
+.signal.null { color: var(--text-3); background: none; }
+.signal.null b { color: var(--text-3); font-weight: 400; }
+.signal.null::before { opacity: .4; }
 .sig-di { --farbe: var(--di); } .sig-do { --farbe: var(--do); } .sig-ai { --farbe: var(--ai); }
 .sig-ao { --farbe: var(--ao); } .sig-namur { --farbe: var(--namur); }
 
@@ -239,55 +252,55 @@ kbd {
 
 /* ------------------------------------------------------------------ Karten */
 .karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); box-shadow: var(--schatten-1); }
-.karte > .karten-kopf { display: flex; align-items: center; gap: 8px; padding: 14px 16px 0; }
-.karte > .karten-inhalt { padding: 14px 16px 16px; }
+.karte > .karten-kopf { display: flex; align-items: center; gap: var(--a-2); padding: var(--a-3) var(--a-4) 0; }
+.karte > .karten-inhalt { padding: var(--a-3) var(--a-4) var(--a-4); }
 
 /* ------------------------------------------------------------------ Überlagerungen */
 .schleier {
-  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px;
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--a-5);
   background: rgba(13, 20, 28, .42); backdrop-filter: blur(2px); animation: einblenden var(--tempo);
 }
 .dialog {
   width: min(520px, 100%); max-height: calc(100vh - 48px); display: flex; flex-direction: column;
-  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; box-shadow: var(--schatten-3);
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius-g); box-shadow: var(--schatten-3);
   animation: hochkommen 180ms cubic-bezier(.2, .8, .3, 1);
 }
 .dialog.breit { width: min(860px, 100%); }
 .dialog.sehr-breit { width: min(1120px, 100%); }
-.dialog > header { display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 6px; }
-.dialog > header h2 { font-size: 17px; }
-.dialog > .dialog-inhalt { padding: 10px 20px 16px; overflow: auto; }
-.dialog > footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--linie); }
-.dialog > footer .links { margin-right: auto; display: flex; gap: 8px; align-items: center; }
+.dialog > header { display: flex; align-items: flex-start; gap: var(--a-3); padding: 18px var(--a-5) var(--a-eng); }
+.dialog > header h2 { font-size: var(--gr-xl); }
+.dialog > .dialog-inhalt { padding: var(--a-2) var(--a-5) var(--a-4); overflow: auto; }
+.dialog > footer { display: flex; justify-content: flex-end; gap: var(--a-2); padding: var(--a-3) var(--a-5) var(--a-4); border-top: 1px solid var(--linie); }
+.dialog > footer .links { margin-right: auto; display: flex; gap: var(--a-2); align-items: center; }
 
 .schwebe {
-  position: fixed; z-index: 200; min-width: 180px; max-width: 420px; padding: 4px;
+  position: fixed; z-index: 200; min-width: 180px; max-width: 420px; padding: var(--a-1);
   background: var(--flaeche); border: 1px solid var(--linie-stark); border-radius: var(--radius); box-shadow: var(--schatten-2);
   animation: hochkommen 110ms cubic-bezier(.2, .8, .3, 1);
 }
 .menue-eintrag {
-  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 4px 10px; border: 0; border-radius: 5px;
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: var(--a-1) var(--a-2); border: 0; border-radius: var(--radius-k);
   background: transparent; text-align: left; cursor: pointer; color: var(--text);
 }
 .menue-eintrag:hover, .menue-eintrag.gewaehlt { background: var(--flaeche-3); }
 .menue-eintrag.gefahr { color: var(--gefahr); }
-.menue-eintrag .rechts { margin-left: auto; color: var(--text-3); font-size: 12px; }
+.menue-eintrag .rechts { margin-left: auto; color: var(--text-3); font-size: var(--gr-s); }
 .menue-eintrag svg { color: var(--text-2); }
 .menue-eintrag.gefahr svg { color: inherit; }
-.menue-trenner { height: 1px; margin: 4px 0; background: var(--linie); }
-.menue-titel { padding: 6px 10px 2px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+.menue-trenner { height: 1px; margin: var(--a-1) 0; background: var(--linie); }
+.menue-titel { padding: var(--a-eng) var(--a-2) var(--a-halb); font-size: var(--gr-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
 .schwebe .liste { max-height: 300px; overflow: auto; }
-.schwebe .schwebe-suche { padding: 4px 4px 6px; }
+.schwebe .schwebe-suche { padding: var(--a-1) var(--a-1) var(--a-eng); }
 
-.toasts { position: fixed; z-index: 300; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toasts { position: fixed; z-index: 300; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-direction: column; gap: var(--a-2); align-items: center; pointer-events: none; }
 .toast {
-  pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 9px 12px 9px 14px; border-radius: 9px;
-  background: #1c2530; color: #f1f4f7; box-shadow: var(--schatten-2); font-size: 13.5px; max-width: min(640px, 90vw);
+  pointer-events: auto; display: flex; align-items: center; gap: var(--a-3); padding: 9px var(--a-3) 9px var(--a-3); border-radius: 9px;
+  background: #262420; color: #f3f0ea; box-shadow: var(--schatten-2); font-size: var(--gr-m); max-width: min(640px, 90vw);
   animation: hochkommen 200ms cubic-bezier(.2, .8, .3, 1);
 }
-:root[data-thema="dunkel"] .toast { background: #e7ebf0; color: #17202b; }
+:root[data-thema="dunkel"] .toast { background: #ece8e1; color: #1f1d1a; }
 .toast.fehler { background: var(--gefahr); color: #fff; }
-.toast button { border: 0; background: transparent; color: #7fd7e3; font-weight: 600; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+.toast button { border: 0; background: transparent; color: #7fd7e3; font-weight: 600; cursor: pointer; padding: var(--a-halb) var(--a-1); border-radius: var(--radius-k); }
 :root[data-thema="dunkel"] .toast button { color: #0b6e7c; }
 .toast.fehler button { color: #fff; text-decoration: underline; }
 .toast.geht { animation: ausblenden 180ms forwards; }
@@ -299,27 +312,27 @@ kbd {
 @keyframes puls { 50% { opacity: .35; } }
 
 /* ------------------------------------------------------------------ Reiter */
-.reiter { display: flex; gap: 2px; border-bottom: 1px solid var(--linie); padding: 0 4px; }
+.reiter { display: flex; gap: var(--a-halb); border-bottom: 1px solid var(--linie); padding: 0 var(--a-1); }
 .reiter button {
-  position: relative; height: 36px; padding: 0 12px; border: 0; background: transparent; color: var(--text-2);
-  font-weight: 500; cursor: pointer; border-radius: 6px 6px 0 0; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  position: relative; height: 36px; padding: 0 var(--a-3); border: 0; background: transparent; color: var(--text-2);
+  font-weight: 500; cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; display: inline-flex; align-items: center; gap: var(--a-eng); white-space: nowrap;
 }
 .reiter button:hover { color: var(--text); background: var(--flaeche-2); }
 .reiter button.aktiv { color: var(--akzent-text); }
 .reiter button.aktiv::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--akzent); }
-.reiter .anzahl { font-size: 11px; padding: 1px 6px; border-radius: 8px; background: var(--flaeche-3); color: var(--text-2); }
+.reiter .anzahl { font-size: var(--gr-xs); padding: 1px var(--a-eng); border-radius: var(--radius); background: var(--flaeche-3); color: var(--text-2); }
 
-.umschalter { display: inline-flex; padding: 2px; border-radius: 7px; background: var(--flaeche-3); }
-.umschalter button { height: 26px; padding: 0 10px; border: 0; border-radius: 5px; background: transparent; color: var(--text-2); font-weight: 500; font-size: 12.5px; cursor: pointer; }
+.umschalter { display: inline-flex; padding: var(--a-halb); border-radius: 7px; background: var(--flaeche-3); }
+.umschalter button { height: 26px; padding: 0 var(--a-2); border: 0; border-radius: var(--radius-k); background: transparent; color: var(--text-2); font-weight: 500; font-size: var(--gr-s); cursor: pointer; }
 .umschalter button.aktiv { background: var(--flaeche); color: var(--text); box-shadow: var(--schatten-1); }
 
 /* ------------------------------------------------------------------ Einfache Tabellen */
-table.liste { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.liste { width: 100%; border-collapse: collapse; font-size: var(--gr-m); }
 table.liste th {
-  position: sticky; top: 0; z-index: 1; text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
-  color: var(--text-2); background: var(--flaeche-2); padding: 8px 12px; border-bottom: 1px solid var(--linie); white-space: nowrap;
+  position: sticky; top: 0; z-index: 1; text-align: left; font-size: var(--gr-xs); font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--text-2); background: var(--flaeche-2); padding: var(--a-2) var(--a-3); border-bottom: 1px solid var(--linie); white-space: nowrap;
 }
-table.liste td { padding: 7px 12px; border-bottom: 1px solid var(--linie); vertical-align: middle; }
+table.liste td { padding: 7px var(--a-3); border-bottom: 1px solid var(--linie); vertical-align: middle; }
 table.liste tr:last-child td { border-bottom: 0; }
 table.liste tbody tr.klickbar { cursor: pointer; }
 table.liste tbody tr.klickbar:hover td { background: var(--flaeche-2); }
@@ -327,20 +340,23 @@ table.liste td.r, table.liste th.r { text-align: right; font-variant-numeric: ta
 table.liste tr.summe td { font-weight: 600; background: var(--flaeche-2); border-top: 1px solid var(--linie-stark); }
 table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 
-.leerzustand { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 48px 24px; color: var(--text-2); }
+.leerzustand { display: flex; flex-direction: column; align-items: center; gap: var(--a-2); text-align: center; padding: 48px var(--a-5); color: var(--text-2); }
 .leerzustand .kreis { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--akzent-weich); color: var(--akzent-text); }
 .leerzustand .kreis svg { width: 26px; height: 26px; }
 .leerzustand h2 { color: var(--text); }
 .leerzustand p { max-width: 460px; }
 
-.hinweisbox { display: flex; gap: 10px; padding: 10px 12px; border-radius: var(--radius); background: var(--akzent-weich); color: var(--akzent-text); font-size: 13px; }
+.hinweisbox { display: flex; gap: var(--a-2); padding: var(--a-2) var(--a-3); border-radius: var(--radius); background: var(--akzent-weich); color: var(--akzent-text); font-size: var(--gr-m); }
 .hinweisbox.warn { background: var(--warn-weich); color: var(--warn); }
 .hinweisbox.gefahr { background: var(--gefahr-weich); color: var(--gefahr); }
-.hinweisbox svg { margin-top: 2px; }
+.hinweisbox svg { margin-top: var(--a-halb); }
 
 /* Umschalter-Knöpfe nicht mitten im Wort umbrechen („E/A-Liste“); passt die Leiste nicht in eine Zeile (Tablet), bricht sie zwischen den Knöpfen um. */
 .umschalter button { white-space: nowrap; }
 .umschalter { flex-wrap: wrap; max-width: 100%; }
+
+/* Text 3 erreicht auf Fläche 3 nur 4,2 : 1 (axe-core): dort Text 2 (DESIGN.md, Abschnitt 1) */
+.schreibweise .leiser, .gewaehlt > .rechts, .menue-eintrag:hover .rechts { color: var(--text-2); }
 
 /* stil/rahmen.css */
 /* ------------------------------------------------------------------ Programmrahmen */
@@ -350,72 +366,72 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 .leiste {
   display: flex; flex-direction: column; min-height: 0; background: var(--flaeche); border-right: 1px solid var(--linie);
 }
-.marke { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 14px; flex: none; }
+.marke { display: flex; align-items: center; gap: var(--a-2); height: 56px; padding: 0 var(--a-3); flex: none; }
 .marke .zeichen {
-  width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none;
+  width: 28px; height: 28px; border-radius: var(--radius); display: grid; place-items: center; flex: none;
   background: linear-gradient(135deg, var(--akzent), color-mix(in srgb, var(--akzent) 55%, #1a2a6c)); color: #fff;
 }
 .marke .zeichen svg { width: 17px; height: 17px; stroke-width: 2; }
 .marke .name { font: 600 15px/1.1 var(--schrift-gross); letter-spacing: -.01em; }
-.marke .unter { font-size: 11px; color: var(--text-3); }
+.marke .unter { font-size: var(--gr-xs); color: var(--text-3); }
 
 .projektwahl {
-  margin: 4px 10px 10px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer;
+  margin: var(--a-1) var(--a-2) var(--a-2); padding: var(--a-2) var(--a-2); display: flex; align-items: center; gap: var(--a-2); cursor: pointer;
   border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche-2); text-align: left; width: calc(100% - 20px);
   transition: border-color var(--tempo), background var(--tempo);
 }
 .projektwahl:hover { border-color: var(--linie-stark); background: var(--flaeche-3); }
-.projektwahl .titel { font-weight: 600; font-size: 13.5px; }
-.projektwahl .unter { font-size: 11.5px; color: var(--text-3); }
+.projektwahl .titel { font-weight: 600; font-size: var(--gr-m); }
+.projektwahl .unter { font-size: var(--gr-xs); color: var(--text-3); }
 
-.navi { flex: 1 1 auto; overflow: auto; padding: 2px 8px; display: flex; flex-direction: column; gap: 1px; }
-.navi .abschnitt { padding: 14px 8px 5px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.navi { flex: 1 1 auto; overflow: auto; padding: var(--a-halb) var(--a-2); display: flex; flex-direction: column; gap: 1px; }
+.navi .abschnitt { padding: var(--a-3) var(--a-2) var(--a-1); font-size: var(--gr-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
 .navi a {
-  display: flex; align-items: center; gap: 10px; height: 33px; padding: 0 9px; border-radius: 6px; color: var(--text-2);
+  display: flex; align-items: center; gap: var(--a-2); height: 33px; padding: 0 9px; border-radius: var(--radius); color: var(--text-2);
   font-weight: 500; text-decoration: none; cursor: pointer; position: relative;
   transition: background var(--tempo), color var(--tempo);
 }
 .navi a:hover { background: var(--flaeche-2); color: var(--text); }
 .navi a.aktiv { background: var(--akzent-weich); color: var(--akzent-text); }
-.navi a .anzahl { margin-left: auto; font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
-.navi a.aktiv .anzahl { color: inherit; opacity: .75; }
-.navi a .marke-warn { margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--warn-weich); color: var(--warn); font-size: 11px; font-weight: 600; display: grid; place-items: center; }
+.navi a .anzahl { margin-left: auto; font-size: var(--gr-xs); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.navi a.aktiv .anzahl { color: inherit; }
+.navi a .marke-warn { margin-left: auto; min-width: 18px; height: 18px; padding: 0 var(--a-1); border-radius: 9px; background: var(--warn-weich); color: var(--warn); font-size: var(--gr-xs); font-weight: 600; display: grid; place-items: center; }
 
-.leisten-fuss { flex: none; padding: 8px 10px 10px; border-top: 1px solid var(--linie); display: flex; flex-direction: column; gap: 6px; }
-.abgleich { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 12px; color: var(--text-2); cursor: pointer; border: 0; background: transparent; width: 100%; text-align: left; }
+.leisten-fuss { flex: none; padding: var(--a-2) var(--a-2) var(--a-2); border-top: 1px solid var(--linie); display: flex; flex-direction: column; gap: var(--a-eng); }
+.abgleich { display: flex; align-items: center; gap: var(--a-2); padding: var(--a-eng) var(--a-2); border-radius: var(--radius); font-size: var(--gr-s); color: var(--text-2); cursor: pointer; border: 0; background: transparent; width: 100%; text-align: left; }
 .abgleich:hover { background: var(--flaeche-2); }
 .abgleich .lampe { width: 8px; height: 8px; border-radius: 50%; background: var(--gut); flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gut) 18%, transparent); }
 .abgleich.speichert .lampe { background: var(--ai); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ai) 18%, transparent); animation: puls 1s infinite; }
 .abgleich.fehler .lampe { background: var(--gefahr); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gefahr) 18%, transparent); }
 .abgleich.hinweis .lampe { background: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 18%, transparent); }
 .abgleich.getrennt .lampe { background: var(--text-3); box-shadow: none; }
-.benutzer { display: flex; align-items: center; gap: 8px; padding: 4px 8px; }
-.benutzerknopf { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; padding: 4px; margin: -4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: 6px; cursor: pointer; }
+.benutzer { display: flex; align-items: center; gap: var(--a-2); padding: var(--a-1) var(--a-2); }
+.benutzerknopf { display: flex; align-items: center; gap: var(--a-2); flex: 1; min-width: 0; padding: var(--a-1); margin: -4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--radius); cursor: pointer; }
 .benutzerknopf:hover { background: var(--flaeche-3); }
 .benutzerwahl { display: inline-flex; align-items: center; border: 1px solid var(--linie); border-radius: 999px; background: var(--flaeche); overflow: hidden; }
 .benutzerwahl.an { border-color: var(--akzent); background: var(--akzent-weich); }
-.benutzerwahl > button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; padding: 4px 8px 4px 4px; cursor: pointer; }
-.benutzerwahl > button.weg { padding: 4px 8px 4px 2px; color: var(--text-2); }
+.benutzerwahl > button { display: inline-flex; align-items: center; gap: var(--a-eng); border: 0; background: none; color: inherit; font: inherit; font-size: var(--gr-m); padding: var(--a-1) var(--a-2) var(--a-1) var(--a-1); cursor: pointer; }
+.benutzerwahl > button.weg { padding: var(--a-1) var(--a-2) var(--a-1) var(--a-halb); color: var(--text-2); }
 .benutzerwahl > button.weg:hover { color: var(--gefahr, #c0392b); }
-.kuerzelbild { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 11px; font-weight: 700; color: #fff; background: var(--farbe, var(--akzent)); }
+.kuerzelbild { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: var(--gr-xs); font-weight: 700; color: #fff; background: var(--farbe, var(--akzent)); }
 .kuerzelbild.klein { width: 20px; height: 20px; font-size: 9.5px; }
 
 #app.schmal .leiste .text, #app.schmal .navi .abschnitt, #app.schmal .navi a .anzahl, #app.schmal .navi a .marke-warn { display: none; }
-#app.schmal .projektwahl { justify-content: center; padding: 8px 0; }
+#app.schmal .projektwahl { justify-content: center; padding: var(--a-2) 0; }
 #app.schmal .navi a { justify-content: center; padding: 0; }
-#app.schmal .marke { padding: 0 14px; }
+#app.schmal .marke { padding: 0 var(--a-3); }
 
 /* ------------------------------------------------------------------ Hauptbereich */
 .hauptbereich { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100vh; }
-.kopf { flex: none; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px; }
+.kopf { flex: none; display: flex; align-items: center; gap: var(--a-3); height: 56px; padding: 0 var(--a-5); }
 .kopf h1 { font-size: 19px; }
-.kopf .pfad { font-size: 12px; color: var(--text-3); }
-.inhalt { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 20px 24px; }
+.kopf .pfad { font-size: var(--gr-s); color: var(--text-3); }
+.inhalt { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 var(--a-5) var(--a-5); }
 .inhalt.voll { overflow: hidden; padding: 0; display: flex; flex-direction: column; }
-.seite { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.seite { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--a-4); }
 
 /* ------------------------------------------------------------------ Willkommen */
-.willkommen { height: 100vh; overflow: auto; display: grid; place-items: center; padding: 32px;
+.willkommen { height: 100vh; overflow: auto; display: grid; place-items: center; padding: var(--a-6);
   background:
     radial-gradient(900px 500px at 12% -10%, color-mix(in srgb, var(--akzent) 16%, transparent), transparent 70%),
     radial-gradient(700px 420px at 100% 110%, color-mix(in srgb, var(--do) 12%, transparent), transparent 70%),
@@ -423,14 +439,14 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 }
 .willkommen .tafel { width: min(980px, 100%); display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 18px; box-shadow: var(--schatten-3); overflow: hidden; }
 .willkommen .links { padding: 40px 40px 36px; display: flex; flex-direction: column; gap: 18px; }
-.willkommen .rechts { padding: 40px 36px; background: var(--flaeche-2); border-left: 1px solid var(--linie); display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.willkommen .rechts { padding: 40px 36px; background: var(--flaeche-2); border-left: 1px solid var(--linie); display: flex; flex-direction: column; gap: var(--a-3); justify-content: center; }
 .willkommen h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; }
-.willkommen .einleitung { color: var(--text-2); font-size: 15px; }
-.willkommen .schritt { display: flex; gap: 12px; align-items: flex-start; }
-.willkommen .schritt .nr { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--akzent-weich); color: var(--akzent-text); }
+.willkommen .einleitung { color: var(--text-2); font-size: var(--gr-l); }
+.willkommen .schritt { display: flex; gap: var(--a-3); align-items: flex-start; }
+.willkommen .schritt .nr { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: var(--gr-s); font-weight: 700; background: var(--akzent-weich); color: var(--akzent-text); }
 .willkommen .schritt.erledigt .nr { background: var(--gut-weich); color: var(--gut); }
 .wahlkarte {
-  display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 10px; border: 1px solid var(--linie-stark); background: var(--flaeche);
+  display: flex; gap: var(--a-3); align-items: flex-start; padding: var(--a-3); border-radius: var(--radius); border: 1px solid var(--linie-stark); background: var(--flaeche);
   cursor: pointer; text-align: left; width: 100%; transition: border-color var(--tempo), box-shadow var(--tempo), transform var(--tempo);
 }
 .wahlkarte:hover { border-color: var(--akzent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akzent) 16%, transparent); }
@@ -438,43 +454,43 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 .wahlkarte .bild { width: 36px; height: 36px; border-radius: 9px; flex: none; display: grid; place-items: center; background: var(--akzent-weich); color: var(--akzent-text); }
 .wahlkarte .bild svg { width: 19px; height: 19px; }
 .wahlkarte .titel { font-weight: 600; }
-.wahlkarte .text { font-size: 12.5px; color: var(--text-2); }
+.wahlkarte .text { font-size: var(--gr-s); color: var(--text-2); }
 .wahlkarte[disabled] { opacity: .5; pointer-events: none; }
 @media (max-width: 860px) { .willkommen .tafel { grid-template-columns: 1fr; } .willkommen .rechts { border-left: 0; border-top: 1px solid var(--linie); } }
 
 /* ------------------------------------------------------------------ Befehlspalette */
-.palette { width: min(620px, 100%); align-self: start; margin-top: 12vh; background: var(--flaeche); border: 1px solid var(--linie-stark); border-radius: 12px; box-shadow: var(--schatten-3); overflow: hidden; animation: hochkommen 140ms; }
-.palette input { width: 100%; height: 50px; border: 0; outline: 0; background: transparent; padding: 0 18px; font-size: 16px; border-bottom: 1px solid var(--linie); }
-.palette .liste { max-height: 380px; overflow: auto; padding: 6px; }
+.palette { width: min(620px, 100%); align-self: start; margin-top: 12vh; background: var(--flaeche); border: 1px solid var(--linie-stark); border-radius: var(--radius-g); box-shadow: var(--schatten-3); overflow: hidden; animation: hochkommen 140ms; }
+.palette input { width: 100%; height: 50px; border: 0; outline: 0; background: transparent; padding: 0 18px; font-size: var(--gr-xl); border-bottom: 1px solid var(--linie); }
+.palette .liste { max-height: 380px; overflow: auto; padding: var(--a-eng); }
 .palette .menue-eintrag { min-height: 36px; }
-.palette .fuss { display: flex; gap: 14px; padding: 8px 14px; border-top: 1px solid var(--linie); font-size: 11.5px; color: var(--text-3); }
+.palette .fuss { display: flex; gap: var(--a-3); padding: var(--a-2) var(--a-3); border-top: 1px solid var(--linie); font-size: var(--gr-xs); color: var(--text-3); }
 
 /* Tablet hochkant und schmale Fenster: Seitenleiste wie „eingeklappt“ (nur Symbole), damit Tabelle und Detail Platz haben. */
 @media (max-width: 900px) {
   #app { grid-template-columns: 56px minmax(0, 1fr); }
   #app .leiste .text, #app .navi .abschnitt, #app .navi a .anzahl, #app .navi a .marke-warn { display: none; }
-  #app .projektwahl { justify-content: center; padding: 8px 0; }
+  #app .projektwahl { justify-content: center; padding: var(--a-2) 0; }
   #app .navi a { justify-content: center; padding: 0; }
-  #app .marke { padding: 0 14px; }
+  #app .marke { padding: 0 var(--a-3); }
 }
 
 /* Seitenkopf: Titel wird nie gekürzt; passen Umschalter und Knöpfe nicht daneben (Auswertungen, schmale Fenster),
    rücken sie in eine zweite Zeile, statt den Titel zu verdecken oder rechts abgeschnitten zu werden. */
-.kopf { height: auto; min-height: 56px; flex-wrap: wrap; row-gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+.kopf { height: auto; min-height: 56px; flex-wrap: wrap; row-gap: var(--a-2); padding-top: var(--a-2); padding-bottom: var(--a-2); }
 .kopf > .dehnen { min-width: max-content; }
-.kopf > .reihe { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+.kopf > .reihe { flex-wrap: wrap; justify-content: flex-end; row-gap: var(--a-2); }
 @media (max-width: 900px) {
-  .kopf { padding-left: 16px; padding-right: 16px; }
+  .kopf { padding-left: var(--a-4); padding-right: var(--a-4); }
 }
 
 /* stil/tabelle.css */
 /* ------------------------------------------------------------------ Werkzeugleiste der Tabelle */
-.werkzeug { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 20px 10px; flex-wrap: wrap; }
+.werkzeug { flex: none; display: flex; align-items: center; gap: var(--a-2); padding: 0 var(--a-5) var(--a-2); flex-wrap: wrap; }
 .werkzeug .suchfeld { width: 260px; }
-.werkzeug .trenner { width: 1px; height: 20px; background: var(--linie); margin: 0 2px; }
+.werkzeug .trenner { width: 1px; height: 20px; background: var(--linie); margin: 0 var(--a-halb); }
 .filterchip {
-  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 14px; cursor: pointer;
-  border: 1px dashed var(--linie-stark); background: transparent; color: var(--text-2); font-size: 12.5px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: var(--a-eng); height: 28px; padding: 0 var(--a-2); border-radius: 999px; cursor: pointer;
+  border: 1px dashed var(--linie-stark); background: transparent; color: var(--text-2); font-size: var(--gr-s); font-weight: 500;
   transition: background var(--tempo), border-color var(--tempo), color var(--tempo);
 }
 .filterchip:hover { background: var(--flaeche); border-color: var(--text-3); color: var(--text); }
@@ -490,8 +506,8 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 .tab-koerper { position: relative; width: max-content; min-width: 100%; }
 
 .tk {
-  position: relative; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px; height: 100%;
-  font-size: 11.5px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--text-2);
+  position: relative; flex: none; display: flex; align-items: center; gap: var(--a-1); padding: 0 var(--a-2); height: 100%;
+  font-size: var(--gr-xs); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--text-2);
   border-right: 1px solid var(--linie); cursor: pointer; user-select: none; background: var(--flaeche-2);
 }
 .tk:hover { color: var(--text); background: var(--flaeche-3); }
@@ -513,8 +529,8 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 @keyframes blitz { from { background: color-mix(in srgb, var(--ai) 32%, var(--flaeche)); } }
 
 .tz {
-  flex: none; display: flex; align-items: center; gap: 6px; padding: 0 8px; height: 100%; min-width: 0;
-  border-right: 1px solid var(--linie); font-size: 13px; background: var(--flaeche); cursor: default; position: relative;
+  flex: none; display: flex; align-items: center; gap: var(--a-eng); padding: 0 var(--a-2); height: 100%; min-width: 0;
+  border-right: 1px solid var(--linie); font-size: var(--gr-m); background: var(--flaeche); cursor: default; position: relative;
 }
 .tz > .wert { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .tz.rechts { justify-content: flex-end; font-variant-numeric: tabular-nums; }
@@ -523,11 +539,11 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 .tz.fest.aktiv { z-index: 4; }
 .tz.nur-lesen { color: var(--text-2); }
 .tz .platz { color: var(--text-3); font-style: italic; }
-.tz.tagging { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; }
+.tz.tagging { font-family: var(--mono); font-size: var(--gr-s); font-weight: 600; letter-spacing: -.01em; }
 .tz.tagging .wert { flex: 1 1 auto; }
 .tz .warnzeichen { color: var(--gefahr); display: grid; place-items: center; flex: none; }
 .tz .warnzeichen svg { width: 14px; height: 14px; }
-.tz .oeffner { opacity: 0; border: 0; background: transparent; color: var(--text-3); cursor: pointer; padding: 2px; border-radius: 4px; display: grid; place-items: center; flex: none; }
+.tz .oeffner { opacity: 0; border: 0; background: transparent; color: var(--text-3); cursor: pointer; padding: var(--a-halb); border-radius: var(--radius-k); display: grid; place-items: center; flex: none; }
 .tab-zeile:hover .tz .oeffner, .tz.aktiv .oeffner { opacity: 1; }
 .tz .oeffner:hover { background: var(--flaeche-3); color: var(--akzent); }
 .tz.sig { font-weight: 600; }
@@ -538,7 +554,7 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 .tk.wahl { justify-content: center; padding: 0; }
 .tk.wahl input { width: 15px; height: 15px; accent-color: var(--akzent); margin: 0; cursor: pointer; }
 
-.kabelchip { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 4px; background: var(--flaeche-3); color: var(--text-2); font-size: 11.5px; font-weight: 500; white-space: nowrap; flex: none; }
+.kabelchip { display: inline-flex; align-items: center; gap: var(--a-1); height: 20px; padding: 0 7px; border-radius: var(--radius-k); background: var(--flaeche-3); color: var(--text-2); font-size: var(--gr-xs); font-weight: 500; white-space: nowrap; flex: none; }
 .kabelchip.sammel { background: var(--akzent-weich); color: var(--akzent-text); }
 .kabelchip.doppelt { background: var(--gefahr-weich); color: var(--gefahr); }
 .kabelchip svg { width: 11px; height: 11px; }
@@ -548,110 +564,110 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 
 /* Gruppenzeile (Anlagenteil) */
 .tab-zeile.gruppe { background: var(--flaeche-2); border-bottom: 1px solid var(--linie-stark); z-index: 1; }
-.tab-zeile.gruppe .gruppen-inhalt { position: sticky; left: 0; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 6px; height: 100%; max-width: 100vw; }
-.tab-zeile.gruppe .klapp { border: 0; background: transparent; cursor: pointer; width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; color: var(--text-2); transition: transform var(--tempo); }
+.tab-zeile.gruppe .gruppen-inhalt { position: sticky; left: 0; display: flex; align-items: center; gap: var(--a-2); padding: 0 var(--a-2) 0 var(--a-eng); height: 100%; max-width: 100vw; }
+.tab-zeile.gruppe .klapp { border: 0; background: transparent; cursor: pointer; width: 22px; height: 22px; border-radius: var(--radius-k); display: grid; place-items: center; color: var(--text-2); transition: transform var(--tempo); }
 .tab-zeile.gruppe .klapp:hover { background: var(--flaeche-3); }
 .tab-zeile.gruppe.zu .klapp { transform: rotate(-90deg); }
-.tab-zeile.gruppe .gname { font-weight: 600; font-size: 13.5px; }
-.tab-zeile.gruppe .ganzahl { font-size: 12px; color: var(--text-3); }
+.tab-zeile.gruppe .gname { font-weight: 600; font-size: var(--gr-m); }
+.tab-zeile.gruppe .ganzahl { font-size: var(--gr-s); color: var(--text-3); }
 .tab-zeile.gruppe .gmenue { opacity: 0; }
 .tab-zeile.gruppe:hover .gmenue { opacity: 1; }
 .tab-zeile.neu { border-bottom: 1px solid var(--linie); }
-.tab-zeile.neu button { position: sticky; left: 0; display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 14px 0 44px; border: 0; background: transparent; color: var(--text-3); cursor: pointer; font-size: 12.5px; }
+.tab-zeile.neu button { position: sticky; left: 0; display: flex; align-items: center; gap: var(--a-eng); height: 100%; padding: 0 var(--a-3) 0 44px; border: 0; background: transparent; color: var(--text-3); cursor: pointer; font-size: var(--gr-s); }
 .tab-zeile.neu button:hover { color: var(--akzent); }
 
 /* Bearbeiten in der Zelle */
 .zell-editor { position: absolute; z-index: 20; display: flex; background: var(--flaeche); box-shadow: 0 0 0 2px var(--akzent), var(--schatten-2); border-radius: 2px; }
-.zell-editor input { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; padding: 0 8px; font-size: 13px; }
+.zell-editor input { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; padding: 0 var(--a-2); font-size: var(--gr-m); }
 .zell-editor input.rechts { text-align: right; font-variant-numeric: tabular-nums; }
-.zell-editor input.mono { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+.zell-editor input.mono { font-family: var(--mono); font-size: var(--gr-s); font-weight: 600; }
 
 /* Jemand anderes hat das Feld während der Eingabe geändert */
 .konflikt-hinweis {
-  display: flex; gap: 8px; padding: 8px 10px; border-radius: var(--radius); font-size: 12.5px; line-height: 1.4; color: var(--text);
+  display: flex; gap: var(--a-2); padding: var(--a-2) var(--a-2); border-radius: var(--radius); font-size: var(--gr-s); line-height: 1.4; color: var(--text);
   background: var(--warn-weich); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); animation: hochkommen 160ms;
 }
 .konflikt-hinweis > svg { flex: none; margin-top: 1px; color: var(--warn); }
-.konflikt-hinweis .reihe { gap: 6px; margin-top: 6px; }
+.konflikt-hinweis .reihe { gap: var(--a-eng); margin-top: var(--a-eng); }
 .zell-editor.konflikt { box-shadow: 0 0 0 2px var(--warn), var(--schatten-2); }
 .zell-editor .konflikt-hinweis { position: absolute; left: -2px; top: calc(100% + 6px); width: max(100%, 400px); box-shadow: var(--schatten-2); }
 .eingabe.konflikt, .eingabe.konflikt:focus, .auswahl.konflikt, .auswahl.konflikt:focus { border-color: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 22%, transparent); }
-.schwebe > div > .konflikt-hinweis { margin: 4px; width: 300px; max-width: 80vw; }
+.schwebe > div > .konflikt-hinweis { margin: var(--a-1); width: 300px; max-width: 80vw; }
 .kabelzeile .konflikt-hinweis { grid-column: 1 / -1; }
 .feld:has(> .konflikt-hinweis) { position: relative; }
 .feld > .konflikt-hinweis { position: absolute; left: 0; top: calc(100% + 4px); width: 340px; max-width: 80vw; z-index: 20; box-shadow: var(--schatten-2); }
 .feld:last-child > .konflikt-hinweis { left: auto; right: 0; }
 
-.tab-fuss { flex: none; display: flex; align-items: center; gap: 14px; height: 34px; padding: 0 20px; border-top: 1px solid var(--linie); background: var(--flaeche); font-size: 12px; color: var(--text-2); }
-.tab-fuss .signale { display: flex; gap: 5px; margin-left: auto; }
+.tab-fuss { flex: none; display: flex; align-items: center; gap: var(--a-3); height: 34px; padding: 0 var(--a-5); border-top: 1px solid var(--linie); background: var(--flaeche); font-size: var(--gr-s); color: var(--text-2); }
+.tab-fuss .signale { display: flex; gap: var(--a-1); margin-left: auto; }
 
 .massenleiste {
-  position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 6px;
-  padding: 6px 8px 6px 14px; border-radius: 12px; background: #1c2530; color: #f1f4f7; box-shadow: var(--schatten-3); animation: hochkommen 160ms;
+  position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: var(--a-eng);
+  padding: var(--a-eng) var(--a-2) var(--a-eng) var(--a-3); border-radius: var(--radius-g); background: #262420; color: #f3f0ea; box-shadow: var(--schatten-3); animation: hochkommen 160ms;
 }
-.massenleiste .knopf { background: transparent; border-color: transparent; color: #f1f4f7; }
+.massenleiste .knopf { background: transparent; border-color: transparent; color: #f3f0ea; }
 .massenleiste .knopf:hover { background: rgba(255, 255, 255, .12); }
 .massenleiste .knopf.gefahr { color: #ff9c94; }
-.massenleiste .zahl { font-weight: 600; margin-right: 6px; white-space: nowrap; }
+.massenleiste .zahl { font-weight: 600; margin-right: var(--a-eng); white-space: nowrap; }
 
 /* ------------------------------------------------------------------ Detailansicht (Schublade) */
 .schublade { flex: none; width: 440px; max-width: 46vw; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--linie-stark); background: var(--flaeche); animation: reinschieben 180ms cubic-bezier(.2, .8, .3, 1); }
-.schublade > header { flex: none; padding: 14px 16px 10px; display: flex; flex-direction: column; gap: 8px; }
-.schublade .titelzeile { display: flex; align-items: center; gap: 8px; }
+.schublade > header { flex: none; padding: var(--a-3) var(--a-4) var(--a-2); display: flex; flex-direction: column; gap: var(--a-2); }
+.schublade .titelzeile { display: flex; align-items: center; gap: var(--a-2); }
 .schublade .tagging-gross { font: 600 19px/1.2 var(--mono); letter-spacing: -.02em; }
 .schublade .tagging-gross.offen { font-family: var(--schrift); font-style: italic; color: var(--text-3); font-weight: 500; }
-.schublade .rumpf { flex: 1 1 auto; overflow: auto; padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 18px; }
-.schublade h3 { display: flex; align-items: center; gap: 8px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 8px; }
+.schublade .rumpf { flex: 1 1 auto; overflow: auto; padding: var(--a-3) var(--a-4) var(--a-5); display: flex; flex-direction: column; gap: 18px; }
+.schublade h3 { display: flex; align-items: center; gap: var(--a-2); font-size: var(--gr-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-bottom: var(--a-2); }
 .schublade h3::after { content: ""; flex: 1; height: 1px; background: var(--linie); }
-.raster { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 10px; }
+.raster { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--a-2) var(--a-2); }
 .raster .s2 { grid-column: span 2; } .raster .s3 { grid-column: span 3; } .raster .s4 { grid-column: span 4; } .raster .s6 { grid-column: span 6; }
 .raster.signale { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.raster.signale .feld label { display: flex; align-items: center; gap: 5px; font-weight: 700; letter-spacing: .03em; color: var(--text); }
+.raster.signale .feld label { display: flex; align-items: center; gap: var(--a-1); font-weight: 700; letter-spacing: .03em; color: var(--text); }
 .raster.signale .feld label::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--farbe); }
 .raster.signale .eingabe { text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.geraetekarte { border: 1px solid var(--linie); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; background: var(--flaeche-2); }
-.geraetekarte .hersteller { font-size: 12px; color: var(--text-2); }
+.geraetekarte { border: 1px solid var(--linie); border-radius: var(--radius); padding: var(--a-2) var(--a-3); display: flex; flex-direction: column; gap: var(--a-2); background: var(--flaeche-2); }
+.geraetekarte .hersteller { font-size: var(--gr-s); color: var(--text-2); }
 .geraetekarte .typ { font-weight: 600; }
-.abweichung { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 5px 8px; border-radius: 6px; background: var(--warn-weich); color: var(--warn); }
+.abweichung { display: flex; align-items: center; gap: var(--a-2); font-size: var(--gr-s); padding: var(--a-1) var(--a-2); border-radius: var(--radius); background: var(--warn-weich); color: var(--warn); }
 .abweichung .knopf { margin-left: auto; }
 
-.kabelzeile { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 6px; align-items: center; padding: 8px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche-2); }
-.kabelzeile .kabeltyp { display: flex; align-items: center; gap: 10px; min-width: 0; height: auto; min-height: 40px; padding: 5px 10px; text-align: left; justify-content: flex-start; }
+.kabelzeile { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: var(--a-eng); align-items: center; padding: var(--a-2); border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche-2); }
+.kabelzeile .kabeltyp { display: flex; align-items: center; gap: var(--a-2); min-width: 0; height: auto; min-height: 40px; padding: var(--a-1) var(--a-2); text-align: left; justify-content: flex-start; }
 .kabelzeile .kabeltyp .kurz { font: 600 14px/1.2 var(--mono); }
-.kabelzeile .kabeltyp .lang { font-size: 11.5px; color: var(--text-3); font-weight: 400; white-space: normal; line-height: 1.25; }
-.kabelzeile .angaben { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 80px; gap: 6px; }
-.kabelzeile .angaben .eingabe { height: 28px; font-size: 12.5px; }
+.kabelzeile .kabeltyp .lang { font-size: var(--gr-xs); color: var(--text-3); font-weight: 400; white-space: normal; line-height: 1.25; }
+.kabelzeile .angaben { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 80px; gap: var(--a-eng); }
+.kabelzeile .angaben .eingabe { height: 28px; font-size: var(--gr-s); }
 .kabelzeile .mit-einheit { position: relative; }
-.kabelzeile .mit-einheit span { position: absolute; right: 8px; top: 6px; font-size: 12px; color: var(--text-3); pointer-events: none; }
+.kabelzeile .mit-einheit span { position: absolute; right: 8px; top: 6px; font-size: var(--gr-s); color: var(--text-3); pointer-events: none; }
 .kabelzeile .mit-einheit .eingabe { padding-right: 22px; }
-.kabelzeile .unten { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); }
+.kabelzeile .unten { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--a-eng); flex-wrap: wrap; font-size: var(--gr-s); color: var(--text-2); }
 
-.anhang { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--linie); border-radius: var(--radius); cursor: pointer; background: var(--flaeche); transition: border-color var(--tempo); }
+.anhang { display: flex; align-items: center; gap: var(--a-2); padding: var(--a-2); border: 1px solid var(--linie); border-radius: var(--radius); cursor: pointer; background: var(--flaeche); transition: border-color var(--tempo); }
 .anhang:hover { border-color: var(--akzent); }
-.anhang .vorschau { width: 44px; height: 44px; border-radius: 6px; flex: none; display: grid; place-items: center; background: var(--flaeche-3); color: var(--text-2); overflow: hidden; }
+.anhang .vorschau { width: 44px; height: 44px; border-radius: var(--radius); flex: none; display: grid; place-items: center; background: var(--flaeche-3); color: var(--text-2); overflow: hidden; }
 .anhang .vorschau img { width: 100%; height: 100%; object-fit: cover; }
-.ablagezone { border: 1.5px dashed var(--linie-stark); border-radius: var(--radius); padding: 16px; text-align: center; color: var(--text-2); font-size: 13px; cursor: pointer; transition: border-color var(--tempo), background var(--tempo); }
+.ablagezone { border: 1.5px dashed var(--linie-stark); border-radius: var(--radius); padding: var(--a-4); text-align: center; color: var(--text-2); font-size: var(--gr-m); cursor: pointer; transition: border-color var(--tempo), background var(--tempo); }
 .ablagezone:hover, .ablagezone.drueber { border-color: var(--akzent); background: var(--akzent-weich); color: var(--akzent-text); }
-.ablagezone.gross { padding: 40px 24px; }
-.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.ablagezone.gross { padding: 40px var(--a-5); }
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--a-2); }
 .bildkachel { position: relative; aspect-ratio: 1; border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; cursor: pointer; background: var(--flaeche-3); transition: border-color var(--tempo); }
 .bildkachel:hover { border-color: var(--akzent); }
 .bildkachel img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bildkachel .weg { position: absolute; top: 4px; right: 4px; background: var(--flaeche); opacity: 0; transition: opacity var(--tempo); }
 .bildkachel:hover .weg { opacity: 1; }
-.bildkachel.neu { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-style: dashed; border-width: 1.5px; color: var(--text-2); background: transparent; text-align: center; padding: 6px; }
+.bildkachel.neu { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--a-eng); border-style: dashed; border-width: 1.5px; color: var(--text-2); background: transparent; text-align: center; padding: var(--a-eng); }
 .bildkachel.neu:hover, .bildkachel.neu.drueber { background: var(--akzent-weich); color: var(--akzent-text); }
-.minibild { position: relative; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--linie); border-radius: 6px; overflow: hidden; cursor: zoom-in; background: var(--flaeche-3); }
+.minibild { position: relative; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; background: var(--flaeche-3); }
 .minibild img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.minibild .zahl { position: absolute; right: 1px; bottom: 1px; font-size: 10px; line-height: 1; padding: 1px 3px; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; }
+.minibild .zahl { position: absolute; right: 1px; bottom: 1px; font-size: 10px; line-height: 1; padding: 1px 3px; border-radius: var(--radius-k); background: rgba(0,0,0,.6); color: #fff; }
 
 .zeitstrahl { display: flex; flex-direction: column; }
-.zeitstrahl .eintrag { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding-bottom: 14px; position: relative; }
+.zeitstrahl .eintrag { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--a-2); padding-bottom: var(--a-3); position: relative; }
 .zeitstrahl .eintrag::before { content: ""; position: absolute; left: 9.5px; top: 22px; bottom: 0; width: 1px; background: var(--linie); }
 .zeitstrahl .eintrag:last-child::before { display: none; }
-.zeitstrahl .wer { font-size: 12.5px; }
-.zeitstrahl .aenderung { position: relative; display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; padding: 2px 0; flex-wrap: wrap; }
+.zeitstrahl .wer { font-size: var(--gr-s); }
+.zeitstrahl .aenderung { position: relative; display: flex; align-items: baseline; gap: var(--a-eng); font-size: var(--gr-s); padding: var(--a-halb) 0; flex-wrap: wrap; }
 .zeitstrahl .aenderung .feldname { color: var(--text-2); min-width: 0; }
 .zeitstrahl .aenderung .alt { color: var(--text-3); text-decoration: line-through; }
 .zeitstrahl .aenderung .neu { font-weight: 500; }
@@ -667,107 +683,106 @@ table.liste td.eng, table.liste th.eng { width: 1%; white-space: nowrap; }
 
 /* stil/ansichten.css */
 /* ------------------------------------------------------------------ Kennzahlen */
-.kennzahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-.kennzahl { padding: 14px 16px; border-radius: var(--radius); background: var(--flaeche); border: 1px solid var(--linie); box-shadow: var(--schatten-1); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kennzahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--a-3); }
+.kennzahl { padding: var(--a-3) var(--a-4); border-radius: var(--radius); background: var(--flaeche); border: 1px solid var(--linie); box-shadow: var(--schatten-1); display: flex; flex-direction: column; gap: var(--a-halb); min-width: 0; }
 .kennzahl .wert { font: 600 26px/1.15 var(--schrift-gross); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.kennzahl .wert small { font-size: 14px; font-weight: 500; color: var(--text-2); margin-left: 3px; letter-spacing: 0; }
-.kennzahl .titel { font-size: 12px; color: var(--text-2); }
-.kennzahl .unter { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
-.kennzahl.klein { padding: 10px 12px; box-shadow: none; background: var(--flaeche-2); }
+.kennzahl .wert small { font-size: var(--gr-l); font-weight: 500; color: var(--text-2); margin-left: 3px; letter-spacing: 0; }
+.kennzahl .titel { font-size: var(--gr-s); color: var(--text-2); }
+.kennzahl .unter { font-size: var(--gr-xs); color: var(--text-3); margin-top: var(--a-halb); }
+.kennzahl.klein { padding: var(--a-2) var(--a-3); box-shadow: none; background: var(--flaeche-2); }
 .kennzahl.klein .wert { font-size: 20px; }
 .kennzahl.klickbar { cursor: pointer; transition: border-color var(--tempo), transform var(--tempo); }
 .kennzahl.klickbar:hover { border-color: var(--akzent); }
 
 /* ------------------------------------------------------------------ Übersicht */
-.zweispaltig { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.zweispaltig { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--a-4); align-items: start; }
 @media (max-width: 1100px) { .zweispaltig { grid-template-columns: 1fr; } }
 .karte h2 { font-size: 14.5px; }
-.karte .karten-kopf .unter { font-size: 12px; color: var(--text-3); }
+.karte .karten-kopf .unter { font-size: var(--gr-s); color: var(--text-3); }
 
-.balkenliste { display: flex; flex-direction: column; gap: 10px; }
-.balkenzeile { display: grid; grid-template-columns: minmax(120px, 220px) minmax(0, 1fr) 44px; gap: 12px; align-items: center; font-size: 13px; }
+.balkenliste { display: flex; flex-direction: column; gap: var(--a-2); }
+.balkenzeile { display: grid; grid-template-columns: minmax(120px, 220px) minmax(0, 1fr) 44px; gap: var(--a-3); align-items: center; font-size: var(--gr-m); }
 .balkenzeile .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .balkenzeile .summe { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-.balken { display: flex; height: 18px; gap: 2px; border-radius: 4px; }
+.balken { display: flex; height: 18px; gap: var(--a-halb); border-radius: var(--radius-k); }
 .balken .stueck { height: 100%; border-radius: 3px; background: var(--farbe); min-width: 3px; position: relative; transition: filter var(--tempo); }
 .balken .stueck:hover { filter: brightness(1.12); }
-.balken .stueck span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: #fff; }
-.balken .stueck span.dunkel { color: #0b0b0b; }
-.balken .stueck:first-child { border-radius: 4px 3px 3px 4px; }
-.balken .stueck:last-child { border-radius: 3px 4px 4px 3px; }
-.balken .stueck:only-child { border-radius: 4px; }
-.tipp { position: fixed; z-index: 400; display: none; pointer-events: none; padding: 6px 9px; border-radius: 7px; font-size: 12px; line-height: 1.35;
+.balken .stueck span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: #0b0b0b; }
+.balken .stueck:first-child { border-radius: var(--radius-k) 3px 3px var(--radius-k); }
+.balken .stueck:last-child { border-radius: 3px var(--radius-k) var(--radius-k) 3px; }
+.balken .stueck:only-child { border-radius: var(--radius-k); }
+.tipp { position: fixed; z-index: 400; display: none; pointer-events: none; padding: var(--a-eng) 9px; border-radius: 7px; font-size: var(--gr-s); line-height: 1.35;
   background: var(--flaeche); color: var(--text); border: 1px solid var(--linie-stark); box-shadow: var(--schatten-2); max-width: 320px; }
 .balken.leer { background: var(--flaeche-3); }
-.legende { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); }
-.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende { display: flex; gap: var(--a-3); flex-wrap: wrap; font-size: var(--gr-s); color: var(--text-2); }
+.legende span { display: inline-flex; align-items: center; gap: var(--a-eng); }
 .legende i { width: 10px; height: 10px; border-radius: 3px; background: var(--farbe); }
 
-.fortschritt { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; background: var(--flaeche-3); }
+.fortschritt { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: var(--a-halb); background: var(--flaeche-3); }
 .fortschritt div { background: var(--farbe); min-width: 2px; }
-.statuszeile { display: grid; grid-template-columns: 110px minmax(0, 1fr) 36px; gap: 10px; align-items: center; font-size: 13px; padding: 3px 0; }
-.statuszeile .spur { height: 8px; border-radius: 4px; background: var(--flaeche-3); overflow: hidden; }
-.statuszeile .spur div { height: 100%; border-radius: 4px; background: var(--farbe); }
+.statuszeile { display: grid; grid-template-columns: 110px minmax(0, 1fr) 36px; gap: var(--a-2); align-items: center; font-size: var(--gr-m); padding: 3px 0; }
+.statuszeile .spur { height: 8px; border-radius: 999px; background: var(--flaeche-3); overflow: hidden; }
+.statuszeile .spur div { height: 100%; border-radius: var(--radius-k); background: var(--farbe); }
 .statuszeile .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 
-.auffaellig { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; cursor: pointer; border: 0; background: transparent; width: 100%; text-align: left; }
+.auffaellig { display: flex; align-items: center; gap: var(--a-2); padding: var(--a-2) var(--a-2); border-radius: var(--radius); cursor: pointer; border: 0; background: transparent; width: 100%; text-align: left; }
 .auffaellig:hover { background: var(--flaeche-2); }
-.auffaellig .n { min-width: 28px; height: 22px; padding: 0 7px; border-radius: 11px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--warn-weich); color: var(--warn); font-variant-numeric: tabular-nums; }
+.auffaellig .n { min-width: 28px; height: 22px; padding: 0 7px; border-radius: 11px; display: grid; place-items: center; font-size: var(--gr-s); font-weight: 700; background: var(--warn-weich); color: var(--warn-text); font-variant-numeric: tabular-nums; }
 .auffaellig.gefahr .n { background: var(--gefahr-weich); color: var(--gefahr); }
-.auffaellig.gut .n { background: var(--gut-weich); color: var(--gut); }
+.auffaellig.gut .n { background: var(--gut-weich); color: var(--gut-text); }
 .auffaellig svg { margin-left: auto; color: var(--text-3); }
 
-.ereignis { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--linie); }
+.ereignis { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--a-2); padding: 7px 0; font-size: var(--gr-m); border-bottom: 1px solid var(--linie); }
 .ereignis:last-child { border-bottom: 0; }
-.ereignis .zeit { font-size: 11.5px; color: var(--text-3); }
+.ereignis .zeit { font-size: var(--gr-xs); color: var(--text-3); }
 
 /* ------------------------------------------------------------------ Karten-Raster, Katalog */
-.kartenraster { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
-.vorlagenkarte .bildchen, .bildchen { width: 32px; height: 32px; border-radius: 8px; flex: none; display: grid; place-items: center; background: var(--akzent-weich); color: var(--akzent-text); }
+.kartenraster { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--a-3); }
+.vorlagenkarte .bildchen, .bildchen { width: 32px; height: 32px; border-radius: var(--radius); flex: none; display: grid; place-items: center; background: var(--akzent-weich); color: var(--akzent-text); }
 .vorlagenkarte .karten-kopf { align-items: flex-start; }
-.vorlagenkarte .karten-inhalt { gap: 12px; }
+.vorlagenkarte .karten-inhalt { gap: var(--a-3); }
 
 .geteilt { flex: 1 1 auto; min-height: 0; display: flex; border-top: 1px solid var(--linie); background: var(--flaeche); }
 .geteilt > .links { flex: 1 1 auto; min-width: 0; overflow: auto; }
 .geteilt table.liste tr.offen td { background: color-mix(in srgb, var(--akzent) 11%, var(--flaeche)); }
 .geteilt table.liste tr.gewaehlt td { background: color-mix(in srgb, var(--akzent) 7%, var(--flaeche)); }
 
-.variante { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--radius); flex-wrap: wrap; }
-.schreibweise { display: inline-flex; padding: 2px 8px; border-radius: 4px; background: var(--flaeche-3); font-size: 12.5px; }
+.variante { display: flex; align-items: center; gap: var(--a-2); padding: var(--a-2) var(--a-2); border: 1px solid var(--linie); border-radius: var(--radius); flex-wrap: wrap; }
+.schreibweise { display: inline-flex; padding: var(--a-halb) var(--a-2); border-radius: var(--radius-k); background: var(--flaeche-3); font-size: var(--gr-s); }
 
 /* Excel-Abgleich: Vorschau der Unterschiede */
-.vergleich-gruppe { display: flex; flex-direction: column; gap: 6px; }
-.vergleich-kopf { display: flex; align-items: center; gap: 8px; }
-.vergleich-kopf .klapp { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.vergleich-gruppe { display: flex; flex-direction: column; gap: var(--a-eng); }
+.vergleich-kopf { display: flex; align-items: center; gap: var(--a-2); }
+.vergleich-kopf .klapp { display: inline-flex; align-items: center; gap: var(--a-eng); padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
 .vergleich-kopf .klapp svg { width: 16px; height: 16px; color: var(--text-3); transition: transform var(--tempo); }
 .vergleich-kopf .klapp:hover svg { color: var(--akzent); }
 .vergleich-gruppe.zu .klapp svg { transform: rotate(-90deg); }
 .vergleich-gruppe.zu > :not(.vergleich-kopf) { display: none; }
 .vergleich-liste { max-height: 420px; overflow: auto; }
-.vergleich-zeile { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-top: 1px solid var(--linie); }
+.vergleich-zeile { display: flex; flex-direction: column; gap: var(--a-1); padding: var(--a-2) var(--a-3); border-top: 1px solid var(--linie); }
 .vergleich-zeile:first-child { border-top: 0; }
 /* Vorschau „Gerätekatalog aus Excel-Listen“: zehn Spalten, deshalb enger */
-table.liste.katalog-vorschau th, table.liste.katalog-vorschau td { padding-left: 8px; padding-right: 8px; }
+table.liste.katalog-vorschau th, table.liste.katalog-vorschau td { padding-left: var(--a-2); padding-right: var(--a-2); }
 table.liste.katalog-vorschau .pille { white-space: nowrap; }
-.vergleich-zeile .kopfzeile { display: flex; flex-wrap: wrap; gap: 10px; }
+.vergleich-zeile .kopfzeile { display: flex; flex-wrap: wrap; gap: var(--a-2); }
 .vergleich-info { padding-left: 23px; }
-.vergleich-felder { display: grid; grid-template-columns: minmax(140px, max-content) minmax(0, 1fr); gap: 3px 14px; padding-left: 23px; font-size: 12.5px; }
-.vergleich-felder .haken { gap: 6px; color: var(--text-2); }
-.vergleich-wert { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.vergleich-felder { display: grid; grid-template-columns: minmax(140px, max-content) minmax(0, 1fr); gap: 3px var(--a-3); padding-left: 23px; font-size: var(--gr-s); }
+.vergleich-felder .haken { gap: var(--a-eng); color: var(--text-2); }
+.vergleich-wert { display: flex; align-items: center; gap: var(--a-eng); flex-wrap: wrap; min-width: 0; }
 .vergleich-wert .alt { color: var(--text-3); text-decoration: line-through; }
 .vergleich-wert .neu { font-weight: 500; }
 .vergleich-wert svg { width: 12px; height: 12px; flex: none; color: var(--text-3); }
 
-.einstellgruppe { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--linie); }
+.einstellgruppe { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--a-5); padding: 18px 0; border-bottom: 1px solid var(--linie); }
 .einstellgruppe:last-child { border-bottom: 0; }
-.einstellgruppe > div:first-child h2 { margin-bottom: 4px; }
+.einstellgruppe > div:first-child h2 { margin-bottom: var(--a-1); }
 @media (max-width: 900px) { .einstellgruppe { grid-template-columns: 1fr; } }
-.listenzeile { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.listenzeile { display: flex; align-items: center; gap: var(--a-2); padding: var(--a-1) 0; }
 
-.hilfeliste { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; color: var(--text-2); font-size: 13.5px; line-height: 1.5; }
+.hilfeliste { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; color: var(--text-2); font-size: var(--gr-m); line-height: 1.5; }
 .hilfeliste li::marker { color: var(--akzent); }
 
-.aktionsliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.aktionsliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--a-3); }
 
 @media print {
   .leiste, .kopf .reihe, .werkzeug, .tab-fuss, .toasts, .massenleiste { display: none !important; }
@@ -788,108 +803,110 @@ table.liste.katalog-vorschau .pille { white-space: nowrap; }
 .pid-flaeche.markieren .pid-marke { cursor: move; }
 .pid-marke:hover { z-index: 2; }
 .pid-marke .schild { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); display: none; white-space: nowrap; pointer-events: none;
-  padding: 2px 7px; border-radius: 6px; background: #1c2430; color: #fff; font-size: 11.5px; font-weight: 600; box-shadow: var(--schatten-1); }
+  padding: var(--a-halb) 7px; border-radius: var(--radius); background: #262420; color: #fff; font-size: var(--gr-xs); font-weight: 600; box-shadow: var(--schatten-1); }
 .pid-marke:hover .schild, .pid-marke.hervor .schild, .pid-flaeche.schilder .schild { display: block; }
 .pid-marke.hervor { z-index: 3; animation: pid-puls 1.3s ease-out 3; }
 @keyframes pid-puls {
   0% { box-shadow: 0 0 0 1.5px #fff, 0 0 0 0 color-mix(in srgb, var(--farbe, var(--akzent)) 70%, transparent); }
   100% { box-shadow: 0 0 0 1.5px #fff, 0 0 0 24px transparent; }
 }
-.pid-info { display: flex; flex-direction: column; gap: 9px; padding: 12px 14px; font-size: 13px; }
-.pid-zeile { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; }
+.pid-info { display: flex; flex-direction: column; gap: 9px; padding: var(--a-3) var(--a-3); font-size: var(--gr-m); }
+.pid-zeile { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--a-2); }
 
 /* Prüfpunkte OK / nOK / NA (Frage 59) */
 .umschalter.pruefpunkt { flex: none; }
-.umschalter.pruefpunkt button { white-space: nowrap; height: 22px; padding: 0 8px; font-size: 12px; }
+.umschalter.pruefpunkt button { white-space: nowrap; height: 22px; padding: 0 var(--a-2); font-size: var(--gr-s); }
 .umschalter.pruefpunkt button.aktiv.ok { color: var(--gut); }
 .umschalter.pruefpunkt button.aktiv.nok { color: var(--gefahr); }
 
 /* stil/mobil.css */
 /* Handy-Ansicht (ui/mobil.js) */
-#app.mobil { display: block; min-height: 100vh; background: var(--grund, var(--flaeche-2)); }
-.mob-kopf { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; height: 54px; padding: 0 8px; padding-top: env(safe-area-inset-top); background: var(--flaeche); border-bottom: 1px solid var(--linie); }
-.mob-titel { flex: 1; min-width: 0; font-weight: 600; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#app.mobil { display: block; min-height: 100vh; background: var(--flaeche-2); }
+/* Schriftstufen fürs Handy (DESIGN.md, Abschnitt 2): Grundtext 16 px, damit Eingaben nicht zoomen. */
+#app.mobil { --gr-xs: 12px; --gr-s: 13px; --gr-m: 16px; --gr-l: 17px; --gr-xl: 20px; --gr-xxl: 24px; }
+.mob-kopf { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--a-2); height: 54px; padding: 0 var(--a-2); padding-top: env(safe-area-inset-top); background: var(--flaeche); border-bottom: 1px solid var(--linie); }
+.mob-titel { flex: 1; min-width: 0; font-weight: 600; font-size: var(--gr-l); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mob-marke { width: 40px; display: grid; place-items: center; color: var(--akzent); }
-.mob-knopf { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; border-radius: 10px; }
+.mob-knopf { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; border-radius: var(--radius); }
 .mob-knopf:active { background: var(--flaeche-3); }
 .mob-projekt { font: inherit; font-weight: 600; border: 0; background: none; color: inherit; max-width: 100%; }
-.mob-inhalt { padding: 10px 10px 90px; display: flex; flex-direction: column; gap: 10px; }
-.mob-suchleiste { position: sticky; top: 54px; z-index: 4; background: var(--flaeche-2); padding: 4px 0 6px; }
-.mob-suche { width: 100%; height: 44px; font-size: 16px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); color: inherit; }
-.mob-liste { display: flex; flex-direction: column; gap: 6px; }
-.mob-gruppe { margin: 10px 4px 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); }
-.mob-zeile { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 12px; text-align: left; border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); color: inherit; font: inherit; }
+.mob-inhalt { padding: var(--a-3) var(--a-3) 90px; display: flex; flex-direction: column; gap: var(--a-3); }
+.mob-suchleiste { position: sticky; top: 54px; z-index: 4; background: var(--flaeche-2); padding: var(--a-1) 0 var(--a-eng); }
+.mob-suche { width: 100%; height: 44px; font-size: var(--gr-m); padding: 0 var(--a-3); border: 1px solid var(--linie); border-radius: var(--radius-g); background: var(--flaeche); color: inherit; }
+.mob-liste { display: flex; flex-direction: column; gap: var(--a-eng); }
+.mob-gruppe { margin: var(--a-3) var(--a-1) var(--a-halb); font-size: var(--gr-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); }
+.mob-zeile { display: flex; align-items: center; gap: var(--a-3); width: 100%; min-height: 56px; padding: var(--a-2) var(--a-3); text-align: left; border: 1px solid var(--linie); border-radius: var(--radius-g); background: var(--flaeche); color: inherit; font: inherit; }
 .mob-zeile:active { border-color: var(--akzent); }
 .mob-zeile-text { flex: 1; min-width: 0; }
-.mob-tag { font-family: var(--schrift-mono, monospace); font-weight: 600; }
-.mob-fkt { font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mob-zeile-info { display: flex; gap: 6px; flex: none; font-size: 12px; color: var(--text-2); }
-.mob-haken { padding: 2px 7px; border-radius: 99px; background: var(--flaeche-3); }
+.mob-tag { font-family: var(--mono); font-weight: 600; }
+.mob-fkt { font-size: var(--gr-s); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mob-zeile-info { display: flex; gap: var(--a-eng); flex: none; font-size: var(--gr-xs); color: var(--text-2); }
+.mob-haken { padding: var(--a-halb) 7px; border-radius: 99px; background: var(--flaeche-3); }
 .mob-haken.voll { background: var(--akzent-weich); color: var(--akzent-text); }
-.mob-bilder { display: inline-flex; align-items: center; gap: 3px; }
+.mob-bilder { display: inline-flex; align-items: center; gap: var(--a-1); }
 .mob-schwebe { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 58px; height: 58px; border-radius: 50%; border: 0; background: var(--akzent); color: var(--auf-akzent); display: grid; place-items: center; box-shadow: var(--schatten-2, 0 4px 14px rgba(0,0,0,.25)); }
-.mob-karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.mob-karte h2 { font-size: 15px; }
-.mob-fkt-gross { font-size: 17px; font-weight: 600; }
-.mob-feld { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.mob-wahl { height: 44px; font-size: 16px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; }
+.mob-karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius-g); padding: var(--a-3); display: flex; flex-direction: column; gap: var(--a-3); }
+.mob-karte h2 { font-size: var(--gr-m); }
+.mob-fkt-gross { font-size: var(--gr-l); font-weight: 600; }
+.mob-feld { display: flex; align-items: center; justify-content: space-between; gap: var(--a-3); }
+.mob-wahl { height: 44px; font-size: var(--gr-m); padding: 0 var(--a-3); border-radius: var(--radius); border: 1px solid var(--linie); background: var(--flaeche); color: inherit; }
 .mob-checks { display: flex; flex-direction: column; }
-.mob-check { display: flex; align-items: center; gap: 12px; min-height: 46px; border-bottom: 1px solid var(--linie); font-size: 15px; }
+.mob-check { display: flex; align-items: center; gap: var(--a-3); min-height: 46px; border-bottom: 1px solid var(--linie); font-size: var(--gr-m); }
 .mob-check:last-child { border-bottom: 0; }
 .mob-check input { width: 24px; height: 24px; accent-color: var(--akzent); }
-.mob-text { width: 100%; font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; }
-.mob-leer { padding: 30px 14px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
-.mob-gross { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 20px; border-radius: 12px; border: 0; background: var(--akzent); color: var(--auf-akzent); font: inherit; font-weight: 600; font-size: 16px; }
+.mob-text { width: 100%; font-size: var(--gr-m); padding: var(--a-3); border-radius: var(--radius); border: 1px solid var(--linie); background: var(--flaeche); color: inherit; }
+.mob-leer { padding: var(--a-6) var(--a-3); text-align: center; display: flex; flex-direction: column; gap: var(--a-3); align-items: center; }
+.mob-gross { display: inline-flex; align-items: center; gap: var(--a-2); height: 50px; padding: 0 var(--a-5); border-radius: var(--radius-g); border: 0; background: var(--akzent); color: var(--auf-akzent); font: inherit; font-weight: 600; font-size: var(--gr-m); }
 #app.mobil .galerie { grid-template-columns: repeat(3, 1fr); }
 
 .mob-gruppe { display: flex; justify-content: space-between; align-items: baseline; }
 .mob-fortschritt { text-transform: none; letter-spacing: 0; font-weight: 500; }
-.mob-chips { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
-.mob-chip { flex: none; height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; font-size: 14px; }
+.mob-chips { display: flex; gap: var(--a-eng); margin-top: var(--a-2); overflow-x: auto; scrollbar-width: none; }
+.mob-chip { flex: none; height: 34px; padding: 0 var(--a-3); border-radius: 99px; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; font-size: var(--gr-s); }
 .mob-chip.an { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
 .mob-zeile.entfaellt { opacity: .55; }
 .mob-zeile.entfaellt .mob-tag { text-decoration: line-through; }
-.mob-senden { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 10px; border-radius: 99px; border: 0; background: var(--warn-weich, #fff1d6); color: var(--warn-text, #7a4b00); font: inherit; font-weight: 600; font-size: 14px; }
-.mob-blaettern { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.mob-weiter { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; max-width: 42%; padding: 0 12px; border-radius: 12px; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; font-family: var(--schrift-mono, monospace); font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mob-senden { display: inline-flex; align-items: center; gap: var(--a-1); height: 34px; padding: 0 var(--a-3); border-radius: 99px; border: 0; background: var(--warn-weich); color: var(--warn-text); font: inherit; font-weight: 600; font-size: var(--gr-s); }
+.mob-blaettern { display: flex; align-items: center; justify-content: space-between; gap: var(--a-2); }
+.mob-weiter { display: inline-flex; align-items: center; gap: var(--a-1); min-height: 48px; max-width: 42%; padding: 0 var(--a-3); border-radius: var(--radius-g); border: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; font-family: var(--mono); font-size: var(--gr-s); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .mob-weiter:disabled { visibility: hidden; }
 
-.mob-kartenkopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.mob-kamera { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px; border-radius: 12px; border: 0; background: var(--akzent); color: var(--auf-akzent); font: inherit; font-weight: 600; }
+.mob-kartenkopf { display: flex; align-items: center; justify-content: space-between; gap: var(--a-2); }
+.mob-kamera { display: inline-flex; align-items: center; gap: var(--a-eng); height: 42px; padding: 0 var(--a-3); border-radius: var(--radius-g); border: 0; background: var(--akzent); color: var(--auf-akzent); font: inherit; font-weight: 600; }
 
 details.mob-karte > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
 details.mob-karte > summary::after { content: '▾'; color: var(--text-2); }
 details.mob-karte[open] > summary::after { content: '▴'; }
 .mob-angaben { display: flex; flex-direction: column; }
-.mob-angabe { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--linie); background: none; color: inherit; font: inherit; text-align: left; }
+.mob-angabe { display: flex; justify-content: space-between; align-items: center; gap: var(--a-3); min-height: 44px; padding: var(--a-eng) 0; border: 0; border-bottom: 1px solid var(--linie); background: none; color: inherit; font: inherit; text-align: left; }
 .mob-angabe-wert { text-align: right; font-weight: 500; overflow-wrap: anywhere; }
 .mob-angabe-wert.leer { color: var(--text-3, var(--text-2)); font-weight: 400; }
 
 /* Prüfprotokolle: Baustein der Detailansicht (ansicht-pruefung.js), am Handy größer und umbrechend */
-.mob-pruefung h3 { font-size: 15px; margin-bottom: 8px; }
+.mob-pruefung h3 { font-size: var(--gr-m); margin-bottom: var(--a-2); }
 .mob-pruefung .reihe { flex-wrap: wrap; }
-.mob-pruefung .eingabe, .mob-pruefung .auswahl { height: 44px !important; font-size: 16px; }
+.mob-pruefung .eingabe, .mob-pruefung .auswahl { height: 44px !important; font-size: var(--gr-m); }
 .mob-pruefung .reihe > .eingabe, .mob-pruefung .reihe > .auswahl { flex: 1 1 140px; width: auto !important; }
 .mob-pruefung .knopf.klein.nur-icon { width: 40px; height: 40px; }
 .mob-pruefung input[type=checkbox] { width: 22px; height: 22px; }
 .mob-pruefung .karte > .reihe:first-child { flex-wrap: nowrap; }
 .mob-pruefung .karte > .reihe:first-child .pille { display: none; }
 
-.mob-signale { font-family: var(--schrift-mono, monospace); font-size: 13px; color: var(--text-2); }
-.mob-kabel { padding: 6px 0; border-bottom: 1px solid var(--linie); }
+.mob-signale { font-family: var(--mono); font-size: var(--gr-s); color: var(--text-2); }
+.mob-kabel { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--a-halb); width: 100%; }
 .mob-kabel:last-child { border-bottom: 0; }
 
 /* Tablet/Querformat: Inhalt mittig begrenzen */
 @media (min-width: 760px) { .mob-inhalt { max-width: 720px; margin: 0 auto; } .mob-kopf { padding-left: max(8px, calc(50vw - 360px)); padding-right: max(8px, calc(50vw - 360px)); } }
 
-.mob-zuletzt { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.mob-chip.mono { font-family: var(--schrift-mono, monospace); font-size: 13px; }
+.mob-zuletzt { display: flex; align-items: center; gap: var(--a-eng); overflow-x: auto; scrollbar-width: none; }
+.mob-chip.mono { font-family: var(--mono); font-size: var(--gr-s); }
 
-.mob-erinnerung { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--warn-weich, #fff1d6); color: var(--warn-text, #7a4b00); font-size: 14px; }
+.mob-erinnerung { display: flex; align-items: center; gap: var(--a-3); padding: var(--a-3) var(--a-3); border-radius: var(--radius-g); background: var(--warn-weich); color: var(--warn-text); font-size: var(--gr-s); }
 .mob-erinnerung span { flex: 1; }
-button.mob-gruppe { width: 100%; border: 0; background: none; font: inherit; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); padding: 6px 4px 2px; text-align: left; }
-button.mob-gruppe span:first-child { display: inline-flex; align-items: center; gap: 2px; }
-.mob-status { padding: 2px 7px; border-radius: 99px; border: 1px solid var(--linie); white-space: nowrap; }
+button.mob-gruppe { width: 100%; border: 0; background: none; font: inherit; font-size: var(--gr-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); padding: var(--a-eng) var(--a-1) var(--a-halb); text-align: left; }
+button.mob-gruppe span:first-child { display: inline-flex; align-items: center; gap: var(--a-halb); }
+.mob-status { padding: var(--a-halb) 7px; border-radius: 99px; border: 1px solid var(--linie); white-space: nowrap; }
 
 /* Große Schrift (Menü): draußen, mit Handschuhen */
 #app.mobil.gross { zoom: 1.18; }
@@ -901,6 +918,8 @@ button.mob-gruppe span:first-child { display: inline-flex; align-items: center; 
 html:has(#app.mobil) { height: auto; overflow: auto; }
 body:has(#app.mobil) { height: auto; overflow: visible; }
 #app.mobil { height: auto; }
+.mob-schritte { margin: var(--a-1) 0 0; padding-left: var(--a-4); display: grid; gap: var(--a-1); list-style: none; }
+.mob-schritte li { line-height: 1.4; }
 
 </style>
 </head>
@@ -911,12 +930,12 @@ body:has(#app.mobil) { height: auto; overflow: visible; }
 // ---- mitgelieferte Word-Vorlagen (0)
 (globalThis.MSR = globalThis.MSR || {}).mitgelieferteVorlagen = {};
 // ---- Versionshinweise
-(globalThis.MSR = globalThis.MSR || {}).versionenText = "# Versionen\n- **Hauptnummer** (z. B. 1.0.0 → 2.0.0): Die IT muss mehr tun als Dateien tauschen, etwa eine Einstellung in Apache oder systemd ändern. Die Schritte stehen unten bei der Version.\n- **Nebennummer** (z. B. 0.9.0 → 0.10.0): neue Funktionen. Dateien tauschen genügt.\n- **Korrekturnummer** (z. B. 0.9.0 → 0.9.1): nur Fehlerbehebungen. Dateien tauschen genügt.\n- Im Programm: Einstellungen → Über. Dort stehen die Version der Programmdatei und die des Servers.\n- Auf dem Server: Beim Start schreibt der Dienst „MSR-Verwaltung 0.9.0 lauscht auf …“ ins Protokoll (`journalctl -u msr-verwaltung`). Passt die Programmdatei nicht dazu, folgt eine Zeile „Achtung: …“.\n- Per Abfrage: `curl -s -H 'X-MSR-Anfrage: 1' -H 'X-MSR-Benutzer: test' http://127.0.0.1:3000/api/info` liefert `\"programmversion\":\"0.9.0\"`.\n## 0.16.0 – 2026-12-03\n- Auswertungen → „Änderungen“: was sich seit heute, 7 oder 30 Tagen, einem Datum oder dem letzten Excel-Export geändert hat. Je MSR-Stelle die Felder mit Vorher und Jetzt, wer und wann, dazu neue und gelöschte Stellen, neue Anhänge und Prüfprotokolle. Filter nach Person, Ausgabe als Excel.\n- Handy-Ansicht: „Alle erledigt“ für die Inbetriebnahme-Häkchen, Schnellwahl häufiger Bemerkungen, Anlagenteile zuklappbar, Status in der Liste, große Schrift, Stand der PC-Daten im Menü.\n- Dateien für Handy und Sicherung tragen die Programmversion; beim Einspielen aus einer neueren Version erscheint ein Hinweis.\n## 0.15.0 – 2026-12-03\n- Handy-Ansicht „MSR unterwegs“ (Prototyp, zum Ausprobieren mit `?mobil` hinter der Adresse): Suche auch nach Kabelnummer und Einbauort, Filter (IBN offen, IBN fertig, ohne Foto, Mängel), Inbetriebnahme-Häkchen, Bemerkung, Status, Fotos mit der Kamera, Prüfprotokolle, alle Angaben, neue MSR-Stelle; funktioniert ohne Netz.\n- Import & Export → „Datei fürs Handy“: alle Daten, aber nur die Fotos der MSR-Stellen des Projekts, damit die Datei per Mail oder Teams passt.\n- Vom Handy zurück kommt eine Änderungsdatei, die du mit „Sicherung einspielen“ übernimmst. Haben Handy und PC dasselbe Feld geändert, zeigt eine Liste beide Werte, und du entscheidest je Feld.\n## 0.14.0 – 2026-12-03\n- Neuer Status „entfällt“ für MSR-Stellen, die dokumentiert bleiben, aber nicht beschafft werden. Sie zählen weder in der Bestellliste noch in der Kostenschätzung und erscheinen grau.\n## 0.13.7 – 2026-12-03\n- „Neu in Version“ fasst Korrekturversionen zusammen (z. B. „Version 0.13“ statt sechs Einzelversionen) und zeigt Hinweise nur für die IT nicht mehr an.\n## 0.13.6 – 2026-12-03\n- Seitenkopf: Der Titel wird nicht mehr gekürzt („Auswertung“ statt „Auswertungen“); passen Umschalter und Knöpfe nicht daneben, stehen sie in einer zweiten Zeile. Auf dem Tablet bricht auch die Leiste der Auswertungen um, statt rechts abgeschnitten zu werden.\n- Zubehör: Die Tabelle scrollt in schmalen Fenstern seitlich, statt die Eingabefelder zusammenzuquetschen.\n## 0.13.5 – 2026-12-03\n- Tablet und schmale Fenster: Unter 900 Pixel Breite klappt die Seitenleiste auf Symbole zusammen, die Detailansicht wird breiter.\n- Die Reiter der Detailansicht (Daten, Kabel, Zubehör, Bilder & Anhänge, Prüfung, Historie) brechen in eine zweite Zeile um, statt rechts abgeschnitten zu werden.\n- Hilfe: Angebote und Rechnungen stehen im Reiter „Bilder & Anhänge“.\n## 0.13.4 – 2026-12-03\n## 0.13.3 – 2026-12-03\n- E/A-Liste (Freelance): MSR-Stellen mit Platzhalter-Nummer (z. B. „XV7710-xxx“) bekommen keinen Variablenvorschlag mehr; sie zählen wie Stellen ohne Tagging. Geprüft mit sechs echten Listen; übrige Kollisionen stammen von doppelten Taggings in den Listen (eine Liste mit 17 doppelten Signalen, eine mit einer doppelten Stelle).\n## 0.13.2 – 2026-12-03\n- Gerätekatalog aus Excel-Listen: Platzhalter wie „???“ werden nicht mehr als Hersteller oder Typ vorgeschlagen, und ein Gerätetyp, der in einer Liste ohne Hersteller steht, wird mit demselben Typ mit Hersteller zusammengeführt statt doppelt angelegt. Geprüft mit sechs echten Listen.\n## 0.13.1 – 2026-12-03\n- Server: Ein Ordner darf unter „anhaenge“ nicht wie eine Datei heißen (z. B. „Foto.pdf“), und eine Datei an der Stelle eines Ordners wird sauber abgewiesen statt mit einem Serverfehler. Sicherheitsprüfung der neuen Unterordner ohne weiteren Befund.\n## 0.13.0 – 2026-12-03\n- Nach einem Update zeigt das Programm einmal „Neu in Version …“ mit allen Neuerungen seit der zuletzt benutzten Version. Jederzeit wieder unter Einstellungen → Über → „Was ist neu“.\n## 0.12.0 – 2026-12-03\n- Vorlagen bringen Zubehör mit: Im Vorlagen-Editor lässt sich je Zeile ein Zubehör-Set wählen (Spalte „Zubehör-Set“). Beim Anwenden bekommt die MSR-Stelle erst das Zubehör ihres Gerätetyps, dann die Teile des Sets.\n- Korrektur: Eine MSR-Liste wurde beim Zubehör-Einlesen als Zubehörliste erkannt (Spalte „Nr.“ galt als Artikelnummer). Jetzt nicht mehr.\n- Korrektur: Bekommt eine Stelle mit Set aus einer Vorlage erst später ihren Gerätetyp, kommt dessen Zubehör jetzt dazu.\n## 0.11.0 – 2026-12-02\n- Zubehör aus Excel einlesen (Stammdaten → Zubehör → Excel → „Aus Excel einlesen …“): erkennt Blatt und Überschriften (Bezeichnung, Artikelnummer, Hersteller, Einheit, Lieferant, Preis), Vorschau mit Haken; neue Teile werden angelegt, vorhandene nur ergänzt, nie überschrieben. „lfm“/„Meter“ wird Meterware.\n- Zubehörkatalog als Excel ausgeben (dieselben Spalten, wieder einlesbar).\n## 0.10.0 – 2026-12-02\n- Zubehör: Zubehörkatalog (Stück oder Meter, z. B. Druckluftschlauch) und Sets; Zubehörliste am Gerätetyp, die beim Zuweisen an die MSR-Stelle geht und dort anpassbar ist; „Auf alle übertragen“ für Gerätetyp und Set.\n- Auswertungen → Bestellliste: Summen je Lieferant und Artikel, Zuschlag auf Meterware je Projekt, Excel-Blatt „Bestellliste“; Zubehör-Richtpreise in der Kostenschätzung.\n- Katalog-Datei nimmt Zubehör und Sets mit; als ZIP auch die Anhänge (Datenblätter) des Zubehörs.\n- Gerätekatalog: Spalten per Klick sortierbar, wahlweise nach Geräteart gruppiert, Büroklammer zeigt vorhandene Datenblätter.\n- Anhänge (Datenblätter, Anleitungen) auch am Zubehör.\n- Bilder: an der MSR-Stelle (Reiter „Bilder & Anhänge“) und am Zubehör eine Bildergalerie; Bilder hinzufügen per Klick, Ziehen oder Strg+V, Großansicht mit Blättern. Vorschaubild in der Zubehörliste.\n- Spalte „Bilder“ in der MSR-Tabelle (Anzahl, Klick zeigt die Bilder) und Auswertungen → „Fotos“: Fotodokumentation je Anlagenteil und MSR-Stelle, Stellen ohne Bild, alle Bilder als ZIP (Ordner Anlagenteil\\Tagging).\n- Gespeicherte Benutzer: Wer sich in diesem Browser einmal angemeldet hat, steht auf der Startseite, in den Einstellungen und unten links zur Auswahl; Entfernen mit Warnung (die Historie bleibt).\n- Projektstruktur der Ablage: Fotos, Belege, Scans und P&ID eines Projekts liegen unter `anhaenge/Projekte/<Projekt>/<Anlagenteil>/<Tagging>/`, `…/Belege/Angebote|Rechnungen/`, `…/P&ID/`. Je Projekt wählbar (Einstellungen → Ablage der Anhänge): mit Anlagenteil, ohne Anlagenteil oder alles in einem Ordner; „Vorhandene Anhänge einsortieren“ kopiert bisherige Dateien in die Struktur.\n- Große Projekte: Suche, Filter und Sortieren der MSR-Tabelle deutlich schneller (bei 1500 Stellen etwa fünfmal).\n- Anhänge von Gerätetypen und Zubehör liegen im Datenordner in Unterordnern: `anhaenge/<Hersteller>/<Typ>/` bzw. `anhaenge/<Hersteller>/<Artikelnummer>/`. Ältere Anhänge bleiben, wo sie sind.\n## 0.9.0 – 2026-12-02\n- Betrieb auf dem Intranet-Server: Anmeldung über Apache und LDAP, Name aus der Windows-Anmeldung, ein gemeinsamer Datenbestand.\n- MSR-Liste mit Import und Abgleich der Excel-Listen, Gerätekatalog, Kabel, Belege, E/A-Liste, Prüfprotokolle mit mitgelieferten Word-Vorlagen, Inbetriebnahme.\n- Feste Felder Messbereich min, max und Einheit; der Import zerlegt Angaben wie „0 … 16 bar“.\n- Prüfpunkte eines Prüfprotokolls optional im Programm abhaken (OK, nOK, NA); nOK-Punkte stehen in der Mängelliste, abgehakte Punkte erscheinen als Kreuz in der Word-Datei.\n- Fehlerbehebungen aus dem Review von Gerätekatalog und E/A-Liste, darunter: Anhänge aus fremden Katalog-Dateien werden nur als PDF, Bild, Text oder Office-Datei geöffnet, alles andere nur heruntergeladen.\n- Versionsnummer im Programm (Einstellungen → Über), in der Startmeldung des Servers und in `/api/info`.\n";
+(globalThis.MSR = globalThis.MSR || {}).versionenText = "# Versionen\n- **Hauptnummer** (z. B. 1.0.0 → 2.0.0): Die IT muss mehr tun als Dateien tauschen, etwa eine Einstellung in Apache oder systemd ändern. Die Schritte stehen unten bei der Version.\n- **Nebennummer** (z. B. 0.9.0 → 0.10.0): neue Funktionen. Dateien tauschen genügt.\n- **Korrekturnummer** (z. B. 0.9.0 → 0.9.1): nur Fehlerbehebungen. Dateien tauschen genügt.\n- Im Programm: Einstellungen → Über. Dort stehen die Version der Programmdatei und die des Servers.\n- Auf dem Server: Beim Start schreibt der Dienst „MSR-Verwaltung 0.9.0 lauscht auf …“ ins Protokoll (`journalctl -u msr-verwaltung`). Passt die Programmdatei nicht dazu, folgt eine Zeile „Achtung: …“.\n- Per Abfrage: `curl -s -H 'X-MSR-Anfrage: 1' -H 'X-MSR-Benutzer: test' http://127.0.0.1:3000/api/info` liefert `\"programmversion\":\"0.9.0\"`.\n## 0.17.0 – 2026-12-04\n- Handy-Ansicht: Kabel bearbeiten und hinzufügen (Kabelnummer, Typ, Länge, Ziel), Zubehör mit Mengen eintragen. Hinweis „So geht der Austausch“ erklärt den Weg über einen OneDrive-Ordner.\n- Neues Aussehen: warme, ruhige Farben (Knochenweiß, im dunklen Thema warmes Anthrazit), Petrol bleibt die einzige Akzentfarbe. Einheitliche Schriftgrößen, Abstände und Ecken für PC und Handy; die Darstellung ist etwas kompakter.\n- Bessere Lesbarkeit: Nebentexte, Zähler und Statusmarken mit ausreichendem Kontrast; im dunklen Thema war am Handy „zu senden“ kaum lesbar. Eingabefelder sind für Bildschirmleser beschriftet.\n## 0.16.0 – 2026-12-03\n- Auswertungen → „Änderungen“: was sich seit heute, 7 oder 30 Tagen, einem Datum oder dem letzten Excel-Export geändert hat. Je MSR-Stelle die Felder mit Vorher und Jetzt, wer und wann, dazu neue und gelöschte Stellen, neue Anhänge und Prüfprotokolle. Filter nach Person, Ausgabe als Excel.\n- Handy-Ansicht: „Alle erledigt“ für die Inbetriebnahme-Häkchen, Schnellwahl häufiger Bemerkungen, Anlagenteile zuklappbar, Status in der Liste, große Schrift, Stand der PC-Daten im Menü.\n- Dateien für Handy und Sicherung tragen die Programmversion; beim Einspielen aus einer neueren Version erscheint ein Hinweis.\n## 0.15.0 – 2026-12-03\n- Handy-Ansicht „MSR unterwegs“ (Prototyp, zum Ausprobieren mit `?mobil` hinter der Adresse): Suche auch nach Kabelnummer und Einbauort, Filter (IBN offen, IBN fertig, ohne Foto, Mängel), Inbetriebnahme-Häkchen, Bemerkung, Status, Fotos mit der Kamera, Prüfprotokolle, alle Angaben, neue MSR-Stelle; funktioniert ohne Netz.\n- Import & Export → „Datei fürs Handy“: alle Daten, aber nur die Fotos der MSR-Stellen des Projekts, damit die Datei per Mail oder Teams passt.\n- Vom Handy zurück kommt eine Änderungsdatei, die du mit „Sicherung einspielen“ übernimmst. Haben Handy und PC dasselbe Feld geändert, zeigt eine Liste beide Werte, und du entscheidest je Feld.\n## 0.14.0 – 2026-12-03\n- Neuer Status „entfällt“ für MSR-Stellen, die dokumentiert bleiben, aber nicht beschafft werden. Sie zählen weder in der Bestellliste noch in der Kostenschätzung und erscheinen grau.\n## 0.13.7 – 2026-12-03\n- „Neu in Version“ fasst Korrekturversionen zusammen (z. B. „Version 0.13“ statt sechs Einzelversionen) und zeigt Hinweise nur für die IT nicht mehr an.\n## 0.13.6 – 2026-12-03\n- Seitenkopf: Der Titel wird nicht mehr gekürzt („Auswertung“ statt „Auswertungen“); passen Umschalter und Knöpfe nicht daneben, stehen sie in einer zweiten Zeile. Auf dem Tablet bricht auch die Leiste der Auswertungen um, statt rechts abgeschnitten zu werden.\n- Zubehör: Die Tabelle scrollt in schmalen Fenstern seitlich, statt die Eingabefelder zusammenzuquetschen.\n## 0.13.5 – 2026-12-03\n- Tablet und schmale Fenster: Unter 900 Pixel Breite klappt die Seitenleiste auf Symbole zusammen, die Detailansicht wird breiter.\n- Die Reiter der Detailansicht (Daten, Kabel, Zubehör, Bilder & Anhänge, Prüfung, Historie) brechen in eine zweite Zeile um, statt rechts abgeschnitten zu werden.\n- Hilfe: Angebote und Rechnungen stehen im Reiter „Bilder & Anhänge“.\n## 0.13.4 – 2026-12-03\n## 0.13.3 – 2026-12-03\n- E/A-Liste (Freelance): MSR-Stellen mit Platzhalter-Nummer (z. B. „XV7710-xxx“) bekommen keinen Variablenvorschlag mehr; sie zählen wie Stellen ohne Tagging. Geprüft mit sechs echten Listen; übrige Kollisionen stammen von doppelten Taggings in den Listen (eine Liste mit 17 doppelten Signalen, eine mit einer doppelten Stelle).\n## 0.13.2 – 2026-12-03\n- Gerätekatalog aus Excel-Listen: Platzhalter wie „???“ werden nicht mehr als Hersteller oder Typ vorgeschlagen, und ein Gerätetyp, der in einer Liste ohne Hersteller steht, wird mit demselben Typ mit Hersteller zusammengeführt statt doppelt angelegt. Geprüft mit sechs echten Listen.\n## 0.13.1 – 2026-12-03\n- Server: Ein Ordner darf unter „anhaenge“ nicht wie eine Datei heißen (z. B. „Foto.pdf“), und eine Datei an der Stelle eines Ordners wird sauber abgewiesen statt mit einem Serverfehler. Sicherheitsprüfung der neuen Unterordner ohne weiteren Befund.\n## 0.13.0 – 2026-12-03\n- Nach einem Update zeigt das Programm einmal „Neu in Version …“ mit allen Neuerungen seit der zuletzt benutzten Version. Jederzeit wieder unter Einstellungen → Über → „Was ist neu“.\n## 0.12.0 – 2026-12-03\n- Vorlagen bringen Zubehör mit: Im Vorlagen-Editor lässt sich je Zeile ein Zubehör-Set wählen (Spalte „Zubehör-Set“). Beim Anwenden bekommt die MSR-Stelle erst das Zubehör ihres Gerätetyps, dann die Teile des Sets.\n- Korrektur: Eine MSR-Liste wurde beim Zubehör-Einlesen als Zubehörliste erkannt (Spalte „Nr.“ galt als Artikelnummer). Jetzt nicht mehr.\n- Korrektur: Bekommt eine Stelle mit Set aus einer Vorlage erst später ihren Gerätetyp, kommt dessen Zubehör jetzt dazu.\n## 0.11.0 – 2026-12-02\n- Zubehör aus Excel einlesen (Stammdaten → Zubehör → Excel → „Aus Excel einlesen …“): erkennt Blatt und Überschriften (Bezeichnung, Artikelnummer, Hersteller, Einheit, Lieferant, Preis), Vorschau mit Haken; neue Teile werden angelegt, vorhandene nur ergänzt, nie überschrieben. „lfm“/„Meter“ wird Meterware.\n- Zubehörkatalog als Excel ausgeben (dieselben Spalten, wieder einlesbar).\n## 0.10.0 – 2026-12-02\n- Zubehör: Zubehörkatalog (Stück oder Meter, z. B. Druckluftschlauch) und Sets; Zubehörliste am Gerätetyp, die beim Zuweisen an die MSR-Stelle geht und dort anpassbar ist; „Auf alle übertragen“ für Gerätetyp und Set.\n- Auswertungen → Bestellliste: Summen je Lieferant und Artikel, Zuschlag auf Meterware je Projekt, Excel-Blatt „Bestellliste“; Zubehör-Richtpreise in der Kostenschätzung.\n- Katalog-Datei nimmt Zubehör und Sets mit; als ZIP auch die Anhänge (Datenblätter) des Zubehörs.\n- Gerätekatalog: Spalten per Klick sortierbar, wahlweise nach Geräteart gruppiert, Büroklammer zeigt vorhandene Datenblätter.\n- Anhänge (Datenblätter, Anleitungen) auch am Zubehör.\n- Bilder: an der MSR-Stelle (Reiter „Bilder & Anhänge“) und am Zubehör eine Bildergalerie; Bilder hinzufügen per Klick, Ziehen oder Strg+V, Großansicht mit Blättern. Vorschaubild in der Zubehörliste.\n- Spalte „Bilder“ in der MSR-Tabelle (Anzahl, Klick zeigt die Bilder) und Auswertungen → „Fotos“: Fotodokumentation je Anlagenteil und MSR-Stelle, Stellen ohne Bild, alle Bilder als ZIP (Ordner Anlagenteil\\Tagging).\n- Gespeicherte Benutzer: Wer sich in diesem Browser einmal angemeldet hat, steht auf der Startseite, in den Einstellungen und unten links zur Auswahl; Entfernen mit Warnung (die Historie bleibt).\n- Projektstruktur der Ablage: Fotos, Belege, Scans und P&ID eines Projekts liegen unter `anhaenge/Projekte/<Projekt>/<Anlagenteil>/<Tagging>/`, `…/Belege/Angebote|Rechnungen/`, `…/P&ID/`. Je Projekt wählbar (Einstellungen → Ablage der Anhänge): mit Anlagenteil, ohne Anlagenteil oder alles in einem Ordner; „Vorhandene Anhänge einsortieren“ kopiert bisherige Dateien in die Struktur.\n- Große Projekte: Suche, Filter und Sortieren der MSR-Tabelle deutlich schneller (bei 1500 Stellen etwa fünfmal).\n- Anhänge von Gerätetypen und Zubehör liegen im Datenordner in Unterordnern: `anhaenge/<Hersteller>/<Typ>/` bzw. `anhaenge/<Hersteller>/<Artikelnummer>/`. Ältere Anhänge bleiben, wo sie sind.\n## 0.9.0 – 2026-12-02\n- Betrieb auf dem Intranet-Server: Anmeldung über Apache und LDAP, Name aus der Windows-Anmeldung, ein gemeinsamer Datenbestand.\n- MSR-Liste mit Import und Abgleich der Excel-Listen, Gerätekatalog, Kabel, Belege, E/A-Liste, Prüfprotokolle mit mitgelieferten Word-Vorlagen, Inbetriebnahme.\n- Feste Felder Messbereich min, max und Einheit; der Import zerlegt Angaben wie „0 … 16 bar“.\n- Prüfpunkte eines Prüfprotokolls optional im Programm abhaken (OK, nOK, NA); nOK-Punkte stehen in der Mängelliste, abgehakte Punkte erscheinen als Kreuz in der Word-Datei.\n- Fehlerbehebungen aus dem Review von Gerätekatalog und E/A-Liste, darunter: Anhänge aus fremden Katalog-Dateien werden nur als PDF, Bild, Text oder Office-Datei geöffnet, alles andere nur heruntergeladen.\n- Versionsnummer im Programm (Einstellungen → Über), in der Startmeldung des Servers und in `/api/info`.\n";
 // ---- Handy-Fassung
 (globalThis.MSR = globalThis.MSR || {}).mobil = true;
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- kern/util.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyz';
@@ -1099,7 +1118,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/uhr.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   function Uhr(geraet, jetzt) {
@@ -1156,7 +1175,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/modell.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const STATUS = ['geplant', 'bestellt', 'geliefert', 'montiert', 'in Betrieb', 'entfällt'];
@@ -1370,7 +1389,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/bestand.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   function Bestand() {
@@ -1480,7 +1499,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/ausgang.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const Ausgang = {};
@@ -1558,7 +1577,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/ablage.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const FORMAT = 1;
@@ -1692,7 +1711,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     const text = await (await h.getFile()).text();
     if (!text.trim()) return null;              // leer (Anlegen wurde unterbrochen): neu anlegen schadet nicht
     let kopf;
-    try { kopf = JSON.parse(text); } catch (e) { kopf = null; }
+    try { kopf = JSON.parse(text); } catch { kopf = null; }
     if (!kopf || typeof kopf !== 'object') throw new Error('Die Datei ' + KOPF + ' im Datenordner ist beschädigt.');
     return kopf;
   };
@@ -1708,7 +1727,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const w = await h.createWritable();
       await w.write(JSON.stringify(kopf, null, 2));
       await w.close();
-      try { kopf = (await this._leseKopf()) || kopf; } catch (e) { /* eigener Kopf bleibt */ }
+      try { kopf = (await this._leseKopf()) || kopf; } catch { /* eigener Kopf bleibt */ }
     }
     this.kopf = kopf;
     this.kennung = String(kopf.kennung || kopf.angelegt || this.ordner.name || 'datenordner');
@@ -1830,7 +1849,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         const op = JSON.parse(zeile);
         ops.push(op);
         this.uhr.sehen(op.t);
-      } catch (e) {
+      } catch {
         console.warn('Unlesbare Zeile in ' + name);
       }
     }
@@ -1982,7 +2001,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   };
 
   Ablage.prototype.anhangVorhanden = async function (dateiname) {
-    try { await this.anhangHolen(dateiname); return true; } catch (e) { return false; }
+    try { await this.anhangHolen(dateiname); return true; } catch { return false; }
   };
 
   Ablage.alleAnhaenge = async function* (dir, vor) {
@@ -2083,7 +2102,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       try {
         if (!(await this.anhangVorhanden(j.neu))) await this.anhangSpeichern(j.neu, await this.anhangHolen(j.alt));
         fertig.push(j);
-      } catch (e) { erg.fehlen++; }
+      } catch { erg.fehlen++; }
     }
     if (fertig.length) daten.aktion('Anhänge einsortieren', () => { for (const j of fertig) daten.setze(j.art, j.id, { datei: j.neu }); });
     erg.verschoben = fertig.length;
@@ -2105,7 +2124,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/idb-ordner.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -2296,7 +2315,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/server-ordner.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -2347,7 +2366,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       }
       if (antwort.ok) return antwort;
       let text = '', mehr = {};
-      try { mehr = await antwort.json(); text = mehr.fehler || ''; } catch (e) { /* kein JSON */ }
+      try { mehr = await antwort.json(); text = mehr.fehler || ''; } catch { /* kein JSON */ }
       const name = antwort.status === 404 ? 'NotFoundError' : antwort.status === 409 ? 'InvalidStateError' : 'ServerFehler';
       const err = fehler(name, text || ('Der Server meldet Fehler ' + antwort.status + '.'));
       err.status = antwort.status;
@@ -2528,7 +2547,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/daten.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const { neueId, glatt, vergleiche, schreibSchluessel } = MSR.util;
@@ -3482,7 +3501,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/konflikt.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -3573,7 +3592,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- xlsx/zip.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -3708,7 +3727,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- xlsx/lesen.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const NAMEN = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
@@ -3847,7 +3866,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- xlsx/schreiben.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   function xml(s) {
@@ -4034,7 +4053,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/einlesen.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const { glatt, zahl, schreibSchluessel } = MSR.util;
@@ -4935,7 +4954,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/abgleich.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -5442,7 +5461,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/katalog-sammeln.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -5562,7 +5581,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/katalog-datei.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -5639,7 +5658,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
   function lese(text) {
     let j;
-    try { j = JSON.parse(text); } catch (e) { throw new Error('Die Datei ist keine gültige Katalog-Datei (kein lesbares JSON).'); }
+    try { j = JSON.parse(text); } catch { throw new Error('Die Datei ist keine gültige Katalog-Datei (kein lesbares JSON).'); }
     if (!j || typeof j !== 'object' || j.format !== KENNUNG) throw new Error('Das ist keine Katalog-Datei der MSR-Verwaltung.');
     if (typeof j.version !== 'number' || j.version > VERSION) throw new Error('Die Katalog-Datei stammt aus einer neueren Version des Programms (Format ' + j.version + ').');
     if (!Array.isArray(j.geraetetypen)) throw new Error('Die Katalog-Datei enthält keine Gerätetypen.');
@@ -5825,7 +5844,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/katalog-aehnlich.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -5967,7 +5986,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/kuerzel-bedeutung.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -6074,7 +6093,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/auswertung.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const { glatt, vergleiche, schreibSchluessel } = MSR.util;
@@ -6407,7 +6426,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/ea-liste.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const M = MSR.modell;
@@ -6805,7 +6824,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/ausgabe.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const M = MSR.modell;
@@ -7114,7 +7133,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/pruefung.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -7569,7 +7588,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/zubehoer.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -7900,7 +7919,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/neuigkeiten.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -7954,7 +7973,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/unterwegs.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -8016,7 +8035,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
   function versionsHinweis(infoText) {
     let i = null;
-    try { i = JSON.parse(infoText); } catch (e) { return ''; }
+    try { i = JSON.parse(infoText); } catch { return ''; }
     if (!i || !i.version || !neuerAls(i.version, MSR.version)) return '';
     return 'Die Datei stammt aus Version ' + i.version + ', dieses Programm ist ' + nummer(MSR.version).join('.') + '. Übernommen wird alles; Felder, die diese Version noch nicht kennt, zeigt sie erst nach einem Update.';
   }
@@ -8025,7 +8044,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/aenderungsbericht.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -8141,7 +8160,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/dom.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   function h(sel, props) {
@@ -8166,7 +8185,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         else if (k === 'data') { for (const d in v) el.dataset[d] = v[d]; }
         else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
         else if (k === 'text') el.textContent = v;
-        else if (k in el && k !== 'list' && k !== 'form') { try { el[k] = v; } catch (e) { el.setAttribute(k, v); } }
+        else if (k in el && k !== 'list' && k !== 'form') { try { el[k] = v; } catch { el.setAttribute(k, v); } }
         else el.setAttribute(k, v === true ? '' : v);
       }
     }
@@ -8260,7 +8279,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   function farbeAus(name) {
     let n = 0;
     for (let i = 0; i < name.length; i++) n = (n * 31 + name.charCodeAt(i)) >>> 0;
-    const farben = ['#0b6e7c', '#7a5fd0', '#d2552f', '#2f7fc1', '#1a9a86', '#b26a00', '#a0457f', '#4f6b8a'];
+    const farben = ['#0b6e7c', '#7a5fd0', '#c5502c', '#2c77b5', '#168171', '#a76400', '#a0457f', '#4f6b8a'];
     return farben[n % farben.length];
   }
 
@@ -8271,17 +8290,67 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     return h('span.kuerzelbild' + (klein ? '.klein' : ''), { style: { '--farbe': farbeAus(n) }, title: n }, text);
   }
 
+  const UNBESCHRIFTET = 'td input:not([aria-label]):not([title]):not([type=hidden]), td select:not([aria-label]):not([title]), '
+    + 'td textarea:not([aria-label]):not([title]), .feld > input:not([aria-label]):not([id]), .feld > select:not([aria-label]):not([id]), '
+    + '.feld > textarea:not([aria-label]):not([id])';
+  function beschrifte(wurzel) {
+    for (const el of wurzel.querySelectorAll(UNBESCHRIFTET)) {
+      let text = '';
+      const feld = el.parentElement && el.parentElement.classList.contains('feld') ? el.parentElement : null;
+      if (feld) {
+        const l = feld.querySelector(':scope > label');
+        text = l ? l.textContent : '';
+      } else {
+        const zelle = el.closest('td'), tabelle = zelle && zelle.closest('table');
+        const kopf = tabelle && tabelle.tHead && tabelle.tHead.rows[0];
+        const th = kopf && kopf.cells[zelle.cellIndex];
+        text = th ? th.textContent : '';
+        if (!glattText(text) && el.type === 'checkbox') text = 'Auswählen: ' + (zelle.parentElement.cells[1] || zelle).textContent;
+      }
+      text = glattText(text);
+      if (text) el.setAttribute('aria-label', text);
+    }
+    for (const el of wurzel.querySelectorAll(FREI)) {
+      if (el.closest('label') || el.hasAttribute('aria-labelledby')) continue;
+      const text = glattText(el.getAttribute('placeholder')) || textDavor(el) || textDavor(el.parentElement);
+      if (text) el.setAttribute('aria-label', text);
+    }
+    for (const el of wurzel.querySelectorAll('.inhalt:not([tabindex]), .dialog-inhalt > .spalte:not([tabindex]), .karte:not([tabindex]), .spalte:not([tabindex])')) {
+      if (el.scrollHeight <= el.clientHeight + 1 || el.querySelector('a[href], button, input, select, textarea, [tabindex]')) continue;
+      const o = getComputedStyle(el).overflowY;
+      if (o === 'auto' || o === 'scroll') el.setAttribute('tabindex', '0');
+    }
+  }
+  function textDavor(knoten) {
+    for (let n = knoten && knoten.previousSibling; n; n = n.previousSibling) {
+      if (n.nodeType === 1 && /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(n.tagName)) continue;
+      const t = glattText(n.textContent);
+      if (t) return t;
+    }
+    return '';
+  }
+  const FREI ='input:not([aria-label]):not([title]):not([type=hidden]):not([id]), select:not([aria-label]):not([title]):not([id]), '
+    + 'textarea:not([aria-label]):not([title]):not([id])';
+  function glattText(t) { return String(t || '').replace(/\s+/g, ' ').trim().slice(0, 80); }
+  let geplant = false;
+  if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+    new MutationObserver(() => {
+      if (geplant) return;
+      geplant = true;
+      requestAnimationFrame(() => { geplant = false; beschrifte(document.body); });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   MSR.h = h;
   MSR.icon = icon;
-  MSR.dom = { leere, setze, haenge, farbeAus, kuerzelbild };
+  MSR.dom = { leere, setze, haenge, farbeAus, kuerzelbild, beschrifte };
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/teile.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon;
-  const { glatt } = MSR.util;
 
 
   let toastBox = null;
@@ -8307,7 +8376,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       zu = true;
       schleier.remove();
       document.removeEventListener('keydown', taste, true);
-      if (vorher && vorher.focus) try { vorher.focus(); } catch (e) { /* egal */ }
+      if (vorher && vorher.focus) try { vorher.focus(); } catch { /* egal */ }
       if (opt.beiSchliessen) opt.beiSchliessen(wert);
     }
     function taste(e) {
@@ -8641,7 +8710,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const n = werte[k] || 0;
       if (!n) continue;
       const stueck = h('div.stueck.sig-' + k, { style: { flex: n + ' 1 0' }, data: { tipp: (name ? name + '\n' : '') + M.SIGNAL_TITEL[k] + ': ' + n + ' von ' + summe } });
-      if (max && (n / max) > 0.045) stueck.appendChild(h('span' + (k === 'ao' ? '.dunkel' : ''), String(n)));
+      if (max && (n / max) > 0.045) stueck.appendChild(h('span', String(n)));
       balken.appendChild(stueck);
     }
     return balken;
@@ -8661,7 +8730,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/werte.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const M = MSR.modell;
@@ -8780,7 +8849,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/app.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile;
@@ -8816,11 +8885,11 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
 
   function ladeEinst() {
-    try { Object.assign(app.einst, JSON.parse(localStorage.getItem(SCHLUESSEL) || '{}')); } catch (e) { /* ohne Speicher weiter */ }
+    try { Object.assign(app.einst, JSON.parse(localStorage.getItem(SCHLUESSEL) || '{}')); } catch { /* ohne Speicher weiter */ }
     if (!app.einst.geraet) { app.einst.geraet = MSR.util.neueId(8); speichereEinst(); }
   }
   function speichereEinst() {
-    try { localStorage.setItem(SCHLUESSEL, JSON.stringify(app.einst)); } catch (e) { /* ohne Speicher weiter */ }
+    try { localStorage.setItem(SCHLUESSEL, JSON.stringify(app.einst)); } catch { /* ohne Speicher weiter */ }
   }
   app.merke = function (schluessel, wert) {
     app.einst[schluessel] = wert;
@@ -8927,7 +8996,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     if (app.ablage) {
       let getrennt = false;
       try { getrennt = await app.ablage.schliessen(app.ablage.wartezeit || 20000); }
-      catch (e) { getrennt = false; }
+      catch { getrennt = false; }
       if (!getrennt) {
         const n = app.ablage.ausstehend ? app.ablage.ausstehend() : 0;
         T.toast('Es sind noch Änderungen nicht gespeichert' + (n ? ' (' + n + ')' : '') + '. Bitte warten, bis der bisherige Speicherort wieder erreichbar ist, oder vorher „Sicherung herunterladen“.', { fehler: true, dauer: 8000 });
@@ -9030,7 +9099,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       try { ordner = await MSR.IdbOrdner.oeffne('msr-verwaltung-daten'); art = 'idb'; }
       catch (e) { console.error(e); T.toast('Der Browser-Speicher ist nicht verfügbar: ' + e.message, { fehler: true }); return false; }
     }
-    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) { /* nur Wunsch an den Browser */ }
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch { /* nur Wunsch an den Browser */ }
     try {
       const ok = await app.verbinde(ordner, 'browser');
       if (ok) app.merke('browserArt', art);
@@ -9426,7 +9495,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       }
     }
     let gemerkt = null;
-    try { gemerkt = await idbHole('ordner'); } catch (e) { gemerkt = null; }
+    try { gemerkt = await idbHole('ordner'); } catch { gemerkt = null; }
     try {
       if (app.einst.name && app.einst.ablageArt === 'browser' && app.kannBrowserSpeicher()) { if (await app.verbindeBrowser()) return; }
       if (app.einst.name && app.einst.ablageArt === 'ordner' && gemerkt && (await gemerkt.queryPermission({ mode: 'readwrite' })) === 'granted') {
@@ -9441,11 +9510,11 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/anhaenge.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile;
-  const { groesseText, dateiName, neueId, datumText, glatt, betragLesen, betragText, datumLesen, isoDatumText } = MSR.util;
+  const { groesseText, neueId, datumText, glatt, betragLesen, betragText, datumLesen, isoDatumText } = MSR.util;
 
   const MAX_KANTE = 2000;       // Fotos werden auf diese Kantenlänge verkleinert
   const urls = new Map();       // Dateiname -> Objekt-URL für Vorschaubilder
@@ -9466,7 +9535,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.85));
       if (!blob || blob.size >= datei.size) return { blob: datei, name: datei.name, mime: datei.type };
       return { blob, name: datei.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg' };
-    } catch (e) {
+    } catch {
       return { blob: datei, name: datei.name, mime: datei.type };
     }
   }
@@ -9504,7 +9573,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     if (a.w.art === 'link') {
       const u = a.w.url || '';
       if (/^https?:\/\//i.test(u)) window.open(u, '_blank', 'noopener');
-      else { try { await navigator.clipboard.writeText(u); T.toast('Der Pfad wurde in die Zwischenablage kopiert.'); } catch (e) { T.toast(u); } }
+      else { try { await navigator.clipboard.writeText(u); T.toast('Der Pfad wurde in die Zwischenablage kopiert.'); } catch { T.toast(u); } }
       return;
     }
     try {
@@ -9514,7 +9583,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const fenster = window.open(url, '_blank');
       if (!fenster) T.ladeHerunter(a.w.name, blob);
       setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000);
-    } catch (e) {
+    } catch {
       T.toast('Die Datei „' + a.w.name + '“ liegt nicht mehr im Datenordner.', { fehler: true });
     }
   }
@@ -9655,7 +9724,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     const dateien = [], fehlen = [];
     for (const e of liste) {
       try { dateien.push({ name: e.pfad, daten: new Uint8Array(await (await app.ablage.anhangHolen(e.anhang.w.datei)).arrayBuffer()) }); }
-      catch (err) { fehlen.push(e.anhang.w.name); }
+      catch { fehlen.push(e.anhang.w.name); }
     }
     const pr = d.satz('projekt', p);
     const t = new Date();
@@ -9815,7 +9884,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/detail.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell, W = MSR.werte;
@@ -10352,7 +10421,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/einleser.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile;
@@ -10702,7 +10771,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     for (const e of liste) {
       if (e.art === 'link') continue;
       try { dateien.push({ name: e.pfad, daten: new Uint8Array(await (await app.ablage.anhangHolen(e.datei)).arrayBuffer()) }); }
-      catch (err) { e.fehlt = true; fehlen.push(e.name); }
+      catch { e.fehlt = true; fehlen.push(e.name); }
     }
     paket.anhaenge = liste.filter(e => !e.fehlt).map(e => { const c = Object.assign({}, e); delete c.datei; return c; });
     dateien.unshift({ name: 'katalog' + K.ENDUNG, daten: JSON.stringify(paket, null, 2) });
@@ -10737,7 +10806,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const id = MSR.util.neueId();
       const ablagename = MSR.Ablage.anhangName(d, ziel, zielId, id, e.name || 'datei');
       try { await app.ablage.anhangSpeichern(ablagename, new Blob([bytes], { type: e.mime || '' })); }
-      catch (err) { continue; }
+      catch { continue; }
       saetze.push({ id, ziel, zielId, w: { art: 'datei', name: glatt(e.name) || 'datei', datei: ablagename, groesse: bytes.length, mime: e.mime || '' } });
     }
     if (saetze.length) d.aktion('Anhänge aus Katalog-Datei', () => { for (const x of saetze) d.neu('anhang', Object.assign({ ziel: x.ziel, zielId: x.zielId }, x.w), x.id); });
@@ -10872,14 +10941,14 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const zeilen = app.bestand.letzteAenderungen().reverse().map(op => JSON.stringify(op)).join('\n') + '\n';
       const dateien = [{ name: 'aenderungen.jsonl', daten: zeilen }];
       dateien.push({ name: 'info.json', daten: MSR.unterwegs.info('handy') });
-      let fotos = 0, fehlen = 0, groesse = zeilen.length;
+      let fotos = 0, fehlen = 0;
       for (const s of d.msrStellen(projektId)) for (const a of d.bilderVonMsr(s.id)) {
         if (!a.w.datei) continue;
         try {
           const b = new Uint8Array(await (await app.ablage.anhangHolen(a.w.datei)).arrayBuffer());
           dateien.push({ name: 'anhaenge/' + a.w.datei, daten: b });
-          fotos++; groesse += b.length;
-        } catch (e) { fehlen++; }
+          fotos++;
+        } catch { fehlen++; }
       }
       const bytes = await MSR.zip.schreiben(dateien);
       const p = d.satz('projekt', projektId);
@@ -10909,7 +10978,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         if (/\.zip$/i.test(f.name)) {
           let zip;
           try { zip = MSR.zip.lesen(new Uint8Array(await f.arrayBuffer())); }
-          catch (e) { throw new Error('keine ZIP-Datei'); }
+          catch { throw new Error('keine ZIP-Datei'); }
           if (zip.namen.includes('info.json')) { const hinweis = MSR.unterwegs.versionsHinweis(await zip.text('info.json')); if (hinweis) T.toast(hinweis, { dauer: 10000 }); }
           const jsonl = zip.namen.filter(n => /\.jsonl$/i.test(n));
           if (!jsonl.length) throw new Error('keine Änderungen enthalten');
@@ -11017,7 +11086,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/abgleich-dialog.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -11174,7 +11243,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/beispiel.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const STANDARD = [
@@ -11288,7 +11357,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/anlagenteil-kopieren.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, T = MSR.teile, M = MSR.modell;
@@ -11408,11 +11477,11 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-msr.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell, W = MSR.werte;
-  const { glatt, vergleiche } = MSR.util;
+  const { vergleiche } = MSR.util;
 
   const ZH = 34;                 // Zeilenhöhe
   const B_WAHL = 36;             // Breite der Auswahlspalte
@@ -11771,7 +11840,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         const s = z.s;
         el = h('div.tab-zeile' + (st.wahl.has(s.id) ? '.gewaehlt' : '') + (st.offen === s.id ? '.offen' : ''), { style: { width: breiteGesamt + 'px' } });
         el.dataset.id = s.id;
-        el.appendChild(h('div.tz.wahl.fest', { style: { width: B_WAHL + 'px', left: '0px' } }, h('input', { type: 'checkbox', checked: st.wahl.has(s.id), tabIndex: -1 })));
+        el.appendChild(h('div.tz.wahl.fest', { style: { width: B_WAHL + 'px', left: '0px' } }, h('input', { type: 'checkbox', checked: st.wahl.has(s.id), tabIndex: -1, 'aria-label': 'Auswählen: ' + (d.tagging(s) || 'MSR-Stelle') })));
         for (const sp of spalten) el.appendChild(baueZelle(s, sp));
         if (st.aktiv && st.aktiv.id === s.id) {
           const zelle = el.querySelector('[data-key="' + st.aktiv.key + '"]');
@@ -12372,7 +12441,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-uebersicht.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell;
@@ -12516,11 +12585,11 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-listen.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell, W = MSR.werte;
-  const { zahl, zahlText, vergleiche, glatt, betragText, isoDatumText } = MSR.util;
+  const { zahl, zahlText, glatt, betragText, isoDatumText } = MSR.util;
 
 
   MSR.ansichten.kabel = function (app, haupt) {
@@ -12832,7 +12901,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-ea-liste.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell;
@@ -13056,11 +13125,11 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-pid.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell;
-  const { dateiName, neueId, glatt } = MSR.util;
+  const { neueId } = MSR.util;
 
   const BILDART = /^image\/(png|jpeg|webp|gif|bmp|svg\+xml)$/;
   const urls = new Map();       // Ablagename -> Objekt-URL des Bildes
@@ -13279,7 +13348,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       MSR.dom.setze(marken, !z ? [] : d.markierungen(z.id).map(m => {
         const s = d.satz('msr', m.w.msrId);
         const status = M.STATUS.includes(s.w.status) ? '.status-' + s.w.status.replace(/\s+/g, '-').toLowerCase() : '';
-        const el = h('button.pid-marke' + status + (st.hervor === s.id ? '.hervor' : ''), h('span.schild.mono', d.tagging(s) || s.w.funktion || 'Tagging offen'));
+        const el = h('button.pid-marke' + status + (st.hervor === s.id ? '.hervor' : ''), { 'aria-label': d.tagging(s) || s.w.funktion || 'Tagging offen' }, h('span.schild.mono', d.tagging(s) || s.w.funktion || 'Tagging offen'));
         el._m = m;
         return el;
       }));
@@ -13339,7 +13408,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       if (e.button !== 0) return;
       const marke = e.target.closest('.pid-marke');
       zug = { x: e.clientX, y: e.clientY, tx: st.tx, ty: st.ty, marke, bewegt: false, punkt: null };
-      try { flaeche.setPointerCapture(e.pointerId); } catch (f) { /* ohne Zeigerbindung geht es auch */ }
+      try { flaeche.setPointerCapture(e.pointerId); } catch { /* ohne Zeigerbindung geht es auch */ }
     });
 
     flaeche.addEventListener('pointermove', e => {
@@ -13438,7 +13507,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/katalog-werkzeuge.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -13531,7 +13600,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-katalog.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell;
@@ -13785,7 +13854,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-zubehoer.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -14022,7 +14091,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
           const offen = st.offenesSet === s.id;
           const v = Z().setVerwendung(d, s.id);
           const n = v.geraetetypen.length + v.stellen.length;
-          const name = h('input.eingabe.fett', { type: 'text', value: s.w.name || '', style: 'height:30px', onchange: () => { if (glatt(name.value)) d.setze('zubehoerset', s.id, { name: name.value }); else name.value = s.w.name || ''; } });
+          const name = h('input.eingabe.fett', { type: 'text', value: s.w.name || '', 'aria-label': 'Name des Sets', style: 'height:30px', onchange: () => { if (glatt(name.value)) d.setze('zubehoerset', s.id, { name: name.value }); else name.value = s.w.name || ''; } });
           return h('div.karte', { style: 'padding:12px' },
             h('div.reihe', { style: 'gap:8px' },
               h('button.knopf.still.klein.nur-icon', { title: offen ? 'Zuklappen' : 'Aufklappen', onclick: () => { st.offenesSet = offen ? null : s.id; zeichne(); } }, icon(offen ? 'auf' : 'ab')),
@@ -14098,7 +14167,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       if (t && (n === null || n < 0 || n > 200)) { T.toast('Bitte einen Prozentwert zwischen 0 und 200 eingeben.', { fehler: true }); zuschlag.value = b.zuschlag ? zahlText(b.zuschlag) : ''; return; }
       d.setze('projekt', p, { zubehoerZuschlag: n || null });
     } });
-    const teilWahl = h('select.auswahl', { style: 'height:30px;width:auto;max-width:300px', onchange: e => { st.bestellTeil = e.target.value === '*' ? null : e.target.value; neuZeichnen(); } },
+    const teilWahl = h('select.auswahl', { style: 'height:30px;width:auto;max-width:300px', 'aria-label': 'Anlagenteil', onchange: e => { st.bestellTeil = e.target.value === '*' ? null : e.target.value; neuZeichnen(); } },
       h('option', { value: '*', selected: wahlTeil === null }, 'Ganzes Projekt'),
       teile.map(t => h('option', { value: t.id, selected: wahlTeil === t.id }, t.w.name || '(ohne Namen)')));
     const kopf = h('div.reihe', { style: 'gap:12px;flex-wrap:wrap' }, teilWahl,
@@ -14124,7 +14193,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-vorlagen.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell;
@@ -14293,7 +14362,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       };
       MSR.dom.setze(tabelle, h('table.liste', h('thead', h('tr',
         h('th', '#'), h('th', 'MSR'), h('th', 'Nr.'), h('th', 'Funktion'), h('th', 'Lieferant'), h('th', 'Lieferumfang'), h('th', 'Gerätetyp'), h('th', { title: 'Wird beim Anwenden nach dem Zubehör des Gerätetyps an die MSR-Stelle gehängt (Stammdaten → Zubehör → Sets)' }, 'Zubehör-Set'),
-        M.SIGNALE.map(k => h('th.r.sig-' + k, { style: 'color:var(--farbe)' }, M.SIGNAL_TITEL[k])), h('th', 'Gehört zu'),
+        M.SIGNALE.map(k => h('th.r.sig-' + k, { style: 'color:color-mix(in srgb, var(--farbe) 50%, var(--text))' }, M.SIGNAL_TITEL[k])), h('th', 'Gehört zu'),
         h('th.r', { title: 'Leer: einmal. Eine Zahl: wiederholtes Teil, die Anzahl wird beim Anwenden abgefragt (1 bis ' + M.MEHRFACH_MAX + ').' }, 'Mehrfach'), h('th', ''))),
         h('tbody', teile.map((t, i) => {
           const gt = d.satz('geraetetyp', t.geraetetypId);
@@ -14392,14 +14461,13 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-pruefung.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell, P = MSR.pruefung;
   const { glatt, schreibSchluessel } = MSR.util;
 
-  const STATUSKLASSE = { offen: '', bestanden: '.gut', 'Mängel': '.gefahr' };
   const regelText = a => {
     const teile = [];
     if (glatt(a.w.kuerzel)) teile.push('Kürzel ' + glatt(a.w.kuerzel));
@@ -14421,7 +14489,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     try {
       const xml = await MSR.zip.lesen(new Uint8Array(await datei.arrayBuffer())).text('word/document.xml');
       return Array.from((xml || '').matchAll(/MERGEFIELD\s+"?([^"\s<]+)/g), m => schreibSchluessel(m[1]));
-    } catch (e) { return []; }
+    } catch { return []; }
   }
 
   async function ladeVorlagenHoch(app, nurArt, gegeben) {
@@ -14635,7 +14703,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     const dateien = [], fehlen = [];
     for (const x of liste) {
       try { dateien.push({ name: x.name, daten: new Uint8Array(await (await app.ablage.anhangHolen(x.anhang.w.datei)).arrayBuffer()) }); }
-      catch (e) { fehlen.push(x.name); }
+      catch { fehlen.push(x.name); }
     }
     if (fehlen.length === liste.length) { T.toast('Kein Scan ließ sich lesen (Datenordner erreichbar?): ' + fehlen.join(', '), { fehler: true, dauer: 8000 }); return; }
     const blatt = MSR.ausgabe.inbetriebnahmeBlatt(d, p, projekt);
@@ -14789,7 +14857,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-verwaltung.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile, M = MSR.modell;
@@ -14805,7 +14873,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     const st = MSR.util.sicherungsStand(app.einst.sicherungBrowser, app.bestand.anzahl, app.einst.browserArt);
     return h('div.kennzahl.klein', h('div.titel', 'Letzte Sicherung'),
       h('div.wert', { style: 'font-size:16px' }, st.zeit ? vorWieLange(st.zeit) : 'noch keine'),
-      st.neu ? h('div.unter', st.faellig ? { style: 'color:var(--warn)' } : {}, st.neu + (st.neu === 1 ? ' Änderung' : ' Änderungen') + (st.zeit ? ' seither' : ' ungesichert') +(st.faellig ? ' · Sicherung fällig' : '')) : null);
+      st.neu ? h('div.unter', st.faellig ? { style: 'color:var(--warn-text)' } : {}, st.neu + (st.neu === 1 ? ' Änderung' : ' Änderungen') + (st.zeit ? ' seither' : ' ungesichert') +(st.faellig ? ' · Sicherung fällig' : '')) : null);
   }
 
   function dauerText(ms) {
@@ -14823,7 +14891,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     return h('div.kennzahl.klein', { title: titel }, h('div.titel', 'Änderungsdateien'),
       h('div.wert', { style: 'font-size:16px' }, String(k.dateien || 0) + ' · ' + mb.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB'),
       h('div.unter', 'Öffnen ' + dauerText(k.einlesenMs) + (t ? ' · Abgleich ' + dauerText(t.ms) : '')),
-      aufraeumen ? h('div.unter', { style: 'color:var(--warn)' }, 'Aufräumen wird sinnvoll (Vorschlag ADR 0002)') : null);
+      aufraeumen ? h('div.unter', { style: 'color:var(--warn-text)' }, 'Aufräumen wird sinnvoll (Vorschlag ADR 0002)') : null);
   }
 
 
@@ -14947,7 +15015,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const ARTEN = [['text', 'Text'], ['zahl', 'Zahl'], ['ja', 'Ja/Nein']];
       const liste = d.bestand.alle('zusatzfeld').sort((a, b) => (a.w.sort || 0) - (b.w.sort || 0));
       const name = h('input.eingabe', { type: 'text', placeholder: 'Name, z. B. Medium', style: 'max-width:220px' });
-      const art = h('select.auswahl', { style: 'width:auto' }, ARTEN.map(([k, t]) => h('option', { value: k }, t)));
+      const art = h('select.auswahl', { style: 'width:auto', 'aria-label': 'Art des Zusatzfelds' }, ARTEN.map(([k, t]) => h('option', { value: k }, t)));
       const fuege = () => {
         const n = glatt(name.value);
         if (!n) { name.focus(); return; }
@@ -15066,7 +15134,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-hilfe.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
   const h = MSR.h, icon = MSR.icon, T = MSR.teile;
@@ -15235,7 +15303,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/mobil.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -15252,7 +15320,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     dateien.push({ name: 'info.json', daten: MSR.unterwegs.info('aenderungen') });
     for (const pfad of MSR.unterwegs.dateienDerAenderungen(ops)) {
       try { dateien.push({ name: 'anhaenge/' + pfad, daten: new Uint8Array(await (await app.ablage.anhangHolen(pfad)).arrayBuffer()) }); }
-      catch (e) { console.warn('Datei fehlt:', pfad); }
+      catch { console.warn('Datei fehlt:', pfad); }
     }
     const t = new Date();
     const stempel = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0') + ' ' + String(t.getHours()).padStart(2, '0') + String(t.getMinutes()).padStart(2, '0');
@@ -15269,6 +15337,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const satz = app.bestand.satz(op.a, op.i);
       const w = satz ? satz.w : {};
       if (w.msrId) stellen.add(w.msrId); else if (w.ziel === 'msr' && w.zielId) stellen.add(w.zielId);
+      else if (op.a === 'kabel') for (const f in w) if (f.startsWith('z_') && w[f]) stellen.add(f.slice(2));
     }
     return ops.length ? Math.max(1, stellen.size) : 0;
   }
@@ -15331,6 +15400,22 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       return op ? wann(op.t) : '';
     }
 
+    function austauschHilfe() {
+      const schritt = (nr, text) => h('li', h('b', nr + ' '), text);
+      T.dialog({
+        titel: 'So geht der Austausch', unter: 'Am einfachsten über einen OneDrive-Ordner, z. B. „MSR-Austausch“',
+        inhalt: h('div.spalte', { style: 'gap:var(--a-3)' },
+          h('div', h('div.fett', 'PC → Handy'), h('ol.mob-schritte',
+            schritt('1.', 'Am PC: Import & Export → „Datei fürs Handy“, die Datei in den OneDrive-Ordner legen.'),
+            schritt('2.', 'Am Handy: ⋯ → „Vom PC übernehmen“ → in der Dateiauswahl OneDrive → Ordner → Datei wählen.'))),
+          h('div', h('div.fett', 'Handy → PC'), h('ol.mob-schritte',
+            schritt('1.', 'Am Handy: ⋯ → „Änderungen senden“ → im Teilen-Menü OneDrive → denselben Ordner wählen.'),
+            schritt('2.', 'Am PC: Import & Export → „Sicherung einspielen“ → die Datei „MSR-Aenderungen …“ aus dem Ordner wählen.'))),
+          h('div.leise.klein', 'Die Dateinamen tragen Name und Uhrzeit, ältere Dateien werden also nie überschrieben. Was am PC schon eingespielt ist, erkennt das Programm und übernimmt es nicht doppelt.')),
+        knoepfe: [{ text: 'Verstanden', art: 'haupt', fn: () => true }]
+      });
+    }
+
     function menue(anker) {
       const stand = standVomPc();
       T.menue(anker, [
@@ -15338,6 +15423,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         '-',
         { text: 'Vom PC übernehmen …' + (stand ? ' (Stand ' + stand + ')' : ''), icon: 'hoch', fn: () => MSR.einleser.spieleEin(app) },
         { text: 'Änderungen senden …', icon: 'herunter', fn: () => senden(app) },
+        { text: 'So geht der Austausch', icon: 'info', fn: austauschHilfe },
         '-',
         { text: 'Name: ' + (app.einst.name || '–'), icon: 'person', fn: async () => {
           const w = await T.frage({ titel: 'Dein Name', felder: [{ key: 'name', titel: 'Name', wert: app.einst.name, pflicht: true }] });
@@ -15369,7 +15455,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       st.listeY = window.scrollY;
       app.merke('mobZuletzt', [id].concat((app.einst.mobZuletzt || []).filter(x => x !== id)).slice(0, 6));
       st.stelle = id;
-      try { history.pushState({ msrMobil: id }, ''); } catch (e) { /* egal */ }
+      try { history.pushState({ msrMobil: id }, ''); } catch { /* egal */ }
       zeichne();
       window.scrollTo(0, 0);
     }
@@ -15400,7 +15486,6 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         const worte = st.suche.toLowerCase().split(/\s+/).filter(Boolean);
         const gruppen = d.msrGruppen(p);
         const teile = [];
-        let n = 0;
         st.reihe = [];
         const mitMaengeln = st.filter === 'maengel' ? new Set(MSR.pruefung.maengel(d, p).map(x => x.s.id)) : null;
         const passt = s => mitMaengeln ? mitMaengeln.has(s.id) : st.filter === 'offen' ? !fertig(s) && s.w.status !== M.ENTFAELLT
@@ -15422,7 +15507,6 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
           if (zu) continue;
           if (stellen.length > 300) teile.push(h('div.mob-leer.leise.klein', 'Gezeigt werden 300 von ' + stellen.length + ' – Suche oder Filter nutzen.'));
           for (const s of stellen.slice(0, 300)) {
-            n++;
             st.reihe.push(s.id);
             const haken = M.IBN.filter(k => s.w[k] === true).length;
             const bilder = d.bilderVonMsr(s.id).length;
@@ -15504,6 +15588,96 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       zeichne();
     }
 
+    const leerZuNull = v => (v === undefined || v === '' ? null : v);
+    async function kabelBearbeiten(s, k) {
+      const w = k ? k.w : {};
+      const typen = d.kabeltypen().filter(t => !t.w.geloescht);
+      const andere = k ? d.msrVonKabel(k).filter(x => x.id !== s.id) : [];
+      const v = await T.frage({
+        titel: k ? 'Kabel bearbeiten' : 'Kabel hinzufügen',
+        unter: andere.length ? 'Sammelkabel, gilt auch für ' + andere.map(x => d.tagging(x)).join(', ') : d.tagging(s),
+        ok: 'Speichern',
+        felder: [
+          { key: 'kabelnummer', titel: 'Kabelnummer', wert: w.kabelnummer || '', platzhalter: 'z. B. ' + (d.tagging(s) || 'XV5000-212') + 'W001' },
+          { key: 'kabeltypId', titel: 'Kabeltyp', typ: 'wahl', wert: w.kabeltypId || '', optionen: [{ wert: '', text: '–' }].concat(typen.map(t => ({ wert: t.id, text: t.w.name || '(ohne Namen)' }))) },
+          { key: 'name', titel: 'Bezeichnung', wert: w.name || '' },
+          { key: 'laenge', titel: 'Länge in m', wert: typeof w.laenge === 'number' ? String(w.laenge).replace('.', ',') : '' },
+          { key: 'ziel', titel: 'Nach (Ziel)', wert: w.ziel || '' },
+          { key: 'bemerkung', titel: 'Bemerkung', typ: 'lang', wert: w.bemerkung || '' }
+        ],
+        pruefe: x => {
+          if (!x.laenge) return null;
+          const n = MSR.util.zahl(x.laenge);
+          return n === null || !(n >= 0) ? { key: 'laenge', text: 'Länge bitte als Zahl in Metern, z. B. 12,5.' } : null;
+        }
+      });
+      if (!v) return;
+      const neu = {
+        kabelnummer: leerZuNull(glatt(v.kabelnummer)), kabeltypId: leerZuNull(v.kabeltypId), name: leerZuNull(glatt(v.name)),
+        laenge: v.laenge ? MSR.util.zahl(v.laenge) : null, ziel: leerZuNull(glatt(v.ziel)), bemerkung: leerZuNull(glatt(v.bemerkung))
+      };
+      if (k) {
+        const geaendert = {};
+        for (const key in neu) if (neu[key] !== leerZuNull(w[key] === undefined ? null : w[key])) geaendert[key] = neu[key];
+        if (Object.keys(geaendert).length) d.setze('kabel', k.id, geaendert);
+      } else {
+        for (const key in neu) if (neu[key] === null) delete neu[key];
+        d.neuesKabel(s.w.projektId, neu, [s.id]);
+      }
+      zeichne();
+    }
+
+    function zubehoerKarte(s) {
+      const Z = MSR.zubehoer;
+      if (!Z) return null;
+      const liste = Z.liste(s);
+      const katalog = Z.artikel(d);
+      if (!liste.length && !katalog.length) return null;
+      return h('section.mob-karte',
+        h('div.mob-kartenkopf', h('h2', 'Zubehör'), katalog.length ? h('button.mob-chip', { onclick: () => zubehoerHinzu(s) }, icon('plus', 14), ' Zubehör') : null),
+        liste.length ? liste.map((p, i) => {
+          const a = d.satz('zubehoer', p.zubehoerId);
+          return h('button.mob-angabe', { onclick: () => zubehoerMenge(s, i) },
+            h('span', a ? glatt(a.w.bezeichnung) || Z.name(a) : '(gelöschtes Zubehör)'),
+            h('span.mob-angabe-wert', MSR.util.zahlText(p.menge) + ' ' + Z.einheit(a)));
+        }) : h('div.leise.klein', 'Kein Zubehör eingetragen.'));
+    }
+
+    async function zubehoerMenge(s, i) {
+      const Z = MSR.zubehoer;
+      const liste = Z.liste(s);
+      const p = liste[i];
+      if (!p) return;
+      const a = d.satz('zubehoer', p.zubehoerId);
+      const einh = Z.einheit(a);
+      const v = await T.frage({ titel: Z.name(a), unter: 'Menge in ' + einh + ' (0 entfernt die Position)', ok: 'Speichern',
+        felder: [{ key: 'menge', titel: 'Menge (' + einh + ')', wert: MSR.util.zahlText(p.menge) }],
+        pruefe: x => (MSR.util.zahl(x.menge) === 0 || Z.menge(x.menge, einh) !== null ? null : { key: 'menge', text: 'Bitte eine Zahl eingeben, z. B. 2.' }) });
+      if (!v) return;
+      const m = MSR.util.zahl(v.menge) === 0 ? null : Z.menge(v.menge, einh);
+      if (m === p.menge) return;
+      Z.setzeListe(d, 'msr', s.id, m === null ? liste.filter((_, j) => j !== i) : liste.map((x, j) => (j === i ? Object.assign({}, x, { menge: m }) : x)));
+      zeichne();
+    }
+
+    async function zubehoerHinzu(s) {
+      const Z = MSR.zubehoer;
+      const katalog = Z.artikel(d);
+      const v = await T.frage({ titel: 'Zubehör hinzufügen', unter: d.tagging(s), ok: 'Hinzufügen',
+        felder: [
+          { key: 'id', titel: 'Artikel', typ: 'wahl', wert: katalog[0].id, optionen: katalog.map(a => ({ wert: a.id, text: Z.name(a) + ' (' + Z.einheit(a) + ')' })) },
+          { key: 'menge', titel: 'Menge', wert: '1' }
+        ],
+        pruefe: x => (Z.menge(x.menge, Z.einheit(d.satz('zubehoer', x.id))) === null ? { key: 'menge', text: 'Bitte eine Menge größer 0 eingeben.' } : null) });
+      if (!v) return;
+      const m = Z.menge(v.menge, Z.einheit(d.satz('zubehoer', v.id)));
+      const liste = Z.liste(s);
+      const da = liste.findIndex(p => p.zubehoerId === v.id && !p.setId);
+      const neu = da >= 0 ? liste.map((p, j) => (j === da ? Object.assign({}, p, { menge: p.menge + m }) : p)) : liste.concat([{ zubehoerId: v.id, menge: m, setId: null }]);
+      Z.setzeListe(d, 'msr', s.id, neu);
+      zeichne();
+    }
+
     function zeichneStelle() {
       const s = d.satz('msr', st.stelle);
       if (!s || s.w.geloescht) { st.stelle = null; zeichneListe(); return; }
@@ -15525,9 +15699,12 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         h('button.mob-weiter', { disabled: pos === st.reihe.length - 1, onclick: () => geh(st.reihe[pos + 1]) }, pos < st.reihe.length - 1 ? d.tagging(d.satz('msr', st.reihe[pos + 1])) || 'Nächste' : '', icon('rechts')));
       const signale = M.SIGNALE.filter(k => d.wert(s, k) > 0).map(k => M.SIGNAL_TITEL[k] + ' ' + d.wert(s, k)).join(' · ');
       const kabel = d.kabelVonMsr(s.id);
-      const kabelKarte = kabel.length ? h('section.mob-karte', h('h2', 'Kabel'), kabel.map(k => h('div.mob-kabel',
-        h('div.mob-tag', k.w.kabelnummer || 'Kabelnr. fehlt'),
-        h('div.leise.klein', [d.kabeltypName(k), typeof k.w.laenge === 'number' ? String(k.w.laenge).replace('.', ',') + ' m' : null, k.w.ziel ? 'nach ' + k.w.ziel : null, k.w.bemerkung].filter(Boolean).join(' · '))))) : null;
+      const kabelKarte = h('section.mob-karte',
+        h('div.mob-kartenkopf', h('h2', 'Kabel'), h('button.mob-chip', { onclick: () => kabelBearbeiten(s, null) }, icon('plus', 14), ' Kabel')),
+        kabel.length ? kabel.map(k => h('button.mob-angabe.mob-kabel', { onclick: () => kabelBearbeiten(s, k) },
+          h('span.mob-tag', k.w.kabelnummer || 'Kabelnr. fehlt'),
+          h('span.leise.klein', [d.kabeltypName(k), k.w.name, typeof k.w.laenge === 'number' ? String(k.w.laenge).replace('.', ',') + ' m' : null, k.w.ziel ? 'nach ' + k.w.ziel : null, k.w.bemerkung].filter(Boolean).join(' · ') || '–')))
+          : h('div.leise.klein', 'Noch kein Kabel eingetragen.'));
       MSR.dom.setze(inhalt,
         h('section.mob-karte', h('div.mob-fkt-gross', s.w.funktion || 'Ohne Funktionstext'),
           h('div.leise.klein', [gt ? d.geraetetypName(gt) : null, s.w.einbauort, s.w.schaltschrank].filter(Boolean).join(' · ')),
@@ -15542,6 +15719,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
           h('button.mob-kamera', { onclick: async () => { const f = await T.waehleDateien({ arten: 'image/jpeg,image/png', kamera: true }); if (f.length) await MSR.anhaenge.bilderHinzufuegen(app, 'msr', s.id, f); } }, icon('bild', 18), 'Foto aufnehmen')),
           MSR.anhaenge.galerie(app, 'msr', s.id)),
         kabelKarte,
+        zubehoerKarte(s),
         MSR.pruefDetail && MSR.pruefung.arten(d).length ? h('section.mob-karte.mob-pruefung', MSR.pruefDetail(app, s.id)) : null,
         alleAngaben(s),
         blaettern);
@@ -15557,6 +15735,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
     app.mobil = {
       oeffne(id) { st.stelle = id; zeichne(); },
+      austausch: austauschHilfe,
       filter(k) { st.filter = k; st.stelle = null; zeichne(); },
       aktualisiere() {
         const a = document.activeElement;
@@ -15571,7 +15750,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- ui/ansicht-aenderungen.js
-(function (MSR) {
+(function (/** @type {any} */ MSR) {
   'use strict';
 
 
@@ -15635,7 +15814,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
 </script>
 <script>
-MSR.version = '0.16.0 · 2026-12-03';
+MSR.version = '0.17.0 · 2026-12-04';
 window.addEventListener('error', function (e) { if (MSR.teile && e.message) MSR.teile.toast('Unerwarteter Fehler: ' + e.message, { fehler: true }); });
 if (location.hostname === 'localhost' && /[?&]szene=/.test(location.search)) {
   // Nur für die Entwicklung am Testserver: lädt eine vorbereitete Szene für Bildschirmfotos.
