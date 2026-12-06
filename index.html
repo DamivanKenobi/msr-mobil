@@ -926,7 +926,8 @@ body:has(#app.mobil) { height: auto; overflow: visible; }
 .mob-balken { display: flex; height: 5px; margin: 0 var(--a-1) var(--a-2); border-radius: 3px; overflow: hidden; background: var(--flaeche-3); }
 .mob-balken i.gut { background: var(--gut); }
 .mob-balken i.warn { background: var(--warn); }
-.mob-chiptitel { align-self: center; flex: none; }
+.mob-chips-innen { display: flex; gap: var(--a-eng); }
+.mob-gruppenwahl { margin-left: auto; flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 .mob-kabelzeile { display: flex; justify-content: space-between; gap: var(--a-2); font-size: var(--gr-s); color: var(--text-2); }
 .mob-kabelzeile .mono { font-family: var(--mono); color: var(--text); }
 .mob-fehlt { color: var(--warn-text); }
@@ -938,6 +939,9 @@ body:has(#app.mobil) { height: auto; overflow: visible; }
 .mob-blatt-zeile { display: flex; justify-content: space-between; gap: var(--a-3); padding: var(--a-2) 0; border-bottom: 1px solid var(--linie); }
 .mob-blatt-zeile span:first-child { color: var(--text-2); }
 .mob-blatt .mob-gross { width: 100%; margin-top: var(--a-4); justify-content: center; }
+.mob-blatt-knoepfe { display: flex; gap: var(--a-2); margin-top: var(--a-4); }
+.mob-blatt-knoepfe .mob-gross { margin-top: 0; flex: 1; width: auto; min-width: 0; }
+.mob-blatt-knoepfe .mob-zweit { flex: 0 0 auto; background: var(--akzent-weich); color: var(--akzent-text); }
 .mob-gruppe .mob-chip { height: 28px; text-transform: none; letter-spacing: 0; font-weight: 500; }
 .mob-angaben > .mob-gruppe { align-items: center; }
 .mob-knopfreihe { display: flex; gap: var(--a-eng); }
@@ -956,7 +960,7 @@ body:has(#app.mobil) { height: auto; overflow: visible; }
 // ---- mitgelieferte Word-Vorlagen (0)
 (globalThis.MSR = globalThis.MSR || {}).mitgelieferteVorlagen = {};
 // ---- Versionshinweise
-(globalThis.MSR = globalThis.MSR || {}).versionenText = "# Versionen\n- **Hauptnummer** (z. B. 1.0.0 → 2.0.0): Die IT muss mehr tun als Dateien tauschen, etwa eine Einstellung in Apache oder systemd ändern. Die Schritte stehen unten bei der Version.\n- **Nebennummer** (z. B. 0.9.0 → 0.10.0): neue Funktionen. Dateien tauschen genügt.\n- **Korrekturnummer** (z. B. 0.9.0 → 0.9.1): nur Fehlerbehebungen. Dateien tauschen genügt.\n- Im Programm: Einstellungen → Über. Dort stehen die Version der Programmdatei und die des Servers.\n- Auf dem Server: Beim Start schreibt der Dienst „MSR-Verwaltung 0.9.0 lauscht auf …“ ins Protokoll (`journalctl -u msr-verwaltung`). Passt die Programmdatei nicht dazu, folgt eine Zeile „Achtung: …“.\n- Per Abfrage: `curl -s -H 'X-MSR-Anfrage: 1' -H 'X-MSR-Benutzer: test' http://127.0.0.1:3000/api/info` liefert `\"programmversion\":\"0.9.0\"`.\n## 0.20.0 – 2026-12-04\n- Handy, Aufnahme: „Noch offen“ zeigt je Stelle, was fehlt (Gerätetyp, Einbauort, Schaltschrank, Kabel, Kabelnummer, Foto); antippen führt direkt zur Eingabe. Filter „Aufnahme offen“, in der Listenansicht „Aufnahme“ eine Marke „n offen“ je Stelle und der Aufnahme-Fortschritt je Gruppe.\n- Handy: Gerätetyp aus dem Katalog wählen; leere Felder, Kabel und Zubehör kommen wie am PC vom Gerätetyp.\n- Handy: „Nummern vergeben“ in der Kabel-Karte nummeriert die Kabel der Stelle ohne Nummer (Tagging + W + laufende Nummer).\n- Handy: „Gruppe bearbeiten“ ändert alle Felder einer Gruppe in einem Formular; im Detail-Blatt zur vorigen und nächsten Stelle blättern.\n- PC: Im Menü „Spalten“ fertige Ansichten „Aufnahme“, „Verkabelung“ und „Inbetriebnahme“; eigene Spaltenauswahlen lassen sich speichern und löschen.\n- Bessere Lesbarkeit der Nebentexte in Suchlisten.\n## 0.19.0 – 2026-12-04\n- Handy: Antippen einer Stelle in der Liste öffnet ein Detail-Blatt von unten (Angaben, Kabel, Zubehör, Stand); „Ganz öffnen“ oder Wischen nach oben zeigt die volle Stelle, Zurück oder Wischen nach unten schließt.\n- Handy: Ansichten „Aufnahme“, „Verkabelung“ und „IBN“ bestimmen, was jede Karte der Liste zeigt; in der Verkabelung steht je Kabel eine Zeile, fehlende Kabelnummern sind markiert.\n- Handy: Liste wahlweise nach Anlagenteil, Bereich, Schaltschrank oder Status gruppiert, mit Fortschrittsbalken je Gruppe.\n## 0.18.0 – 2026-12-04\n- Handy-Ansicht: Umschalter „Aufnahme | Inbetriebnahme“. Bei der Aufnahme stehen Kabel, Zubehör und alle Angaben oben, die Inbetriebnahme eingeklappt am Ende. Die Wahl bleibt gespeichert.\n- Handy: „+ Kabel“ schlägt die nächste freie Kabelnummer der Stelle vor.\n- Handy: Die Zubehör-Karte ist immer sichtbar; ohne Zubehörkatalog erklärt sie, wo man ihn anlegt.\n## 0.17.0 – 2026-12-04\n- Handy-Ansicht: Kabel bearbeiten und hinzufügen (Kabelnummer, Typ, Länge, Ziel), Zubehör mit Mengen eintragen. Hinweis „So geht der Austausch“ erklärt den Weg über einen OneDrive-Ordner.\n- Neues Aussehen: warme, ruhige Farben (Knochenweiß, im dunklen Thema warmes Anthrazit), Petrol bleibt die einzige Akzentfarbe. Einheitliche Schriftgrößen, Abstände und Ecken für PC und Handy; die Darstellung ist etwas kompakter.\n- Bessere Lesbarkeit: Nebentexte, Zähler und Statusmarken mit ausreichendem Kontrast; im dunklen Thema war am Handy „zu senden“ kaum lesbar. Eingabefelder sind für Bildschirmleser beschriftet.\n## 0.16.0 – 2026-12-03\n- Auswertungen → „Änderungen“: was sich seit heute, 7 oder 30 Tagen, einem Datum oder dem letzten Excel-Export geändert hat. Je MSR-Stelle die Felder mit Vorher und Jetzt, wer und wann, dazu neue und gelöschte Stellen, neue Anhänge und Prüfprotokolle. Filter nach Person, Ausgabe als Excel.\n- Handy-Ansicht: „Alle erledigt“ für die Inbetriebnahme-Häkchen, Schnellwahl häufiger Bemerkungen, Anlagenteile zuklappbar, Status in der Liste, große Schrift, Stand der PC-Daten im Menü.\n- Dateien für Handy und Sicherung tragen die Programmversion; beim Einspielen aus einer neueren Version erscheint ein Hinweis.\n## 0.15.0 – 2026-12-03\n- Handy-Ansicht „MSR unterwegs“ (Prototyp, zum Ausprobieren mit `?mobil` hinter der Adresse): Suche auch nach Kabelnummer und Einbauort, Filter (IBN offen, IBN fertig, ohne Foto, Mängel), Inbetriebnahme-Häkchen, Bemerkung, Status, Fotos mit der Kamera, Prüfprotokolle, alle Angaben, neue MSR-Stelle; funktioniert ohne Netz.\n- Import & Export → „Datei fürs Handy“: alle Daten, aber nur die Fotos der MSR-Stellen des Projekts, damit die Datei per Mail oder Teams passt.\n- Vom Handy zurück kommt eine Änderungsdatei, die du mit „Sicherung einspielen“ übernimmst. Haben Handy und PC dasselbe Feld geändert, zeigt eine Liste beide Werte, und du entscheidest je Feld.\n## 0.14.0 – 2026-12-03\n- Neuer Status „entfällt“ für MSR-Stellen, die dokumentiert bleiben, aber nicht beschafft werden. Sie zählen weder in der Bestellliste noch in der Kostenschätzung und erscheinen grau.\n## 0.13.7 – 2026-12-03\n- „Neu in Version“ fasst Korrekturversionen zusammen (z. B. „Version 0.13“ statt sechs Einzelversionen) und zeigt Hinweise nur für die IT nicht mehr an.\n## 0.13.6 – 2026-12-03\n- Seitenkopf: Der Titel wird nicht mehr gekürzt („Auswertung“ statt „Auswertungen“); passen Umschalter und Knöpfe nicht daneben, stehen sie in einer zweiten Zeile. Auf dem Tablet bricht auch die Leiste der Auswertungen um, statt rechts abgeschnitten zu werden.\n- Zubehör: Die Tabelle scrollt in schmalen Fenstern seitlich, statt die Eingabefelder zusammenzuquetschen.\n## 0.13.5 – 2026-12-03\n- Tablet und schmale Fenster: Unter 900 Pixel Breite klappt die Seitenleiste auf Symbole zusammen, die Detailansicht wird breiter.\n- Die Reiter der Detailansicht (Daten, Kabel, Zubehör, Bilder & Anhänge, Prüfung, Historie) brechen in eine zweite Zeile um, statt rechts abgeschnitten zu werden.\n- Hilfe: Angebote und Rechnungen stehen im Reiter „Bilder & Anhänge“.\n## 0.13.4 – 2026-12-03\n## 0.13.3 – 2026-12-03\n- E/A-Liste (Freelance): MSR-Stellen mit Platzhalter-Nummer (z. B. „XV7710-xxx“) bekommen keinen Variablenvorschlag mehr; sie zählen wie Stellen ohne Tagging. Geprüft mit sechs echten Listen; übrige Kollisionen stammen von doppelten Taggings in den Listen (eine Liste mit 17 doppelten Signalen, eine mit einer doppelten Stelle).\n## 0.13.2 – 2026-12-03\n- Gerätekatalog aus Excel-Listen: Platzhalter wie „???“ werden nicht mehr als Hersteller oder Typ vorgeschlagen, und ein Gerätetyp, der in einer Liste ohne Hersteller steht, wird mit demselben Typ mit Hersteller zusammengeführt statt doppelt angelegt. Geprüft mit sechs echten Listen.\n## 0.13.1 – 2026-12-03\n- Server: Ein Ordner darf unter „anhaenge“ nicht wie eine Datei heißen (z. B. „Foto.pdf“), und eine Datei an der Stelle eines Ordners wird sauber abgewiesen statt mit einem Serverfehler. Sicherheitsprüfung der neuen Unterordner ohne weiteren Befund.\n## 0.13.0 – 2026-12-03\n- Nach einem Update zeigt das Programm einmal „Neu in Version …“ mit allen Neuerungen seit der zuletzt benutzten Version. Jederzeit wieder unter Einstellungen → Über → „Was ist neu“.\n## 0.12.0 – 2026-12-03\n- Vorlagen bringen Zubehör mit: Im Vorlagen-Editor lässt sich je Zeile ein Zubehör-Set wählen (Spalte „Zubehör-Set“). Beim Anwenden bekommt die MSR-Stelle erst das Zubehör ihres Gerätetyps, dann die Teile des Sets.\n- Korrektur: Eine MSR-Liste wurde beim Zubehör-Einlesen als Zubehörliste erkannt (Spalte „Nr.“ galt als Artikelnummer). Jetzt nicht mehr.\n- Korrektur: Bekommt eine Stelle mit Set aus einer Vorlage erst später ihren Gerätetyp, kommt dessen Zubehör jetzt dazu.\n## 0.11.0 – 2026-12-02\n- Zubehör aus Excel einlesen (Stammdaten → Zubehör → Excel → „Aus Excel einlesen …“): erkennt Blatt und Überschriften (Bezeichnung, Artikelnummer, Hersteller, Einheit, Lieferant, Preis), Vorschau mit Haken; neue Teile werden angelegt, vorhandene nur ergänzt, nie überschrieben. „lfm“/„Meter“ wird Meterware.\n- Zubehörkatalog als Excel ausgeben (dieselben Spalten, wieder einlesbar).\n## 0.10.0 – 2026-12-02\n- Zubehör: Zubehörkatalog (Stück oder Meter, z. B. Druckluftschlauch) und Sets; Zubehörliste am Gerätetyp, die beim Zuweisen an die MSR-Stelle geht und dort anpassbar ist; „Auf alle übertragen“ für Gerätetyp und Set.\n- Auswertungen → Bestellliste: Summen je Lieferant und Artikel, Zuschlag auf Meterware je Projekt, Excel-Blatt „Bestellliste“; Zubehör-Richtpreise in der Kostenschätzung.\n- Katalog-Datei nimmt Zubehör und Sets mit; als ZIP auch die Anhänge (Datenblätter) des Zubehörs.\n- Gerätekatalog: Spalten per Klick sortierbar, wahlweise nach Geräteart gruppiert, Büroklammer zeigt vorhandene Datenblätter.\n- Anhänge (Datenblätter, Anleitungen) auch am Zubehör.\n- Bilder: an der MSR-Stelle (Reiter „Bilder & Anhänge“) und am Zubehör eine Bildergalerie; Bilder hinzufügen per Klick, Ziehen oder Strg+V, Großansicht mit Blättern. Vorschaubild in der Zubehörliste.\n- Spalte „Bilder“ in der MSR-Tabelle (Anzahl, Klick zeigt die Bilder) und Auswertungen → „Fotos“: Fotodokumentation je Anlagenteil und MSR-Stelle, Stellen ohne Bild, alle Bilder als ZIP (Ordner Anlagenteil\\Tagging).\n- Gespeicherte Benutzer: Wer sich in diesem Browser einmal angemeldet hat, steht auf der Startseite, in den Einstellungen und unten links zur Auswahl; Entfernen mit Warnung (die Historie bleibt).\n- Projektstruktur der Ablage: Fotos, Belege, Scans und P&ID eines Projekts liegen unter `anhaenge/Projekte/<Projekt>/<Anlagenteil>/<Tagging>/`, `…/Belege/Angebote|Rechnungen/`, `…/P&ID/`. Je Projekt wählbar (Einstellungen → Ablage der Anhänge): mit Anlagenteil, ohne Anlagenteil oder alles in einem Ordner; „Vorhandene Anhänge einsortieren“ kopiert bisherige Dateien in die Struktur.\n- Große Projekte: Suche, Filter und Sortieren der MSR-Tabelle deutlich schneller (bei 1500 Stellen etwa fünfmal).\n- Anhänge von Gerätetypen und Zubehör liegen im Datenordner in Unterordnern: `anhaenge/<Hersteller>/<Typ>/` bzw. `anhaenge/<Hersteller>/<Artikelnummer>/`. Ältere Anhänge bleiben, wo sie sind.\n## 0.9.0 – 2026-12-02\n- Betrieb auf dem Intranet-Server: Anmeldung über Apache und LDAP, Name aus der Windows-Anmeldung, ein gemeinsamer Datenbestand.\n- MSR-Liste mit Import und Abgleich der Excel-Listen, Gerätekatalog, Kabel, Belege, E/A-Liste, Prüfprotokolle mit mitgelieferten Word-Vorlagen, Inbetriebnahme.\n- Feste Felder Messbereich min, max und Einheit; der Import zerlegt Angaben wie „0 … 16 bar“.\n- Prüfpunkte eines Prüfprotokolls optional im Programm abhaken (OK, nOK, NA); nOK-Punkte stehen in der Mängelliste, abgehakte Punkte erscheinen als Kreuz in der Word-Datei.\n- Fehlerbehebungen aus dem Review von Gerätekatalog und E/A-Liste, darunter: Anhänge aus fremden Katalog-Dateien werden nur als PDF, Bild, Text oder Office-Datei geöffnet, alles andere nur heruntergeladen.\n- Versionsnummer im Programm (Einstellungen → Über), in der Startmeldung des Servers und in `/api/info`.\n";
+(globalThis.MSR = globalThis.MSR || {}).versionenText = "# Versionen\n- **Hauptnummer** (z. B. 1.0.0 → 2.0.0): Die IT muss mehr tun als Dateien tauschen, etwa eine Einstellung in Apache oder systemd ändern. Die Schritte stehen unten bei der Version.\n- **Nebennummer** (z. B. 0.9.0 → 0.10.0): neue Funktionen. Dateien tauschen genügt.\n- **Korrekturnummer** (z. B. 0.9.0 → 0.9.1): nur Fehlerbehebungen. Dateien tauschen genügt.\n- Im Programm: Einstellungen → Über. Dort stehen die Version der Programmdatei und die des Servers.\n- Auf dem Server: Beim Start schreibt der Dienst „MSR-Verwaltung 0.9.0 lauscht auf …“ ins Protokoll (`journalctl -u msr-verwaltung`). Passt die Programmdatei nicht dazu, folgt eine Zeile „Achtung: …“.\n- Per Abfrage: `curl -s -H 'X-MSR-Anfrage: 1' -H 'X-MSR-Benutzer: test' http://127.0.0.1:3000/api/info` liefert `\"programmversion\":\"0.9.0\"`.\n## 0.21.0 – 2026-12-07\n- Vorlagen: In der Spalte „Zubehör“ wählst du je Zeile ein Zubehör-Set und einzelne Teile mit Menge; „Als Vorlage“ übernimmt Zubehör, das eine Stelle über ihren Gerätetyp hinaus hat.\n- Benutzer: Die Namen stehen allen im Datenordner zur Auswahl; Entfernen gilt für alle.\n- Bilder: HEIC-Fotos vom iPhone werden am PC beim Anhängen automatisch in JPG umgewandelt.\n- Aufräumen (Import & Export → „Aufräumen …“): fasst alte Änderungsdateien zusammen und verschiebt nicht mehr gebrauchte Anhänge in den Ordner „archiv“. Vorher zeigt eine Vorschau, was passiert; gelöscht wird nichts. In der Historie holt „Ältere Historie laden“ die Zwischenstände aus dem Archiv, die Sicherung nimmt das Archiv auf Wunsch mit.\n- Handy: Die Gruppenwahl ist ein Knopf rechts neben Aufnahme/Verkabelung/IBN; die Liste hat eine Zeile mehr Platz.\n- Handy: Im Detail-Blatt „Foto“ neben „Ganz öffnen“ und unter „Stand“, was bei der Aufnahme noch offen ist: Stelle für Stelle fotografieren und weiterblättern.\n## 0.20.0 – 2026-12-04\n- Handy, Aufnahme: „Noch offen“ zeigt je Stelle, was fehlt (Gerätetyp, Einbauort, Schaltschrank, Kabel, Kabelnummer, Foto); antippen führt direkt zur Eingabe. Filter „Aufnahme offen“, in der Listenansicht „Aufnahme“ eine Marke „n offen“ je Stelle und der Aufnahme-Fortschritt je Gruppe.\n- Handy: Gerätetyp aus dem Katalog wählen; leere Felder, Kabel und Zubehör kommen wie am PC vom Gerätetyp.\n- Handy: „Nummern vergeben“ in der Kabel-Karte nummeriert die Kabel der Stelle ohne Nummer (Tagging + W + laufende Nummer).\n- Handy: „Gruppe bearbeiten“ ändert alle Felder einer Gruppe in einem Formular; im Detail-Blatt zur vorigen und nächsten Stelle blättern.\n- PC: Im Menü „Spalten“ fertige Ansichten „Aufnahme“, „Verkabelung“ und „Inbetriebnahme“; eigene Spaltenauswahlen lassen sich speichern und löschen.\n- Bessere Lesbarkeit der Nebentexte in Suchlisten.\n## 0.19.0 – 2026-12-04\n- Handy: Antippen einer Stelle in der Liste öffnet ein Detail-Blatt von unten (Angaben, Kabel, Zubehör, Stand); „Ganz öffnen“ oder Wischen nach oben zeigt die volle Stelle, Zurück oder Wischen nach unten schließt.\n- Handy: Ansichten „Aufnahme“, „Verkabelung“ und „IBN“ bestimmen, was jede Karte der Liste zeigt; in der Verkabelung steht je Kabel eine Zeile, fehlende Kabelnummern sind markiert.\n- Handy: Liste wahlweise nach Anlagenteil, Bereich, Schaltschrank oder Status gruppiert, mit Fortschrittsbalken je Gruppe.\n## 0.18.0 – 2026-12-04\n- Handy-Ansicht: Umschalter „Aufnahme | Inbetriebnahme“. Bei der Aufnahme stehen Kabel, Zubehör und alle Angaben oben, die Inbetriebnahme eingeklappt am Ende. Die Wahl bleibt gespeichert.\n- Handy: „+ Kabel“ schlägt die nächste freie Kabelnummer der Stelle vor.\n- Handy: Die Zubehör-Karte ist immer sichtbar; ohne Zubehörkatalog erklärt sie, wo man ihn anlegt.\n## 0.17.0 – 2026-12-04\n- Handy-Ansicht: Kabel bearbeiten und hinzufügen (Kabelnummer, Typ, Länge, Ziel), Zubehör mit Mengen eintragen. Hinweis „So geht der Austausch“ erklärt den Weg über einen OneDrive-Ordner.\n- Neues Aussehen: warme, ruhige Farben (Knochenweiß, im dunklen Thema warmes Anthrazit), Petrol bleibt die einzige Akzentfarbe. Einheitliche Schriftgrößen, Abstände und Ecken für PC und Handy; die Darstellung ist etwas kompakter.\n- Bessere Lesbarkeit: Nebentexte, Zähler und Statusmarken mit ausreichendem Kontrast; im dunklen Thema war am Handy „zu senden“ kaum lesbar. Eingabefelder sind für Bildschirmleser beschriftet.\n## 0.16.0 – 2026-12-03\n- Auswertungen → „Änderungen“: was sich seit heute, 7 oder 30 Tagen, einem Datum oder dem letzten Excel-Export geändert hat. Je MSR-Stelle die Felder mit Vorher und Jetzt, wer und wann, dazu neue und gelöschte Stellen, neue Anhänge und Prüfprotokolle. Filter nach Person, Ausgabe als Excel.\n- Handy-Ansicht: „Alle erledigt“ für die Inbetriebnahme-Häkchen, Schnellwahl häufiger Bemerkungen, Anlagenteile zuklappbar, Status in der Liste, große Schrift, Stand der PC-Daten im Menü.\n- Dateien für Handy und Sicherung tragen die Programmversion; beim Einspielen aus einer neueren Version erscheint ein Hinweis.\n## 0.15.0 – 2026-12-03\n- Handy-Ansicht „MSR unterwegs“ (Prototyp, zum Ausprobieren mit `?mobil` hinter der Adresse): Suche auch nach Kabelnummer und Einbauort, Filter (IBN offen, IBN fertig, ohne Foto, Mängel), Inbetriebnahme-Häkchen, Bemerkung, Status, Fotos mit der Kamera, Prüfprotokolle, alle Angaben, neue MSR-Stelle; funktioniert ohne Netz.\n- Import & Export → „Datei fürs Handy“: alle Daten, aber nur die Fotos der MSR-Stellen des Projekts, damit die Datei per Mail oder Teams passt.\n- Vom Handy zurück kommt eine Änderungsdatei, die du mit „Sicherung einspielen“ übernimmst. Haben Handy und PC dasselbe Feld geändert, zeigt eine Liste beide Werte, und du entscheidest je Feld.\n## 0.14.0 – 2026-12-03\n- Neuer Status „entfällt“ für MSR-Stellen, die dokumentiert bleiben, aber nicht beschafft werden. Sie zählen weder in der Bestellliste noch in der Kostenschätzung und erscheinen grau.\n## 0.13.7 – 2026-12-03\n- „Neu in Version“ fasst Korrekturversionen zusammen (z. B. „Version 0.13“ statt sechs Einzelversionen) und zeigt Hinweise nur für die IT nicht mehr an.\n## 0.13.6 – 2026-12-03\n- Seitenkopf: Der Titel wird nicht mehr gekürzt („Auswertung“ statt „Auswertungen“); passen Umschalter und Knöpfe nicht daneben, stehen sie in einer zweiten Zeile. Auf dem Tablet bricht auch die Leiste der Auswertungen um, statt rechts abgeschnitten zu werden.\n- Zubehör: Die Tabelle scrollt in schmalen Fenstern seitlich, statt die Eingabefelder zusammenzuquetschen.\n## 0.13.5 – 2026-12-03\n- Tablet und schmale Fenster: Unter 900 Pixel Breite klappt die Seitenleiste auf Symbole zusammen, die Detailansicht wird breiter.\n- Die Reiter der Detailansicht (Daten, Kabel, Zubehör, Bilder & Anhänge, Prüfung, Historie) brechen in eine zweite Zeile um, statt rechts abgeschnitten zu werden.\n- Hilfe: Angebote und Rechnungen stehen im Reiter „Bilder & Anhänge“.\n## 0.13.4 – 2026-12-03\n## 0.13.3 – 2026-12-03\n- E/A-Liste (Freelance): MSR-Stellen mit Platzhalter-Nummer (z. B. „XV7710-xxx“) bekommen keinen Variablenvorschlag mehr; sie zählen wie Stellen ohne Tagging. Geprüft mit sechs echten Listen; übrige Kollisionen stammen von doppelten Taggings in den Listen (eine Liste mit 17 doppelten Signalen, eine mit einer doppelten Stelle).\n## 0.13.2 – 2026-12-03\n- Gerätekatalog aus Excel-Listen: Platzhalter wie „???“ werden nicht mehr als Hersteller oder Typ vorgeschlagen, und ein Gerätetyp, der in einer Liste ohne Hersteller steht, wird mit demselben Typ mit Hersteller zusammengeführt statt doppelt angelegt. Geprüft mit sechs echten Listen.\n## 0.13.1 – 2026-12-03\n- Server: Ein Ordner darf unter „anhaenge“ nicht wie eine Datei heißen (z. B. „Foto.pdf“), und eine Datei an der Stelle eines Ordners wird sauber abgewiesen statt mit einem Serverfehler. Sicherheitsprüfung der neuen Unterordner ohne weiteren Befund.\n## 0.13.0 – 2026-12-03\n- Nach einem Update zeigt das Programm einmal „Neu in Version …“ mit allen Neuerungen seit der zuletzt benutzten Version. Jederzeit wieder unter Einstellungen → Über → „Was ist neu“.\n## 0.12.0 – 2026-12-03\n- Vorlagen bringen Zubehör mit: Im Vorlagen-Editor lässt sich je Zeile ein Zubehör-Set wählen (Spalte „Zubehör-Set“). Beim Anwenden bekommt die MSR-Stelle erst das Zubehör ihres Gerätetyps, dann die Teile des Sets.\n- Korrektur: Eine MSR-Liste wurde beim Zubehör-Einlesen als Zubehörliste erkannt (Spalte „Nr.“ galt als Artikelnummer). Jetzt nicht mehr.\n- Korrektur: Bekommt eine Stelle mit Set aus einer Vorlage erst später ihren Gerätetyp, kommt dessen Zubehör jetzt dazu.\n## 0.11.0 – 2026-12-02\n- Zubehör aus Excel einlesen (Stammdaten → Zubehör → Excel → „Aus Excel einlesen …“): erkennt Blatt und Überschriften (Bezeichnung, Artikelnummer, Hersteller, Einheit, Lieferant, Preis), Vorschau mit Haken; neue Teile werden angelegt, vorhandene nur ergänzt, nie überschrieben. „lfm“/„Meter“ wird Meterware.\n- Zubehörkatalog als Excel ausgeben (dieselben Spalten, wieder einlesbar).\n## 0.10.0 – 2026-12-02\n- Zubehör: Zubehörkatalog (Stück oder Meter, z. B. Druckluftschlauch) und Sets; Zubehörliste am Gerätetyp, die beim Zuweisen an die MSR-Stelle geht und dort anpassbar ist; „Auf alle übertragen“ für Gerätetyp und Set.\n- Auswertungen → Bestellliste: Summen je Lieferant und Artikel, Zuschlag auf Meterware je Projekt, Excel-Blatt „Bestellliste“; Zubehör-Richtpreise in der Kostenschätzung.\n- Katalog-Datei nimmt Zubehör und Sets mit; als ZIP auch die Anhänge (Datenblätter) des Zubehörs.\n- Gerätekatalog: Spalten per Klick sortierbar, wahlweise nach Geräteart gruppiert, Büroklammer zeigt vorhandene Datenblätter.\n- Anhänge (Datenblätter, Anleitungen) auch am Zubehör.\n- Bilder: an der MSR-Stelle (Reiter „Bilder & Anhänge“) und am Zubehör eine Bildergalerie; Bilder hinzufügen per Klick, Ziehen oder Strg+V, Großansicht mit Blättern. Vorschaubild in der Zubehörliste.\n- Spalte „Bilder“ in der MSR-Tabelle (Anzahl, Klick zeigt die Bilder) und Auswertungen → „Fotos“: Fotodokumentation je Anlagenteil und MSR-Stelle, Stellen ohne Bild, alle Bilder als ZIP (Ordner Anlagenteil\\Tagging).\n- Gespeicherte Benutzer: Wer sich in diesem Browser einmal angemeldet hat, steht auf der Startseite, in den Einstellungen und unten links zur Auswahl; Entfernen mit Warnung (die Historie bleibt).\n- Projektstruktur der Ablage: Fotos, Belege, Scans und P&ID eines Projekts liegen unter `anhaenge/Projekte/<Projekt>/<Anlagenteil>/<Tagging>/`, `…/Belege/Angebote|Rechnungen/`, `…/P&ID/`. Je Projekt wählbar (Einstellungen → Ablage der Anhänge): mit Anlagenteil, ohne Anlagenteil oder alles in einem Ordner; „Vorhandene Anhänge einsortieren“ kopiert bisherige Dateien in die Struktur.\n- Große Projekte: Suche, Filter und Sortieren der MSR-Tabelle deutlich schneller (bei 1500 Stellen etwa fünfmal).\n- Anhänge von Gerätetypen und Zubehör liegen im Datenordner in Unterordnern: `anhaenge/<Hersteller>/<Typ>/` bzw. `anhaenge/<Hersteller>/<Artikelnummer>/`. Ältere Anhänge bleiben, wo sie sind.\n## 0.9.0 – 2026-12-02\n- Betrieb auf dem Intranet-Server: Anmeldung über Apache und LDAP, Name aus der Windows-Anmeldung, ein gemeinsamer Datenbestand.\n- MSR-Liste mit Import und Abgleich der Excel-Listen, Gerätekatalog, Kabel, Belege, E/A-Liste, Prüfprotokolle mit mitgelieferten Word-Vorlagen, Inbetriebnahme.\n- Feste Felder Messbereich min, max und Einheit; der Import zerlegt Angaben wie „0 … 16 bar“.\n- Prüfpunkte eines Prüfprotokolls optional im Programm abhaken (OK, nOK, NA); nOK-Punkte stehen in der Mängelliste, abgehakte Punkte erscheinen als Kreuz in der Word-Datei.\n- Fehlerbehebungen aus dem Review von Gerätekatalog und E/A-Liste, darunter: Anhänge aus fremden Katalog-Dateien werden nur als PDF, Bild, Text oder Office-Datei geöffnet, alles andere nur heruntergeladen.\n- Versionsnummer im Programm (Einstellungen → Über), in der Startmeldung des Servers und in `/api/info`.\n";
 // ---- Handy-Fassung
 (globalThis.MSR = globalThis.MSR || {}).mobil = true;
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -1391,7 +1395,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const anzahl = standard ? Math.max(1, Math.min(MEHRFACH_MAX, wunsch || standard)) : 1;
       for (let n = 1; n <= anzahl; n++) {
         const f = {};
-        for (const k in teil) if (k !== 'haupt' && k !== 'geraetetypId' && k !== 'zubehoerSetId' && k !== 'mehrfach' && k !== 'mehrfachTitel') f[k] = teil[k];
+        for (const k in teil) if (k !== 'haupt' && k !== 'geraetetypId' && k !== 'zubehoerSetId' && k !== 'zubehoer' && k !== 'mehrfach' && k !== 'mehrfachTitel') f[k] = teil[k];
         f.bereich = glatt(z.bereich) || teil.bereich || '';
         if (kuerzel && teil.kuerzel === erstes) f.kuerzel = kuerzel;
         if (standard) {
@@ -1508,7 +1512,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         felder.push({ feld, alt: alt === undefined ? null : alt, neu });
         stand[feld] = neu;
       }
-      if (felder.length) liste.push({ t: op.t, u: op.u || '', felder });
+      if (felder.length || op === v[0]) liste.push({ t: op.t, u: op.u || '', felder });
     }
     return liste;
   };
@@ -1521,6 +1525,64 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   };
 
   MSR.Bestand = Bestand;
+})(globalThis.MSR = globalThis.MSR || {});
+
+// ---- kern/verdichten.js
+(function (/** @type {any} */ MSR) {
+  'use strict';
+
+
+  const gueltig = op => op && typeof op.t === 'string' && op.a && op.i && op.f && typeof op.f === 'object';
+
+  function verdichte(ops) {
+    const saetze = new Map();   // "Art/Kennung" -> Map(Stempel -> Änderung)
+    for (const op of ops) {
+      if (!gueltig(op)) continue;
+      const key = op.a + '/' + op.i;
+      let s = saetze.get(key);
+      if (!s) { s = new Map(); saetze.set(key, s); }
+      const da = s.get(op.t);
+      if (!da) s.set(op.t, { t: op.t, u: op.u || '', a: op.a, i: op.i, f: Object.assign({}, op.f) });
+      else for (const k in op.f) if (!(k in da.f)) da.f[k] = op.f[k];
+    }
+    const aus = [];
+    for (const s of saetze.values()) {
+      const liste = Array.from(s.values()).sort((x, y) => (x.t < y.t ? -1 : x.t > y.t ? 1 : 0));
+      const sieger = new Map();   // Feld -> Änderung
+      for (const op of liste) for (const k in op.f) sieger.set(k, op);   // aufsteigend: die späteste gewinnt
+      const felder = new Map();   // Stempel -> gewinnende Felder
+      for (const [k, op] of sieger) {
+        let f = felder.get(op.t);
+        if (!f) { f = {}; felder.set(op.t, f); }
+        f[k] = op.f[k];
+      }
+      for (const op of liste) {
+        const f = felder.get(op.t);
+        if (f || op === liste[0] || op === liste[liste.length - 1]) aus.push({ t: op.t, u: op.u, a: op.a, i: op.i, f: f || {} });
+      }
+    }
+    return aus.sort((x, y) => (x.t < y.t ? -1 : x.t > y.t ? 1 : 0));
+  }
+
+  function abdruck(ops) {
+    const b = new MSR.Bestand();
+    b.anwenden(ops, 'pruefung');
+    const teile = [];
+    for (const [art, karte] of Array.from(b.arten).sort((x, y) => (x[0] < y[0] ? -1 : 1))) {
+      for (const [id, s] of Array.from(karte).sort((x, y) => (x[0] < y[0] ? -1 : 1))) {
+        const felder = Object.keys(s.w).sort().map(k => [k, s.w[k], s.s[k]]);
+        teile.push(JSON.stringify([art, id, s.angelegt, s.geaendert, s.von, felder]));
+      }
+    }
+    return teile.join('\n');
+  }
+
+  function gleichwertig(ops, stand, rest) {
+    const r = rest || [];
+    return abdruck(ops.concat(r)) === abdruck(stand.concat(r));
+  }
+
+  MSR.verdichten = { verdichte, abdruck, gleichwertig };
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/ausgang.js
@@ -1851,6 +1913,9 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     for (const [name] of namen) bytes += this.groessen.get(name) || 0;
     this.kennzahlen.dateien = namen.length;
     this.kennzahlen.bytes = bytes;
+    let bis = null;
+    for (const [name] of namen) { const m = name.startsWith('stand-') ? monatVon(name) : null; if (m !== null && (bis === null || m > bis)) bis = m; }
+    this.verdichtetBis = bis === null ? null : Math.floor(bis / 12) + '-' + String((bis % 12) + 1).padStart(2, '0');
     this.kennzahlen.takt = { ms: this.messuhr() - start, geprueft, uebersprungen: namen.length - geprueft, voll };
     this._setzeLesefehler(fehler);
     return neu;
@@ -2020,9 +2085,19 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   };
 
   Ablage.prototype.anhangHolen = async function (dateiname) {
-    const o = await this._anhangOrt(dateiname, false);
-    const h = await o.dir.getFileHandle(o.name);
-    return h.getFile();
+    try {
+      const o = await this._anhangOrt(dateiname, false);
+      const h = await o.dir.getFileHandle(o.name);
+      return await h.getFile();
+    } catch (e) {
+      if (!e || e.name !== 'NotFoundError') throw e;
+      try {
+        let dir = await (await this.ordner.getDirectoryHandle('archiv')).getDirectoryHandle(DIR_ANHAENGE);
+        const teile = String(dateiname).split('/');
+        for (const t of teile.slice(0, -1)) dir = await dir.getDirectoryHandle(t);
+        return await (await dir.getFileHandle(teile[teile.length - 1])).getFile();
+      } catch { throw e; }
+    }
   };
 
   Ablage.prototype.anhangVorhanden = async function (dateiname) {
@@ -2146,6 +2221,288 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   };
 
   MSR.Ablage = Ablage;
+})(globalThis.MSR = globalThis.MSR || {});
+
+// ---- kern/aufraeumen.js
+(function (/** @type {any} */ MSR) {
+  'use strict';
+
+
+  const Ablage = MSR.Ablage;
+  const DIR_ARCHIV = 'archiv';
+  const DIR_AENDERUNGEN = 'aenderungen';
+
+  const monatText = m => Math.floor(m / 12) + '-' + String((m % 12) + 1).padStart(2, '0');
+
+  function grenzeVon(jetztMs, namen) {
+    const d = new Date(jetztMs);
+    let neuester = -Infinity;
+    for (const n of namen) { const m = Ablage.monatVon(n); if (m !== null && m > neuester) neuester = m; }
+    return Math.min(d.getFullYear() * 12 + d.getMonth(), neuester) - 3;
+  }
+
+  function zeilen(bytes) {
+    if (!bytes.length) return { ops: [], unlesbar: 0 };
+    if (bytes[bytes.length - 1] !== 10) return null;
+    const ops = [];
+    let unlesbar = 0;
+    for (const z of new TextDecoder().decode(bytes).split('\n')) {
+      if (!z.trim()) continue;
+      try { ops.push(JSON.parse(z)); } catch { unlesbar++; }
+    }
+    return { ops, unlesbar };
+  }
+
+  async function existiert(dir, name) {
+    try { await dir.getFileHandle(name); return true; }
+    catch (e) { if (e && e.name === 'NotFoundError') return false; throw e; }
+  }
+
+  Ablage.prototype.aufraeumen = function (opt) {
+    const arbeit = () => this._aufraeumen(opt || {});
+    if (!this.sperren || (opt && opt.probe)) return arbeit();
+    return this.sperren.request('msr-aufraeumen-' + this.geraet, { ifAvailable: true }, lock => {
+      if (!lock) throw new Error('In einem anderen Fenster läuft das Aufräumen schon.');
+      return arbeit();
+    });
+  };
+
+  async function pruefeServer(dir) {
+    if (typeof dir.kannArchivieren === 'function' && !(await dir.kannArchivieren())) {
+      throw new Error('Der Server kann noch nicht aufräumen. Bitte die IT, die Server-Datei aus Version 0.21.0 oder neuer einzuspielen.');
+    }
+  }
+
+  Ablage.prototype._aufraeumen = async function (o) {
+    const nach = async (schritt, datei) => { if (o.nach) await o.nach(schritt, datei); };
+    const dir = this.dirAenderungen;
+    await pruefeServer(dir);
+    const alle = [];
+    for await (const [name, handle] of dir.entries()) if (handle.kind === 'file' && name.endsWith('.jsonl')) alle.push([name, handle]);
+    alle.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    const grenze = grenzeVon(this.jetzt(), alle.map(x => x[0]));
+    const bericht = { grenze: monatText(grenze), dateien: 0, zeilenVorher: 0, zeilenNachher: 0, bytesVorher: 0, bytesNachher: 0, unlesbar: 0, stand: null, archiviert: 0, uebersprungen: [], nichts: false };
+    const kandidaten = alle.filter(([n]) => { const m = Ablage.monatVon(n); return m !== null && m <= grenze; });
+
+    const gelesen = [];
+    for (const [name, handle] of kandidaten) {
+      try {
+        const f = await handle.getFile();
+        const z = zeilen(new Uint8Array(await f.arrayBuffer()));
+        if (!z) { bericht.uebersprungen.push({ datei: name, grund: 'wird gerade geschrieben' }); continue; }
+        gelesen.push({ name, handle, groesse: f.size, geaendert: f.lastModified, ops: z.ops });
+        bericht.unlesbar += z.unlesbar;
+      } catch (e) {
+        bericht.uebersprungen.push({ datei: name, grund: 'nicht lesbar: ' + (e && e.message || e) });
+      }
+    }
+    if (gelesen.length < 2) { bericht.nichts = true; return bericht; }
+    await nach('gelesen');
+
+    const ops = [];
+    for (const g of gelesen) for (const op of g.ops) ops.push(op);
+    const stand = MSR.verdichten.verdichte(ops);
+    const abdruck = MSR.verdichten.abdruck(ops);
+    if (MSR.verdichten.abdruck(stand) !== abdruck) throw new Error('Der verdichtete Stand weicht ab; es wurde nichts geändert.');
+    const text = stand.map(x => JSON.stringify(x)).join('\n') + '\n';
+    Object.assign(bericht, {
+      dateien: gelesen.length, zeilenVorher: ops.length, zeilenNachher: stand.length,
+      bytesVorher: gelesen.reduce((s, g) => s + g.groesse, 0), bytesNachher: new TextEncoder().encode(text).length
+    });
+    if (o.probe) return bericht;
+
+    const basis = 'stand-' + this.geraet + '-' + monatText(grenze);
+    const namen = new Set(alle.map(x => x[0]));
+    let n = 1;
+    while (namen.has(Ablage.teilName(basis, n)) || await existiert(dir, Ablage.teilName(basis, n))) n++;
+    const standName = Ablage.teilName(basis, n);
+    const h = await dir.getFileHandle(standName, { create: true });
+    const w = await h.createWritable();
+    await w.write(text);
+    await w.close();
+    await nach('geschrieben', standName);
+    const zurueck = await (await dir.getFileHandle(standName)).getFile();
+    const z2 = zeilen(new Uint8Array(await zurueck.arrayBuffer()));
+    if (!z2 || z2.unlesbar || MSR.verdichten.abdruck(z2.ops) !== abdruck) {
+      throw new Error('Die geschriebene Stand-Datei ' + standName + ' stimmt nicht; die alten Dateien bleiben liegen.');
+    }
+    this.gelesen.set(standName, zurueck.size);
+    this.groessen.set(standName, zurueck.size);
+    bericht.stand = standName;
+    await nach('geprueft', standName);
+
+    this._archiv = null;
+    for (const g of gelesen) {
+      try {
+        await this._insArchiv(g, nach);
+        bericht.archiviert++;
+        this.gelesen.delete(g.name); this.groessen.delete(g.name);
+        this._aktiv.delete(g.name); this._fehlerhaft.delete(g.name);
+      } catch (e) {
+        bericht.uebersprungen.push({ datei: g.name, grund: (e && e.message) || String(e) });
+      }
+      await nach('archiviert', g.name);
+    }
+    return bericht;
+  };
+
+  Ablage.prototype._insArchiv = async function (g, nach) {
+    const dir = this.dirAenderungen;
+    if (typeof dir.archiviere === 'function') { await dir.archiviere(g.name, g.groesse); return; }
+    const unveraendert = async () => {
+      const f = await g.handle.getFile();
+      if (f.size !== g.groesse || f.lastModified !== g.geaendert) throw new Error('hat sich seit dem Lesen verändert');
+      return f;
+    };
+    const f = await unveraendert();
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    const archiv = await (await this.ordner.getDirectoryHandle(DIR_ARCHIV, { create: true })).getDirectoryHandle(DIR_AENDERUNGEN, { create: true });
+    let ziel = g.name;
+    for (let n = 2; await existiert(archiv, ziel); n++) ziel = g.name.replace(/\.jsonl$/, '.' + n + '.jsonl');
+    const w = await (await archiv.getFileHandle(ziel, { create: true })).createWritable();
+    await w.write(bytes);
+    await w.close();
+    const kopie = await (await archiv.getFileHandle(ziel)).getFile();
+    if (kopie.size !== bytes.length) throw new Error('Kopie im Archiv unvollständig (' + ziel + ')');
+    await nach('kopiert', g.name);
+    await unveraendert();
+    await dir.removeEntry(g.name);
+  };
+
+  Ablage.prototype.archivLesen = async function () {
+    if (this._archiv) return this._archiv;
+    const index = new Map();
+    let fehler = 0, dateien = 0;
+    let dir = null;
+    try { dir = await (await this.ordner.getDirectoryHandle(DIR_ARCHIV)).getDirectoryHandle(DIR_AENDERUNGEN); }
+    catch { /* kein Archiv */ }
+    if (dir) {
+      for await (const [name, handle] of dir.entries()) {
+        if (handle.kind !== 'file' || !name.endsWith('.jsonl')) continue;
+        try {
+          const z = zeilen(new Uint8Array(await (await handle.getFile()).arrayBuffer())) || { ops: [], unlesbar: 1 };
+          fehler += z.unlesbar;
+          dateien++;
+          for (const op of z.ops) {
+            if (!op || typeof op.t !== 'string' || !op.a || !op.i || !op.f) continue;
+            const k = op.a + '/' + op.i;
+            let l = index.get(k);
+            if (!l) { l = []; index.set(k, l); }
+            l.push(op);
+          }
+        } catch { fehler++; }
+      }
+    }
+    this._archiv = { index, dateien, fehler };
+    return this._archiv;
+  };
+
+
+  const TAG = 24 * 3600 * 1000;
+  const FRIST_GELOESCHT = 30 * TAG;   // eine offene Sitzung an einem anderen PC könnte das Löschen noch zurücknehmen
+  const FRIST_OHNE_SATZ = 7 * TAG;    // ein PC mit hängendem Laufwerk kann seinen Eintrag noch nachreichen
+
+  async function* dateienMitOrdner(dir, vor) {
+    for await (const [name, handle] of dir.entries()) {
+      if (name.startsWith('.') || /\.crswap$/i.test(name)) continue;
+      const pfad = (vor ? vor + '/' : '') + name;
+      if (handle.kind === 'directory') yield* dateienMitOrdner(handle, pfad);
+      else if (handle.kind === 'file') yield { pfad, name, handle, dir };
+    }
+  }
+
+  function anhangPruefen(verweise, pfad, geaendertMs, jetzt) {
+    const v = verweise.get(pfad);
+    if (v && v.lebend) return { grund: 'in Gebrauch' };
+    if (v) {
+      if (v.papierkorb) return { grund: 'MSR-Stelle im Papierkorb' };
+      if (jetzt - v.geloeschtMs < FRIST_GELOESCHT) return { grund: 'vor weniger als 30 Tagen gelöscht' };
+      return { ins: true, grund: 'gelöscht' };
+    }
+    if (jetzt - geaendertMs < FRIST_OHNE_SATZ) return { grund: 'ohne Eintrag, jünger als 7 Tage' };
+    return { ins: true, grund: 'ohne Eintrag' };
+  }
+
+  function verweiseVon(bestand) {
+    const karte = new Map();   // Pfad -> { lebend, geloeschtMs, papierkorb }
+    for (const [art, saetze] of bestand.arten) {
+      for (const s of saetze.values()) {
+        const p = s.w.datei;
+        if (typeof p !== 'string' || !p) continue;
+        let v = karte.get(p);
+        if (!v) { v = { lebend: false, geloeschtMs: 0, papierkorb: false }; karte.set(p, v); }
+        if (!s.w.geloescht) { v.lebend = true; continue; }
+        const zeit = MSR.Uhr.zeit(s.s.geloescht || s.geaendert) || 0;
+        if (zeit > v.geloeschtMs) v.geloeschtMs = zeit;
+        if (art === 'anhang' && s.w.ziel === 'msr') {
+          const m = bestand.satz('msr', s.w.zielId);
+          if (m && m.w.geloescht) v.papierkorb = true;
+        }
+      }
+    }
+    return karte;
+  }
+
+  Ablage.prototype.anhaengeAufraeumen = async function (opt) {
+    const o = opt || {};
+    const nach = async (schritt, datei) => { if (o.nach) await o.nach(schritt, datei); };
+    await pruefeServer(this.dirAnhaenge);
+    const verweise = verweiseVon(this.bestand);
+    const jetzt = this.jetzt();
+    const bericht = { kandidaten: [], archiviert: 0, bytes: 0, uebersprungen: [] };
+    const liste = [];
+    for await (const d of dateienMitOrdner(this.dirAnhaenge)) {
+      const v = verweise.get(d.pfad);
+      if (v && v.lebend) continue;   // in Gebrauch: die Datei gar nicht erst anfassen
+      try {
+        const f = typeof d.handle.kopf === 'function' ? await d.handle.kopf() : await d.handle.getFile();
+        const r = anhangPruefen(verweise, d.pfad, f.lastModified || 0, jetzt);
+        if (!r.ins) continue;
+        liste.push(Object.assign(d, { groesse: f.size, geaendert: f.lastModified }));
+        bericht.kandidaten.push({ pfad: d.pfad, grund: r.grund, groesse: f.size });
+        bericht.bytes += f.size;
+      } catch (e) {
+        bericht.uebersprungen.push({ datei: d.pfad, grund: 'nicht lesbar: ' + (e && e.message || e) });
+      }
+    }
+    if (o.probe) return bericht;
+    for (const d of liste) {
+      try {
+        if (typeof d.dir.archiviere === 'function') await d.dir.archiviere(d.name, d.groesse);
+        else await this._anhangInsArchiv(d, nach);
+        bericht.archiviert++;
+      } catch (e) {
+        bericht.uebersprungen.push({ datei: d.pfad, grund: (e && e.message) || String(e) });
+      }
+      await nach('archiviert', d.pfad);
+    }
+    return bericht;
+  };
+
+  Ablage.prototype._anhangInsArchiv = async function (d, nach) {
+    const unveraendert = async () => {
+      const f = await d.handle.getFile();
+      if (f.size !== d.groesse || f.lastModified !== d.geaendert) throw new Error('hat sich seit dem Prüfen verändert');
+      return f;
+    };
+    const f = await unveraendert();
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    let ziel = await (await this.ordner.getDirectoryHandle(DIR_ARCHIV, { create: true })).getDirectoryHandle('anhaenge', { create: true });
+    for (const t of d.pfad.split('/').slice(0, -1)) ziel = await ziel.getDirectoryHandle(t, { create: true });
+    let name = d.name;
+    for (let n = 2; await existiert(ziel, name); n++) name = /\.[^.]+$/.test(d.name) ? d.name.replace(/(\.[^.]+)$/, '.' + n + '$1') : d.name + '.' + n;
+    const w = await (await ziel.getFileHandle(name, { create: true })).createWritable();
+    await w.write(bytes);
+    await w.close();
+    const kopie = await (await ziel.getFileHandle(name)).getFile();
+    if (kopie.size !== bytes.length) throw new Error('Kopie im Archiv unvollständig (' + name + ')');
+    await nach('kopiert', d.pfad);
+    await unveraendert();
+    await d.dir.removeEntry(d.name);
+  };
+
+  Ablage.anhangPruefen = anhangPruefen;
+  Ablage.aufraeumenGrenze = grenzeVon;
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- kern/idb-ordner.js
@@ -2459,6 +2816,11 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       return this._m;
     }
 
+    async kopf() {
+      const m = await this._meta();
+      return { size: m.groesse || 0, lastModified: Math.round(m.geaendert || 0) };
+    }
+
     async getFile() {
       const m = await this._meta();
       if (/\.jsonl$/.test(this.name)) return aenderungsDatei(this._v, this._p, this.name, m);
@@ -2544,6 +2906,22 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     }
 
     async removeEntry(name) { throw fehler('NotAllowedError', 'Auf dem Server wird nichts gelöscht: ' + name); }
+
+    async kannArchivieren() {
+      if (this._v.archiv === undefined) {
+        try { const i = await this._v.json('GET', 'info'); this._v.archiv = Number(i && i.version) >= 2; }
+        catch { return false; }
+      }
+      return this._v.archiv;
+    }
+
+    async archiviere(name, groesse) {
+      pruefeName(name);
+      const p = verbinde(this._p, name);
+      const r = await this._v.json('POST', 'archivieren', { pfad: p, groesse });
+      this._v.inhalt.delete(p);
+      return r.ziel;
+    }
 
     async *entries() {
       const liste = await this._v.json('GET', 'liste', { pfad: this._p });
@@ -2655,6 +3033,14 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         }
       }
     }
+    return ergebnis;
+  };
+
+  Daten.prototype.ohneRueckgaengig = function (fn) {
+    if (this._tiefe > 0) return fn();
+    const vorher = this.zurueck[this.zurueck.length - 1];
+    const ergebnis = this.aktion('', fn, 'wiederholt');
+    if (this.zurueck.length && this.zurueck[this.zurueck.length - 1] !== vorher) this.zurueck.pop();
     return ergebnis;
   };
 
@@ -3354,10 +3740,14 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         const id = this.neueMsr(ziel.projektId, ziel.anlagenteilId, f, nach);
         const teil = teile[s.teil];
         if (teil.geraetetypId && this.satz('geraetetyp', teil.geraetetypId)) this.weiseGeraetetypZu(id, teil.geraetetypId);
-        const set = teil.zubehoerSetId ? this.satz('zubehoerset', teil.zubehoerSetId) : null;
-        if (set && !set.w.geloescht && MSR.zubehoer) {
-          const st = this.satz('msr', id);
-          MSR.zubehoer.setzeListe(this, 'msr', id, MSR.zubehoer.mitSet(st.w.zubehoer, set));
+        if (MSR.zubehoer) {
+          const set = teil.zubehoerSetId ? this.satz('zubehoerset', teil.zubehoerSetId) : null;
+          const einzeln = (MSR.zubehoer.normal(teil.zubehoer) || []).filter(p => { const a = this.satz('zubehoer', p.zubehoerId); return a && !a.w.geloescht; });
+          if ((set && !set.w.geloescht) || einzeln.length) {
+            let l = MSR.zubehoer.normal(this.satz('msr', id).w.zubehoer) || [];
+            if (set && !set.w.geloescht) l = MSR.zubehoer.mitSet(l, set);
+            MSR.zubehoer.setzeListe(this, 'msr', id, l.concat(einzeln.map(p => ({ zubehoerId: p.zubehoerId, menge: p.menge, setId: null }))));
+          }
         }
         if (!ersteId[s.teil]) ersteId[s.teil] = id;
         ids.push(id);
@@ -7713,6 +8103,16 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     return rest.concat(teile.map(p => ({ zubehoerId: p.zubehoerId, menge: p.menge, setId: set.id })));
   }
 
+  function ohne(l, basis) {
+    const rest = (normal(basis) || []).map(p => p.zubehoerId + '|' + p.menge);
+    const aus = [];
+    for (const p of normal(l) || []) {
+      const i = rest.indexOf(p.zubehoerId + '|' + p.menge);
+      if (i >= 0) rest.splice(i, 1); else aus.push({ zubehoerId: p.zubehoerId, menge: p.menge, setId: null });
+    }
+    return aus;
+  }
+
   function setzeListe(d, art, id, neu, opt) {
     const f = { zubehoer: normal(neu) || [] };
     if (art === 'msr' && opt && opt.stand !== undefined) f.zubehoerStand = opt.stand === null ? null : normal(opt.stand);
@@ -7961,9 +8361,64 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   MSR.zubehoer = {
     ausMappe, vergleicheListe, uebernehmeListe, katalogBlatt, einheitAus,
     EINHEITEN, artikel, einheit, name, schluessel, findeArtikel, richtpreis, sets, findeSet,
-    menge, normal, gleich, liste, mitSet, setzeListe, folgt, vomGeraetetyp, stellenZustand, uebertrage,
+    menge, normal, gleich, liste, mitSet, ohne, setzeListe, folgt, vomGeraetetyp, stellenZustand, uebertrage,
     setVerwendung, setUebertragen, verwendung, text, zuschlag, bestellliste
   };
+})(globalThis.MSR = globalThis.MSR || {});
+
+// ---- fach/benutzer.js
+(function (/** @type {any} */ MSR) {
+  'use strict';
+
+
+  const { glatt, vergleiche } = MSR.util;
+
+  const schluessel = n => glatt(n).toLowerCase();
+  const lebt = s => s && !s.w.geloescht && glatt(s.w.name);
+
+  function namen(d) {
+    return d._gemerkt('benutzer', () => {
+      const gesehen = new Set();
+      const aus = [];
+      for (const s of d.bestand.alle('benutzer').filter(lebt).sort((a, b) => vergleiche(a.w.name, b.w.name))) {
+        const k = schluessel(s.w.name);
+        if (gesehen.has(k)) continue;
+        gesehen.add(k);
+        aus.push(glatt(s.w.name));
+      }
+      return aus;
+    }).slice();
+  }
+
+  function merke(d, name) {
+    const n = glatt(name);
+    if (!n) return false;
+    const k = schluessel(n);
+    if (d.bestand.alle('benutzer').some(s => schluessel(s.w.name || '') === k)) return false;
+    const alt = d.bestand.geloeschte('benutzer').filter(s => schluessel(s.w.name || '') === k);
+    d.ohneRueckgaengig(() => {
+      if (alt.length) d.setze('benutzer', alt[0].id, { geloescht: false, name: n });
+      else d.neu('benutzer', { name: n });
+    });
+    return true;
+  }
+
+  function uebernimm(d, liste) {
+    let n = 0;
+    for (const name of Array.isArray(liste) ? liste : []) if (merke(d, name)) n++;
+    return n;
+  }
+
+  function entferne(d, name) {
+    const k = schluessel(name);
+    if (!k) return false;
+    const treffer = d.bestand.alle('benutzer').filter(s => schluessel(s.w.name || '') === k);
+    if (!treffer.length) return false;
+    d.ohneRueckgaengig(() => { for (const s of treffer) d.loesche('benutzer', s.id); });
+    return true;
+  }
+
+  MSR.benutzer = { namen, merke, uebernimm, entferne };
 })(globalThis.MSR = globalThis.MSR || {});
 
 // ---- fach/neuigkeiten.js
@@ -8943,16 +9398,36 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     app.einst[schluessel] = wert;
     if (schluessel === 'name' && glatt(wert)) {
       const n = glatt(wert);
-      app.einst.benutzer = [n].concat((app.einst.benutzer || []).filter(x => x.toLowerCase() !== n.toLowerCase())).slice(0, 30);
+      if (app.daten && MSR.benutzer) MSR.benutzer.merke(app.daten, n);
+      app.einst.benutzer = [n].concat((app.einst.benutzer || []).filter(x => x.toLowerCase() !== n.toLowerCase())).slice(0, 60);
     }
     speichereEinst();
   };
 
   app.benutzerListe = function () {
-    const l = Array.isArray(app.einst.benutzer) ? app.einst.benutzer.filter(x => glatt(x)) : [];
-    if (app.einst.name && !l.some(x => x.toLowerCase() === app.einst.name.toLowerCase())) l.unshift(app.einst.name);
+    const l = app.daten && MSR.benutzer ? MSR.benutzer.namen(app.daten)
+      : Array.isArray(app.einst.benutzer) ? app.einst.benutzer.filter(x => glatt(x)) : [];
+    const ich = glatt(app.einst.name);
+    if (ich) {
+      const i = l.findIndex(x => x.toLowerCase() === ich.toLowerCase());
+      if (i >= 0) l.splice(i, 1);
+      l.unshift(ich);
+    }
     return l;
   };
+
+  function teileBenutzer() {
+    const B = MSR.benutzer;
+    if (!B || !app.daten) return;
+    if (!app.einst.benutzerGeteilt) { B.uebernimm(app.daten, app.einst.benutzer); app.einst.benutzerGeteilt = true; }
+    for (const n of Array.isArray(app.einst.benutzerWeg) ? app.einst.benutzerWeg : []) {
+      if (!app.einst.name || n.toLowerCase() !== app.einst.name.toLowerCase()) B.entferne(app.daten, n);
+    }
+    app.einst.benutzerWeg = [];
+    if (glatt(app.einst.name)) B.merke(app.daten, app.einst.name);
+    app.einst.benutzer = B.namen(app.daten);
+    speichereEinst();
+  }
 
   app.entferneBenutzer = async function (name, opt) {
     const aktuell = app.einst.name && name.toLowerCase() === app.einst.name.toLowerCase();
@@ -8960,12 +9435,17 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       T.toast('„' + name + '“ ist gerade angemeldet. Erst einen anderen Benutzer wählen.', { fehler: true });
       return false;
     }
+    const offen = !!(app.daten && MSR.benutzer);
     const ok = await T.bestaetige({
-      titel: 'Benutzer „' + name + '“ entfernen?', gefahr: true, ok: 'Entfernen',
-      text: 'Der Name verschwindet aus der Auswahl in diesem Browser. Alles, was „' + name + '“ geändert hat, bleibt mit diesem Namen in der Historie erhalten. Der Name lässt sich jederzeit wieder eintragen.'
+      titel: 'Benutzer „' + name + '“ für alle entfernen?', gefahr: true, ok: 'Entfernen',
+      text: 'Der Name verschwindet bei allen aus der Auswahl' + (offen ? '' : ', sobald du den Datenordner öffnest') + '. Alles, was „' + name +
+        '“ geändert hat, bleibt mit diesem Namen in der Historie erhalten. Wer sich wieder mit diesem Namen anmeldet, steht wieder in der Auswahl.'
     });
     if (!ok) return false;
-    app.einst.benutzer = (app.einst.benutzer || []).filter(x => x.toLowerCase() !== name.toLowerCase());
+    const k = name.toLowerCase();
+    if (offen) MSR.benutzer.entferne(app.daten, name);
+    else app.einst.benutzerWeg = (Array.isArray(app.einst.benutzerWeg) ? app.einst.benutzerWeg : []).filter(x => x.toLowerCase() !== k).concat([name]);
+    app.einst.benutzer = (app.einst.benutzer || []).filter(x => x.toLowerCase() !== k);
     if (aktuell) app.einst.name = '';
     speichereEinst();
     T.toast('„' + name + '“ aus der Auswahl entfernt.');
@@ -9066,6 +9546,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     app.daten = new MSR.Daten({ bestand, uhr, benutzer: () => app.einst.name, schreibe: ops => ablage.schreibe(ops) });
     app.ordnerName = art === 'browser' ? 'Dieser Browser' : ordner.name;
     app.merke('ablageArt', art);
+    try { teileBenutzer(); } catch (e) { console.warn('Benutzerliste:', e); }
     if (art === 'ordner') { try { await idbSetze('ordner', ordner); } catch (e) { console.warn(e); } }
     ablage.starteTakt(8000, () => !document.hidden);
     ablage.beiStatus(() => zeichneAbgleich());
@@ -9192,7 +9673,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       () => app.verbindeBrowser(), !app.kannBrowserSpeicher()));
 
     const benutzerKasten = h('div.reihe.umbruch', { style: 'gap:6px;margin-top:8px' });
-    const zeichneBenutzer = () => MSR.dom.setze(benutzerKasten, app.benutzerListe().length ? [h('span.klein.leise', 'Zuletzt hier:')].concat(app.benutzerListe().map(n =>
+    const zeichneBenutzer = () => MSR.dom.setze(benutzerKasten, app.benutzerListe().length ? [h('span.klein.leise', 'Bisher angemeldet:')].concat(app.benutzerListe().map(n =>
       h('span.benutzerwahl' + (glatt(name.value).toLowerCase() === n.toLowerCase() ? '.an' : ''),
         h('button', { type: 'button', title: 'Als ' + n + ' weiter', onclick: () => { name.value = n; zeichneBenutzer(); } }, MSR.dom.kuerzelbild(n, true), n),
         h('button.weg', { type: 'button', title: n + ' aus der Auswahl entfernen', onclick: async () => {
@@ -9429,7 +9910,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
   let fremdTimer = null, fremdSammlung = new Map();
   function meldeFremde(ops) {
-    for (const op of ops) { if (op.u && op.u !== app.einst.name) fremdSammlung.set(op.u, (fremdSammlung.get(op.u) || 0) + 1); }
+    for (const op of ops) { if (op.u && op.u !== app.einst.name && op.a !== 'benutzer') fremdSammlung.set(op.u, (fremdSammlung.get(op.u) || 0) + 1); }
     clearTimeout(fremdTimer);
     fremdTimer = setTimeout(() => {
       if (!fremdSammlung.size) return;
@@ -9557,6 +10038,86 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   MSR.ansichten = MSR.ansichten || {};
 })(globalThis.MSR = globalThis.MSR || {});
 
+// ---- ui/heic.js
+(function (/** @type {any} */ MSR) {
+  'use strict';
+
+
+  const MARKEN = ['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs', 'mif1', 'msf1'];
+
+  function verfuegbar() {
+    return !!(MSR.heicDecoder && MSR.heicDecoder.gz && typeof DecompressionStream === 'function' && typeof WebAssembly === 'object');
+  }
+
+  function istHeicName(datei) {
+    return /^image\/hei[cf](-sequence)?$/i.test(datei.type || '') || /\.(heic|heif)$/i.test(datei.name || '');
+  }
+
+  async function istHeic(datei) {
+    if (istHeicName(datei)) return true;
+    if (!datei || datei.size < 12 || (datei.type && !/^(image\/|application\/octet-stream$)/.test(datei.type))) return false;
+    try {
+      const k = new Uint8Array(await datei.slice(0, 12).arrayBuffer());
+      const text = String.fromCharCode.apply(null, Array.from(k.slice(4, 12)));
+      return text.slice(0, 4) === 'ftyp' && MARKEN.includes(text.slice(4));
+    } catch { return false; }
+  }
+
+  let ladend = null;
+  let decoder = null;
+
+  function lade() {
+    if (!ladend) {
+      ladend = (async () => {
+        const roh = atob(MSR.heicDecoder.gz);
+        const bytes = new Uint8Array(roh.length);
+        for (let k = 0; k < roh.length; k++) bytes[k] = roh.charCodeAt(k);
+        const text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+        const fabrik = new Function(text + '\n;return libheif;')();
+        const lib = fabrik();
+        decoder = new lib.HeifDecoder();
+        return lib;
+      })();
+      ladend.catch(() => { ladend = null; });
+    }
+    return ladend;
+  }
+
+  async function zuJpg(datei, maxKante) {
+    if (!verfuegbar()) throw new Error('HEIC-Fotos lassen sich nur am PC umwandeln. Bitte als JPG speichern oder am PC anhängen.');
+    await lade();
+    const bilder = decoder.decode(new Uint8Array(await datei.arrayBuffer()));
+    if (!bilder.length) throw new Error('Das HEIC-Foto ließ sich nicht lesen.');
+    try {
+      const bild = bilder[0];
+      const w = bild.get_width(), hoehe = bild.get_height();
+      const c = document.createElement('canvas');
+      c.width = w; c.height = hoehe;
+      const g = c.getContext('2d');
+      const pixel = g.createImageData(w, hoehe);
+      await new Promise((ok, fehler) => bild.display(pixel, r => (r ? ok(r) : fehler(new Error('Das HEIC-Foto ließ sich nicht entschlüsseln.')))));
+      g.putImageData(pixel, 0, 0);
+      let ziel = c;
+      const faktor = maxKante ? Math.min(1, maxKante / Math.max(w, hoehe)) : 1;
+      if (faktor < 1) {
+        ziel = document.createElement('canvas');
+        ziel.width = Math.round(w * faktor); ziel.height = Math.round(hoehe * faktor);
+        const g2 = ziel.getContext('2d');
+        g2.imageSmoothingQuality = 'high';
+        g2.drawImage(c, 0, 0, ziel.width, ziel.height);
+      }
+      const blob = await new Promise(ok => ziel.toBlob(ok, 'image/jpeg', 0.88));
+      if (!blob) throw new Error('Das JPG konnte nicht erzeugt werden.');
+      const name = (datei.name || 'Foto').replace(/\.(heic|heif)$/i, '') + '.jpg';
+      return new File([blob], name, { type: 'image/jpeg', lastModified: datei.lastModified || Date.now() });
+    } finally {
+      for (const b of bilder) { try { b.free(); } catch { /* egal */ } }
+    }
+  }
+
+  MSR.heic = { verfuegbar, istHeicName, istHeic, zuJpg, MARKEN };
+})(globalThis.MSR = globalThis.MSR || {});
+
 // ---- ui/anhaenge.js
 (function (/** @type {any} */ MSR) {
   'use strict';
@@ -9588,11 +10149,19 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     }
   }
 
+  async function alsJpgWennHeic(datei) {
+    if (!MSR.heic || !(await MSR.heic.istHeic(datei))) return datei;
+    return MSR.heic.zuJpg(datei, MAX_KANTE);
+  }
+
+  const bildArten = () => '.jpg,.jpeg,.png' + (MSR.heic && MSR.heic.verfuegbar() ? ',.heic,.heif' : '');
+
   async function fuegeDateienHinzu(app, ziel, zielId, dateien, opt) {
     let n = 0;
-    for (const datei of dateien) {
-      if (datei.size > 60 * 1024 * 1024) { T.toast('„' + datei.name + '“ ist größer als 60 MB und wurde ausgelassen.', { fehler: true }); continue; }
+    for (const roh of dateien) {
+      if (roh.size > 60 * 1024 * 1024) { T.toast('„' + roh.name + '“ ist größer als 60 MB und wurde ausgelassen.', { fehler: true }); continue; }
       try {
+        const datei = await alsJpgWennHeic(roh);
         const v = await verkleinere(datei);
         const id = neueId();
         const ablagename = MSR.Ablage.anhangName(app.daten, ziel, zielId, id, v.name);
@@ -9601,7 +10170,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         n++;
       } catch (e) {
         console.error(e);
-        T.toast('„' + datei.name + '“ konnte nicht gespeichert werden: ' + e.message, { fehler: true });
+        T.toast('„' + roh.name + '“ konnte nicht gespeichert werden: ' + e.message, { fehler: true });
       }
     }
     if (n && !(opt && opt.still)) T.toast(n === 1 ? 'Anhang gespeichert.' : n + ' Anhänge gespeichert.');
@@ -9707,8 +10276,9 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   }
 
   async function bilderHinzufuegen(app, ziel, zielId, dateien) {
-    const bilder = dateien.filter(f => /^image\/(jpeg|png)$/.test(f.type) || /\.(jpe?g|png)$/i.test(f.name));
-    if (bilder.length < dateien.length) T.toast('Nur JPG- und PNG-Bilder lassen sich anhängen. ' + (dateien.length - bilder.length) + ' Datei(en) ausgelassen.', { fehler: true, dauer: 5000 });
+    const heic = !!(MSR.heic && MSR.heic.verfuegbar());
+    const bilder = dateien.filter(f => /^image\/(jpeg|png)$/.test(f.type) || /\.(jpe?g|png)$/i.test(f.name) || (heic && MSR.heic.istHeicName(f)));
+    if (bilder.length < dateien.length) T.toast('Nur JPG-, PNG- und am PC HEIC-Bilder lassen sich anhängen. ' + (dateien.length - bilder.length) + ' Datei(en) ausgelassen.', { fehler: true, dauer: 5000 });
     if (!bilder.length) return 0;
     return fuegeDateienHinzu(app, ziel, zielId, bilder);
   }
@@ -9728,7 +10298,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     if (!o.nurLesen) {
       const neu = h('div.bildkachel.neu', {
         title: 'Bilder hinzufügen: klicken, Dateien hierher ziehen oder mit Strg+V aus der Zwischenablage einfügen',
-        onclick: async () => { const f = await T.waehleDateien({ arten: '.jpg,.jpeg,.png', mehrere: true }); if (f.length) bilderHinzufuegen(app, ziel, zielId, f); },
+        onclick: async () => { const f = await T.waehleDateien({ arten: bildArten(), mehrere: true }); if (f.length) bilderHinzufuegen(app, ziel, zielId, f); },
         ondragover: e => { e.preventDefault(); neu.classList.add('drueber'); },
         ondragleave: () => neu.classList.remove('drueber'),
         ondrop: e => { e.preventDefault(); neu.classList.remove('drueber'); const f = Array.from(e.dataTransfer.files || []); if (f.length) bilderHinzufuegen(app, ziel, zielId, f); }
@@ -9863,10 +10433,12 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
   async function belegHochladen(app, kategorie, msrIds, dateien) {
     const erste = app.daten.satz('msr', msrIds[0]);
     if (!erste) return;
-    const liste = dateien || await T.waehleDateien({ arten: '.pdf,.jpg,.jpeg,.png', mehrere: true });
+    const liste = dateien || await T.waehleDateien({ arten: '.pdf,' + bildArten(), mehrere: true });
     let n = 0;
-    for (const datei of liste) {
-      if (datei.size > 60 * 1024 * 1024) { T.toast('„' + datei.name + '“ ist größer als 60 MB und wurde ausgelassen.', { fehler: true }); continue; }
+    for (const roh of liste) {
+      if (roh.size > 60 * 1024 * 1024) { T.toast('„' + roh.name + '“ ist größer als 60 MB und wurde ausgelassen.', { fehler: true }); continue; }
+      let datei;
+      try { datei = await alsJpgWennHeic(roh); } catch (e) { T.toast('„' + roh.name + '“: ' + e.message, { fehler: true }); continue; }
       const angaben = await belegAngaben(app, erste.w.projektId, kategorie + ' hochladen', datei.name + (msrIds.length > 1 ? ' · an ' + msrIds.length + ' MSR-Stellen' : ''), null, 'Hochladen');
       if (!angaben) continue;
       try {
@@ -10064,7 +10636,15 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     const o = opt || {};
     const versteckt = new Set(['sort', 'projektId', 'angelegt', 'excelStand']);
     const eintraege = [];
-    const eigene = app.bestand.historie(art, id);
+    const archiv = app.ablage && app.ablage._archiv;
+    const verlaufVon = (a, i) => {
+      const mehr = archiv && archiv.index.get(a + '/' + i);
+      if (!mehr) return app.bestand.historie(a, i);
+      const b = new MSR.Bestand();
+      b.anwenden((app.bestand.verlauf.get(a + '/' + i) || []).concat(mehr), 'archiv');
+      return b.historie(a, i);
+    };
+    const eigene = verlaufVon(art, id);
     eigene.forEach((e, idx) => {
       const felder = e.felder.filter(f => !versteckt.has(f.feld) && !/^z_/.test(f.feld));
       if (felder.length || idx === 0) eintraege.push({ t: e.t, u: e.u, felder, erster: idx === 0, art, id, titel: o.titel || feldTitel, wert: o.wert || feldWert, vorsatz: '' });
@@ -10077,7 +10657,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         const kt = d.satz('kabeltyp', k.w.kabeltypId);
         const vorsatz = 'Kabel ' + (kt ? MSR.modell.kabelKurz(kt.w.name) : '') + (k.w.name ? ' ' + k.w.name : '');
         let zugeordnet = false;
-        for (const e of app.bestand.historie('kabel', k.id)) {
+        for (const e of verlaufVon('kabel', k.id)) {
           const betrifft = e.felder.some(f => f.feld === meins);
           if (betrifft) zugeordnet = e.felder.find(f => f.feld === meins).neu !== null;
           const felder = e.felder.filter(f => f.feld === meins || (zugeordnet && !betrifft && !/^z_/.test(f.feld) && !versteckt.has(f.feld)) || (betrifft && !/^z_/.test(f.feld) && !versteckt.has(f.feld)));
@@ -10108,6 +10688,20 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
           }))));
     }
     if (!eintraege.length) el.appendChild(h('div.leiser', 'Noch keine Änderungen.'));
+    const bis = app.ablage && app.ablage.verdichtetBis;
+    if (bis) {
+      const [j, m] = bis.split('-');
+      const monat = new Date(Number(j), Number(m) - 1, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+      el.appendChild(h('div.klein.leiser', { style: 'margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap' },
+        archiv ? 'Mit der älteren Historie aus dem Archiv (' + archiv.dateien + ' Dateien' + (archiv.fehler ? ', ' + archiv.fehler + ' unlesbare Stellen' : '') + ').'
+          : 'Bis ' + monat + ' ist die Historie zusammengefasst: je Feld der letzte Wert.',
+        archiv ? null : h('button.knopf.still.klein', { onclick: async e => {
+          const knopf = e.currentTarget;
+          knopf.disabled = true;
+          try { await app.ablage.archivLesen(); el.replaceWith(historie(app, art, id, opt)); }
+          catch (err) { knopf.disabled = false; T.toast('Das Archiv ließ sich nicht lesen: ' + err.message, { fehler: true }); }
+        } }, icon('neuladen', 13), 'Ältere Historie laden')));
+    }
     return el;
   }
 
@@ -10951,11 +11545,36 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     }
   }
 
+  async function archivDateien(app) {
+    const liste = [];
+    try {
+      const archiv = await (await app.ablage.ordner.getDirectoryHandle('archiv')).getDirectoryHandle('aenderungen');
+      for await (const [name, handle] of archiv.entries()) if (handle.kind === 'file' && /\.jsonl$/.test(name)) liste.push({ name, handle });
+    } catch { /* kein Archiv (oder ein älterer Server ohne Archiv) */ }
+    return liste;
+  }
+
+  function frageArchiv(n) {
+    return new Promise(fertig => {
+      T.dialog({
+        titel: 'Archiv mitsichern?',
+        inhalt: h('p.leise', 'Im Datenordner liegen ' + anzahlText(n, 'archivierte Änderungsdatei', 'archivierte Änderungsdateien') + ' (Ordner „archiv“, vom Aufräumen). ' +
+          'Für die Daten braucht es sie nicht; sie enthalten die ausführliche alte Historie. Mit Archiv wird die Sicherung größer.'),
+        knoepfe: [{ text: 'Abbrechen', fn: () => null }, { text: 'Ohne Archiv', fn: () => 'ohne' }, { text: 'Mit Archiv', art: 'haupt', fn: () => 'mit' }],
+        beiSchliessen: w => fertig(w === 'mit' ? true : w === 'ohne' ? false : null)
+      });
+    });
+  }
+
   async function sichere(app) {
     try {
+      const archiv = app.ablage ? await archivDateien(app) : [];
+      const mitArchiv = archiv.length ? await frageArchiv(archiv.length) : false;
+      if (mitArchiv === null) return;
       const zeilen = app.bestand.letzteAenderungen().reverse().map(op => JSON.stringify(op)).join('\n') + '\n';
       const dateien = [{ name: 'aenderungen.jsonl', daten: zeilen }];
       dateien.push({ name: 'info.json', daten: MSR.unterwegs.info('sicherung') });
+      if (mitArchiv) for (const a of archiv) dateien.push({ name: 'archiv/aenderungen/' + a.name, daten: new Uint8Array(await (await a.handle.getFile()).arrayBuffer()) });
       let anhaenge = 0, unlesbar = 0;
       const ordner = app.ablage && app.ablage.dirAnhaenge;
       if (ordner) {
@@ -11028,7 +11647,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
           try { zip = MSR.zip.lesen(new Uint8Array(await f.arrayBuffer())); }
           catch { throw new Error('keine ZIP-Datei'); }
           if (zip.namen.includes('info.json')) { const hinweis = MSR.unterwegs.versionsHinweis(await zip.text('info.json')); if (hinweis) T.toast(hinweis, { dauer: 10000 }); }
-          const jsonl = zip.namen.filter(n => /\.jsonl$/i.test(n));
+          const jsonl = zip.namen.filter(n => /\.jsonl$/i.test(n) && !/^archiv\//i.test(n));
           if (!jsonl.length) throw new Error('keine Änderungen enthalten');
           for (const n of jsonl) zeilenLesen(await zip.text(n), ops);
           for (const n of zip.namen) if (/^anhaenge\/(?:[^/]+\/){0,4}[^/]+$/.test(n) && !n.endsWith('/')) anhaenge.push({ name: n.slice(9), lies: () => zip.datei(n) });
@@ -12553,6 +13172,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     const liste = [];
     let letzter = null;
     for (const op of ops) {
+      if (op.a === 'benutzer') continue;   // Anmeldungen (gemeinsame Benutzerliste) sind keine Arbeit am Projekt
       const satz = d.satz(op.a, op.i);
       if (!satz) continue;
       const pid = op.a === 'projekt' ? op.i : satz.w.projektId;
@@ -13992,8 +14612,8 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     const o = opt || {};
     const feld = o.feld || 'zubehoer';
     const satz = () => d.satz(art, id);
-    const aktuell = () => Z().normal(satz() && satz().w[feld]) || [];
-    const schreibe = neu => {
+    const aktuell = o.lese ? () => Z().normal(o.lese()) || [] : () => Z().normal(satz() && satz().w[feld]) || [];
+    const schreibe = o.schreibe ? neu => o.schreibe(Z().normal(neu) || []) : neu => {
       if (feld === 'zubehoer') Z().setzeListe(d, art, id, neu);
       else d.setze(art, id, { [feld]: Z().normal(neu) });
     };
@@ -14398,11 +15018,60 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const t = {};
       for (const k of felder) if (s.w[k] !== undefined && s.w[k] !== null && s.w[k] !== '') t[k] = s.w[k];
       if (s.w.geraetetypId) t.geraetetypId = s.w.geraetetypId;
+      const gt = s.w.geraetetypId ? d.satz('geraetetyp', s.w.geraetetypId) : null;
+      const extra = MSR.zubehoer.ohne(s.w.zubehoer, gt ? gt.w.zubehoer : null).map(p => ({ zubehoerId: p.zubehoerId, menge: p.menge }));
+      if (extra.length) t.zubehoer = extra;
       if (s.w.hauptId && index.has(s.w.hauptId) && index.get(s.w.hauptId) < index.get(s.id)) t.haupt = index.get(s.w.hauptId);
       return t;
     });
     d.neu('vorlage', { name: w.name, beschreibung: w.beschreibung, teile });
     T.toast('Vorlage „' + w.name + '“ angelegt.', { aktion: { titel: 'Ansehen', fn: () => app.geheZu('vorlagen') } });
+  }
+
+
+  function zubehoerDialog(app, t, danach) {
+    const d = app.daten;
+    let setId = t.zubehoerSetId || null;
+    let lokal = MSR.zubehoer.normal(t.zubehoer) || [];
+    const setZeile = h('div');
+    const listenOrt = h('div');
+    function zeichneSet() {
+      const set = setId ? d.satz('zubehoerset', setId) : null;
+      MSR.dom.setze(setZeile, h('div.reihe', { style: 'gap:10px;align-items:center' },
+        h('button.knopf.klein', { onclick: e => T.sucheAuswahl(e.currentTarget, {
+          platzhalter: 'Zubehör-Set suchen …', breite: 360,
+          eintraege: [{ id: '', titel: '(kein Set)' }].concat(MSR.zubehoer.sets(d).map(x => ({ id: x.id, titel: x.w.name || '(ohne Namen)', unter: MSR.zubehoer.text(d, x.w.teile) }))),
+          leer: 'Noch kein Set. Sets legst du unter Stammdaten → Zubehör → Sets an.',
+          beiWahl: id => { setId = id || null; zeichneSet(); }
+        }) }, icon('stapel'), set ? (set.w.name || '(ohne Namen)') : 'Set wählen …'),
+        set ? h('span.klein' + (set.w.geloescht ? '.leiser' : '.leise'), set.w.geloescht ? 'gelöscht, wird nicht angewendet' : MSR.zubehoer.text(d, set.w.teile) || 'leeres Set') : null));
+    }
+    function zeichneListe() {
+      MSR.dom.setze(listenOrt, MSR.zubehoerUi.liste(app, null, null, {
+        sets: false, leer: 'Keine einzelnen Teile.',
+        lese: () => lokal,
+        schreibe: neu => { lokal = neu; zeichneListe(); }
+      }));
+    }
+    zeichneSet();
+    zeichneListe();
+    T.dialog({
+      titel: 'Zubehör der Vorlagen-Stelle' + (t.kuerzel ? ' ' + t.kuerzel + (t.nr ? '-' + t.nr : '') : ''),
+      unter: 'Beim Anwenden bekommt die MSR-Stelle erst das Zubehör ihres Gerätetyps, dann das Set, dann die einzelnen Teile.',
+      inhalt: h('div.spalte', { style: 'gap:14px;min-width:min(560px, 80vw)' },
+        h('div.feld', h('label', 'Zubehör-Set'), setZeile),
+        h('div.feld', h('label', 'Einzelne Teile'), listenOrt)),
+      knoepfe: [
+        { text: 'Abbrechen', fn: () => null },
+        { text: 'Übernehmen', art: 'haupt', fn: () => {
+          if (setId) t.zubehoerSetId = setId; else delete t.zubehoerSetId;
+          const l = lokal.map(p => ({ zubehoerId: p.zubehoerId, menge: p.menge }));
+          if (l.length) t.zubehoer = l; else delete t.zubehoer;
+          danach();
+          return true;
+        } }
+      ]
+    });
   }
 
 
@@ -14436,7 +15105,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         return h('td', { style: 'padding:4px 4px' }, inp);
       };
       MSR.dom.setze(tabelle, h('table.liste', h('thead', h('tr',
-        h('th', '#'), h('th', 'MSR'), h('th', 'Nr.'), h('th', 'Funktion'), h('th', 'Lieferant'), h('th', 'Lieferumfang'), h('th', 'Gerätetyp'), h('th', { title: 'Wird beim Anwenden nach dem Zubehör des Gerätetyps an die MSR-Stelle gehängt (Stammdaten → Zubehör → Sets)' }, 'Zubehör-Set'),
+        h('th', '#'), h('th', 'MSR'), h('th', 'Nr.'), h('th', 'Funktion'), h('th', 'Lieferant'), h('th', 'Lieferumfang'), h('th', 'Gerätetyp'), h('th', { title: 'Zubehör-Set und einzelne Teile; beim Anwenden nach dem Zubehör des Gerätetyps an die MSR-Stelle gehängt' }, 'Zubehör'),
         M.SIGNALE.map(k => h('th.r.sig-' + k, { style: 'color:color-mix(in srgb, var(--farbe) 50%, var(--text))' }, M.SIGNAL_TITEL[k])), h('th', 'Gehört zu'),
         h('th.r', { title: 'Leer: einmal. Eine Zahl: wiederholtes Teil, die Anzahl wird beim Anwenden abgefragt (1 bis ' + M.MEHRFACH_MAX + ').' }, 'Mehrfach'), h('th', ''))),
         h('tbody', teile.map((t, i) => {
@@ -14447,12 +15116,13 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
             beiWahl: id => { if (id) t.geraetetypId = id; else delete t.geraetetypId; zeichne(); }
           }) }, h('span.kuerzen', gt ? d.geraetetypName(gt) : 'wählen …'));
           const set = t.zubehoerSetId ? d.satz('zubehoerset', t.zubehoerSetId) : null;
-          const setKnopf = h('button.knopf.klein.kuerzen', { style: 'max-width:150px', title: set && set.w.geloescht ? 'Dieses Set wurde gelöscht und wird nicht angewendet' : '', onclick: e => T.sucheAuswahl(e.currentTarget, {
-            platzhalter: 'Zubehör-Set suchen …', breite: 360,
-            eintraege: [{ id: '', titel: '(kein Set)' }].concat(MSR.zubehoer.sets(d).map(x => ({ id: x.id, titel: x.w.name || '(ohne Namen)', unter: MSR.zubehoer.text(d, x.w.teile) }))),
-            leer: 'Noch kein Set. Sets legst du unter Stammdaten → Zubehör → Sets an.',
-            beiWahl: id => { if (id) t.zubehoerSetId = id; else delete t.zubehoerSetId; zeichne(); }
-          }) }, h('span.kuerzen' + (set && set.w.geloescht ? '.leiser' : ''), set ? (set.w.name || 'Set') + (set.w.geloescht ? ' (gelöscht)' : '') : '–'));
+          const einzeln = MSR.zubehoer.normal(t.zubehoer) || [];
+          const teileText = einzeln.length + (einzeln.length === 1 ? ' Teil' : ' Teile');
+          const setKnopf = h('button.knopf.klein', { style: 'max-width:170px;gap:6px',
+            title: [set ? 'Set: ' + (set.w.name || '') + (set.w.geloescht ? ' (gelöscht, wird nicht angewendet)' : '') : null, einzeln.length ? 'Einzeln: ' + MSR.zubehoer.text(d, einzeln) : null].filter(Boolean).join('\n') || 'Zubehör-Set und einzelne Teile wählen',
+            onclick: () => zubehoerDialog(app, t, zeichne) },
+          h('span.kuerzen' + (set && set.w.geloescht ? '.leiser' : ''), set ? (set.w.name || 'Set') + (set.w.geloescht ? ' (gelöscht)' : '') : einzeln.length ? teileText : '–'),
+          set && einzeln.length ? h('span.pille', { style: 'flex:none' }, '+' + einzeln.length) : null);
           const haupt = h('select.auswahl', { style: 'height:28px;width:92px', onchange: () => { if (haupt.value === '') delete t.haupt; else t.haupt = Number(haupt.value); } },
             h('option', { value: '' }, '–'), teile.map((x, j) => (j < i ? h('option', { value: String(j), selected: t.haupt === j }, 'Teil ' + (j + 1)) : null)));
           return h('tr', h('td.leiser', String(i + 1)),
@@ -14740,7 +15410,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
   async function scanHochladen(app, s, x) {
     const d = app.daten;
-    const dateien = await T.waehleDateien({ arten: '.pdf,.jpg,.jpeg,.png', mehrere: true });
+    const dateien = await T.waehleDateien({ arten: '.pdf,.jpg,.jpeg,.png' + (MSR.heic && MSR.heic.verfuegbar() ? ',.heic,.heif' : ''), mehrere: true });
     if (!dateien.length) return;
     if (dateien.every(f => f.size > 60 * 1024 * 1024)) { T.toast('Dateien über 60 MB lassen sich nicht hinterlegen.', { fehler: true }); return; }
     const id = P.setzeStand(d, s.id, x.art.id, {});
@@ -14966,7 +15636,52 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     return h('div.kennzahl.klein', { title: titel }, h('div.titel', 'Änderungsdateien'),
       h('div.wert', { style: 'font-size:16px' }, String(k.dateien || 0) + ' · ' + mb.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB'),
       h('div.unter', 'Öffnen ' + dauerText(k.einlesenMs) + (t ? ' · Abgleich ' + dauerText(t.ms) : '')),
-      aufraeumen ? h('div.unter', { style: 'color:var(--warn-text)' }, 'Aufräumen wird sinnvoll (Vorschlag ADR 0002)') : null);
+      aufraeumen ? h('div.unter', { style: 'color:var(--warn-text)' }, 'Aufräumen empfohlen („Aufräumen …“ oben)') : null);
+  }
+
+  const mbText = b => (b / (1024 * 1024)).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB';
+  const monatLang = jm => { const [j, m] = jm.split('-'); return ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][Number(m) - 1] + ' ' + j; };
+
+  async function aufraeumen(app, danach) {
+    let probe, anh;
+    try { probe = await app.ablage.aufraeumen({ probe: true }); anh = await app.ablage.anhaengeAufraeumen({ probe: true }); }
+    catch (e) { T.toast('Aufräumen nicht möglich: ' + e.message, { fehler: true }); return; }
+    if (probe.nichts && !anh.kandidaten.length) {
+      T.toast('Nichts aufzuräumen: keine Änderungsdateien älter als zwei volle Monate und keine Anhänge, die seit 30 Tagen gelöscht oder verwaist sind.', { dauer: 6000 });
+      return;
+    }
+    const teile = [];
+    if (!probe.nichts) {
+      teile.push('Änderungsdateien: ' + probe.dateien + ' Dateien bis einschließlich ' + monatLang(probe.grenze) + ' werden zu einer zusammengefasst (' +
+        probe.zeilenVorher.toLocaleString('de-DE') + ' → ' + probe.zeilenNachher.toLocaleString('de-DE') + ' Zeilen, ' + mbText(probe.bytesVorher) + ' → ' + mbText(probe.bytesNachher) + '). ' +
+        'Alle Daten bleiben gleich; die Historie bis ' + monatLang(probe.grenze) + ' zeigt danach je Feld den letzten Wert, „Ältere Historie laden“ holt den Rest.' +
+        (probe.uebersprungen.length ? ' ' + probe.uebersprungen.length + ' Datei(en) bleiben liegen (nicht lesbar oder in Arbeit).' : ''));
+    }
+    if (anh.kandidaten.length) {
+      const geloescht = anh.kandidaten.filter(k => k.grund === 'gelöscht').length;
+      teile.push('Anhänge: ' + anh.kandidaten.length + ' Dateien (' + mbText(anh.bytes) + '), davon ' + geloescht + ' seit über 30 Tagen gelöscht und ' + (anh.kandidaten.length - geloescht) +
+        ' ohne Eintrag (z. B. Reste vom Einsortieren). Wird ein Anhang später wiederhergestellt, öffnet ihn das Programm aus dem Archiv.');
+    }
+    const ok = await T.bestaetige({
+      titel: 'Datenordner aufräumen?', ok: 'Aufräumen',
+      text: h('div.spalte', { style: 'gap:8px' }, teile.map(t => h('p.leise', t)),
+        h('p.leise', 'Alles wandert in den Ordner „archiv“ im Datenordner; gelöscht wird nichts.'))
+    });
+    if (!ok) return;
+    try {
+      const b = probe.nichts ? null : await app.ablage.aufraeumen();
+      const a = anh.kandidaten.length ? await app.ablage.anhaengeAufraeumen() : null;
+      await app.ablage.abgleichen().catch(() => 0);
+      const liegen = (b ? b.uebersprungen : []).concat(a ? a.uebersprungen : []);
+      const zahl = (b ? b.archiviert : 0) + (a ? a.archiviert : 0);
+      T.toast([b ? b.archiviert + ' Änderungsdateien verdichtet' : null, a ? a.archiviert + ' Anhänge' : null].filter(Boolean).join(' und ') + ' ins Archiv verschoben' +
+        (liegen.length ? ', ' + liegen.length + ' blieben liegen (' + liegen.map(x => x.datei + ': ' + x.grund).join('; ') + ')' : '') + '.',
+      { dauer: liegen.length ? 10000 : 5000, fehler: !zahl });
+    } catch (e) {
+      console.error(e);
+      T.toast('Aufräumen abgebrochen, der Datenordner ist unverändert gültig: ' + e.message, { fehler: true, dauer: 8000 });
+    }
+    danach();
   }
 
 
@@ -15002,6 +15717,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
           : app.einst.ablageArt === 'server' ? 'Die Daten liegen auf dem Server und werden dort von der IT gesichert. Jede Person schreibt nur in ihre eigene Datei.'
             : 'Alle Beteiligten wählen denselben Ordner. Jede Person schreibt nur in ihre eigene Datei im Unterordner „aenderungen“.')),
           T.knopf('Jetzt abgleichen', { icon: 'neuladen', fn: async () => { try { const n = await app.ablage.abgleichen(); T.toast(n ? n + ' neue Änderungen geladen.' : 'Alles auf dem neuesten Stand.'); } catch (e) { T.toast('Abgleich fehlgeschlagen: ' + e.message, { fehler: true }); } } }),
+          T.knopf('Aufräumen …', { art: 'still', icon: 'stapel', titel: 'Alte Änderungsdateien (älter als zwei volle Monate) zu einer zusammenfassen und ins Archiv verschieben; vorher siehst du, was passiert.', fn: () => aufraeumen(app, zeichne) }),
           app.einst.ablageArt === 'server' ? null : T.knopf('Ordner wechseln …', { icon: 'ordner', fn: () => app.waehleOrdner(), aus: !app.kannOrdner() })),
           h('div.karten-inhalt', h('div.kennzahlen',
             h('div.kennzahl.klein', h('div.titel', 'Ordner'), h('div.wert', { style: 'font-size:16px' }, app.ordnerName)),
@@ -15182,7 +15898,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const name = h('input.eingabe', { type: 'text', value: app.einst.name || '', style: 'max-width:320px', onchange: () => { if (glatt(name.value)) { app.merke('name', glatt(name.value)); app.plane(); T.toast('Name gespeichert. Er steht an allen künftigen Änderungen.'); } else name.value = app.einst.name; } });
       const thema = app.einst.thema || 'auto';
       MSR.dom.setze(inhalt, h('div.seite', { style: 'gap:0;max-width:1040px' },
-        gruppe('Benutzer', 'Dein Name steht in der Historie an jeder Änderung. Wer sich in diesem Browser einmal angemeldet hat, steht zur Auswahl; „Wechseln“ arbeitet ab sofort unter diesem Namen.',
+        gruppe('Benutzer', 'Dein Name steht in der Historie an jeder Änderung. Wer sich einmal angemeldet hat, steht allen in diesem Datenordner zur Auswahl; „Wechseln“ arbeitet ab sofort unter diesem Namen. Entfernen gilt für alle.',
           h('div.spalte', { style: 'gap:10px' }, h('div.feld', h('label', 'Angemeldet als'), name), zeichneBenutzer())),
         app.zustand.projektId ? gruppe('Ablage der Anhänge', 'Wie Fotos, Belege, Scans und P&ID dieses Projekts im Datenordner unter „anhaenge“ abgelegt werden. Gilt für alle, die im Projekt arbeiten, und für neue Dateien. Gerätetypen und Zubehör liegen immer unter Hersteller › Typ bzw. Artikelnummer.', zeichneAblage()) : null,
         gruppe('Darstellung', 'Hell, dunkel oder wie in Windows eingestellt.',
@@ -15245,12 +15961,12 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       'Läuft ein Gerät aus, trägst du am Gerätetyp „Abgekündigt: Ja“ und einen Nachfolger ein. Die Liste markiert den Typ, die MSR-Tabelle zeigt unter „Auffälligkeiten“ die betroffenen MSR-Stellen. „Auf Nachfolger umstellen …“ in der Verwendung des Gerätetyps setzt alle diese MSR-Stellen auf den Nachfolger; eigene Werte bleiben erhalten.'
     ]],
     ['bild', 'Bilder, Ablage und Benutzer', [
-      'Bilder an der MSR-Stelle: Detailansicht → Reiter „Bilder & Anhänge“. Auf „Bilder hinzufügen“ klicken, Fotos darauf ziehen oder ein Bild aus der Zwischenablage mit Strg+V einfügen. Ein Klick auf ein Bild zeigt es groß, mit den Pfeiltasten blätterst du.',
+      'Bilder an der MSR-Stelle: Detailansicht → Reiter „Bilder & Anhänge“. Auf „Bilder hinzufügen“ klicken, Fotos darauf ziehen oder ein Bild aus der Zwischenablage mit Strg+V einfügen. Ein Klick auf ein Bild zeigt es groß, mit den Pfeiltasten blätterst du. HEIC-Fotos vom iPhone werden am PC automatisch in JPG umgewandelt.',
       'Fotodokumentation: Auswertungen → „Fotos“ zeigt alle Bilder des Projekts je Anlagenteil und MSR-Stelle; „Stellen ohne Bild zeigen“ hilft, Lücken zu finden. „Alle Bilder als ZIP“ legt sie in Ordnern Anlagenteil › Tagging ab. In der Tabelle zählt die Spalte „Bilder“ (Gruppe Stand).',
       'Änderungsbericht: Auswertungen → „Änderungen“ zeigt, was sich seit heute, 7 oder 30 Tagen, einem Datum oder dem letzten Excel-Export (in diesem Browser) geändert hat, auf Wunsch nur von einer Person: je MSR-Stelle die Felder mit Vorher und Jetzt, wer und wann, dazu neue, gelöschte Stellen, neue Anhänge und Prüfprotokolle. „Als Excel“ gibt eine Zeile je Änderung aus, etwa für die Besprechung oder nach dem Einspielen einer Handy-Datei.',
       'Bilder am Zubehör: Stammdaten → Zubehör, Büroklammer in der Zeile. Das erste Bild erscheint als Vorschau in der Liste und an jeder MSR-Stelle, die das Teil verwendet.',
       'Ablage: Unter Einstellungen → „Ablage der Anhänge“ legst du je Projekt fest, wie Dateien im Datenordner abgelegt werden (Projekt › Anlagenteil › MSR-Stelle, Projekt › MSR-Stelle oder alles in einem Ordner). „Vorhandene Anhänge einsortieren“ kopiert bisherige Dateien in diese Struktur.',
-      'Benutzer: Unten links auf deinen Namen klicken, um als anderer gespeicherter Benutzer weiterzuarbeiten. In den Einstellungen lassen sich gespeicherte Namen entfernen; ihre Änderungen bleiben in der Historie.'
+      'Benutzer: Unten links auf deinen Namen klicken, um als anderer gespeicherter Benutzer weiterzuarbeiten. Die Namen stehen allen im Datenordner zur Auswahl. In den Einstellungen lassen sich Namen für alle entfernen; ihre Änderungen bleiben in der Historie.'
     ]],
     ['stapel', 'Zubehör und Bestellliste', [
       'Datenblätter am Zubehör: in der Zubehörliste auf die Büroklammer klicken (abgelegt unter anhaenge › Hersteller › Artikelnummer). An der MSR-Stelle öffnet die Büroklammer neben einem Zubehörteil seine Datenblätter.',
@@ -15298,7 +16014,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       'Beim Anwenden fragt das Programm Bereich und Bezeichnung ab und zeigt vorher, welche Taggings entstehen.',
       'Fertige Vorlagen: Motor mit Reparaturschalter, Motor mit Frequenzumrichter (auch mit Bremswiderstand R1, der zum Frequenzumrichter gehört), Schaltventil, Ventil mit Rückmeldungen RZ/RA, Waage mit Wägezellen und analoge Messung. „Standardvorlagen anlegen“ unter „Vorlagen“ ergänzt fehlende, vorhandene bleiben unverändert.',
       'Bei der Waage wählst du beim Anwenden, wie viele Wägezellen es sind (1 bis 12). Sie werden durchnummeriert (…-251.1, …-251.2 …) und gehören wie der Klemmkasten zur Waage. Der Lieferumfang des Auswerters bleibt offen, weil er mal im Feld und mal im Schaltschrank sitzt.',
-      'Eigene Vorlagen: MSR-Stellen in der Tabelle auswählen und „Als Vorlage“ speichern. Unter „Vorlagen“ → „Bearbeiten“ macht eine Zahl in der Spalte „Mehrfach“ ein Teil wiederholbar; {n} in Nr. oder Funktion wird zur laufenden Nummer.',
+      'Eigene Vorlagen: MSR-Stellen in der Tabelle auswählen und „Als Vorlage“ speichern. Unter „Vorlagen“ → „Bearbeiten“ macht eine Zahl in der Spalte „Mehrfach“ ein Teil wiederholbar; {n} in Nr. oder Funktion wird zur laufenden Nummer. In der Spalte „Zubehör“ wählst du je Zeile ein Zubehör-Set und einzelne Teile mit Menge; beim Anwenden kommen sie nach dem Zubehör des Gerätetyps an die MSR-Stelle. „Als Vorlage“ übernimmt Zubehör, das eine Stelle über ihren Gerätetyp hinaus hat.',
       'Einen ganzen Anlagenteil übernimmst du mit Rechtsklick auf seine Kopfzeile und „Kopieren nach …“, in dasselbe, ein anderes oder ein neues Projekt. Alle MSR-Stellen, Zugehörigkeiten und Kabel kommen mit, die Bereiche bekommen auf Wunsch neue Nummern.'
     ]],
     ['kreishaken', 'Inbetriebnahme und Prüfprotokolle', [
@@ -15348,7 +16064,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       'Diese Dateien sind die Daten und die Historie. Bitte nichts darin löschen oder von Hand ändern.',
       'Eine Kopie des ganzen Ordners ist eine vollständige Sicherung. Unter „Import & Export“ gibt es zusätzlich eine Sicherung als einzelne ZIP-Datei mit allen Änderungen und Anhängen.',
       'Beim Einspielen einer Sicherung kommt nur hinzu, was noch fehlt. Es lassen sich mehrere Sicherungen auf einmal einspielen.',
-      'Unter „Import & Export“ zeigt „Änderungsdateien“, wie viele Dateien der Datenordner hat, wie groß sie zusammen sind, wie lange das Einlesen beim Öffnen gedauert hat und wie lange der letzte Abgleich gedauert hat. Ab 150 Dateien oder 30 MB erscheint „Aufräumen wird sinnvoll“. Das ist nur ein Hinweis: Es geht nichts verloren, das Programm wird nur langsamer. Eine Aufräum-Funktion gibt es noch nicht; der Vorschlag dazu steht in docs/adr/0002.',
+      'Unter „Import & Export“ zeigt „Änderungsdateien“, wie viele Dateien der Datenordner hat, wie groß sie zusammen sind, wie lange das Einlesen beim Öffnen gedauert hat und wie lange der letzte Abgleich gedauert hat. Ab 150 Dateien oder 30 MB erscheint „Aufräumen empfohlen“: Es geht nichts verloren, das Programm wird nur langsamer. „Aufräumen …“ fasst Dateien, die älter als zwei volle Monate sind, zu einer zusammen und verschiebt die alten in den Ordner „archiv“. Vorher zeigt eine Vorschau, was passiert. Alle Werte bleiben gleich; nur die Historie davor zeigt je Feld den letzten Wert, „Ältere Historie laden“ holt die Zwischenstände aus dem Archiv. Außerdem wandern Anhänge ins Archiv, die seit über 30 Tagen gelöscht sind oder keinen Eintrag mehr haben. Gelöscht wird nichts.',
       'Das Programm sucht alle 8 Sekunden nach Änderungen anderer. Dateien von Monaten, die schon vorbei sind (älter als der laufende und der Vormonat), schaut es dabei nur jedes zehnte Mal an, weil dort normalerweise niemand mehr schreibt. Das spart auf dem Netzlaufwerk viel Zeit. Kurz nach dem eigenen Speichern, beim Öffnen, mit „Jetzt abgleichen“ und wenn das Fenster nach vorn kommt, schaut es immer alle Dateien an. Nur bei einem PC mit falschem Datum kann eine Änderung deshalb bis etwa 1½ Minuten später ankommen; verloren geht sie nicht.'
     ]],
     ['handy', 'Unterwegs mit dem Handy (Prototyp)', [
@@ -15567,7 +16283,13 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
         kabel.length ? kabel.map(k => zeile(k.w.kabelnummer || 'Kabelnr. fehlt', [d.kabeltypName(k), typeof k.w.laenge === 'number' ? String(k.w.laenge).replace('.', ',') + ' m' : null].filter(Boolean).join(' · ') || '–')) : h('div.leise.klein', 'Noch kein Kabel.'),
         zub.length ? [h('h3', 'Zubehör · ' + zub.length), zub.map(x => { const a = d.satz('zubehoer', x.zubehoerId); return zeile(a ? glatt(a.w.bezeichnung) || MSR.zubehoer.name(a) : 'Zubehör', MSR.util.zahlText(x.menge) + ' ' + MSR.zubehoer.einheit(a)); })] : null,
         h('h3', 'Stand'), zeile('Inbetriebnahme', haken + ' / ' + M.IBN.length), zeile('Fotos', String(bilder)),
-        h('button.mob-gross', { onclick: ganz }, 'Ganz öffnen'),
+        zeile('Noch offen', MSR.auswertung.aufnahmeOffen(d, s).map(k => OFFEN_TITEL[k] || k).join(', ')),
+        h('div.mob-blatt-knoepfe',
+          h('button.mob-gross.mob-zweit', { onclick: async () => {
+            const f = await T.waehleDateien({ arten: 'image/jpeg,image/png', kamera: true });
+            if (f.length && await MSR.anhaenge.bilderHinzufuegen(app, 'msr', id, f)) zeigeBlatt(id, true);
+          } }, icon('bild', 18), 'Foto'),
+          h('button.mob-gross', { onclick: ganz }, 'Ganz öffnen')),
         pos < 0 ? null : h('nav.mob-blaettern', nachbar(-1, 'Vorige Stelle', 'links'), h('span.leise.klein', (pos + 1) + ' / ' + st.reihe.length), nachbar(1, 'Nächste Stelle', 'rechts')));
       const schleier = h('div.mob-schleier', { onclick: () => schliesseBlatt() }, flaeche);
       flaeche.addEventListener('click', e => e.stopPropagation());
@@ -15595,6 +16317,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
     window.addEventListener('popstate', app._mobilZurueck);
 
     const GRUPPIEREN = [['teil', 'Anlagenteil'], ['bereich', 'Bereich'], ['schrank', 'Schrank'], ['status', 'Status']];
+    const OFFEN_TITEL = { geraetetyp: 'Gerätetyp', einbauort: 'Einbauort', schaltschrank: 'Schaltschrank', kabel: 'Kabel', kabelnummer: 'Kabelnummer', foto: 'Foto' };
     function gruppiere(p) {
       const art = app.einst.mobGruppe || 'teil';
       const roh = d.msrGruppen(p);
@@ -15681,12 +16404,14 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
       const offen = ungesendet(app), alter = offen ? ungesendetSeitStunden(app) : 0;
       const erinnerung = offen && alter >= 4 ? h('div.mob-erinnerung', h('span', offen + (offen === 1 ? ' Stelle' : ' Stellen') + ' seit ' + (alter >= 48 ? Math.floor(alter / 24) + ' Tagen' : Math.floor(alter) + ' Stunden') + ' nicht gesendet. Die Änderungen liegen nur auf diesem Handy.'),
         h('button.mob-chip.an', { onclick: () => senden(app) }, 'Jetzt senden')) : null;
-      const ansichten = h('div.mob-chips', { role: 'group', 'aria-label': 'Ansicht' }, ANSICHTEN.map(([k, txt]) => h('button.mob-chip' + (st.modus === k ? '.an' : ''), { 'aria-pressed': String(st.modus === k), onclick: () => setzeModus(k) }, txt)));
-      const gruppenWahl = h('div.mob-chips', { role: 'group', 'aria-label': 'Gruppieren nach' }, h('span.leise.klein.mob-chiptitel', 'Gruppe:'),
-        GRUPPIEREN.map(([k, txt]) => { const an = (app.einst.mobGruppe || 'teil') === k; return h('button.mob-chip' + (an ? '.an' : ''), { 'aria-pressed': String(an), onclick: () => { app.merke('mobGruppe', k); zeichneListe(); } }, txt); }));
+      const gruppeJetzt = GRUPPIEREN.find(([k]) => k === (app.einst.mobGruppe || 'teil')) || GRUPPIEREN[0];
+      const gruppenWahl = h('button.mob-chip.mob-gruppenwahl', { 'aria-haspopup': 'menu', 'aria-label': 'Gruppieren nach, jetzt: ' + gruppeJetzt[1], title: 'Liste gruppieren nach …',
+        onclick: e => T.menue(e.currentTarget, GRUPPIEREN.map(([k, txt]) => ({ text: txt, an: k === gruppeJetzt[0], fn: () => { app.merke('mobGruppe', k); zeichneListe(); } })), { rechts: true }) },
+      icon('stapel', 14), gruppeJetzt[1] + ' ▾');
+      const ansichten = h('div.mob-chips', h('div.mob-chips-innen', { role: 'group', 'aria-label': 'Ansicht' }, ANSICHTEN.map(([k, txt]) => h('button.mob-chip' + (st.modus === k ? '.an' : ''), { 'aria-pressed': String(st.modus === k), onclick: () => setzeModus(k) }, txt))), gruppenWahl);
       const chips = h('div.mob-chips', FILTER.map(([k, t]) => h('button.mob-chip' + (st.filter === k ? '.an' : ''), { onclick: () => { st.filter = k; zeichneListe(); } }, t)));
       zeichneTreffer();
-      MSR.dom.setze(inhalt, erinnerung, h('div.mob-suchleiste', suche, ansichten, chips, gruppenWahl), zuletztZeile, treffer,
+      MSR.dom.setze(inhalt, erinnerung, h('div.mob-suchleiste', suche, ansichten, chips), zuletztZeile, treffer,
         h('button.mob-schwebe', { onclick: neueStelle, 'aria-label': 'Neue MSR-Stelle' }, icon('plus')));
     }
 
@@ -16041,7 +16766,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 
 </script>
 <script>
-MSR.version = '0.20.0 · 2026-12-04';
+MSR.version = '0.21.0 · 2026-12-07';
 window.addEventListener('error', function (e) { if (MSR.teile && e.message) MSR.teile.toast('Unerwarteter Fehler: ' + e.message, { fehler: true }); });
 if (location.hostname === 'localhost' && /[?&]szene=/.test(location.search)) {
   // Nur für die Entwicklung am Testserver: lädt eine vorbereitete Szene für Bildschirmfotos.
